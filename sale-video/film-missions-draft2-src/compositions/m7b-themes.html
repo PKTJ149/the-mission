@@ -1,0 +1,181 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    /* the phone: same frame as .ph, but with one picture layer per theme */
+    .m7b-phone { position: absolute; left: 240px; top: 480px; width: 600px; height: 1300px; }
+    .m7b-ph { position: absolute; inset: 0; border: 14px solid #15151c; border-radius: 90px; overflow: hidden; background: #000;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3), 0 60px 120px rgba(0, 0, 0, 0.7); }
+    .m7b-ph img { position: absolute; left: 0; top: 0; width: 100%; display: block; }
+    #m7b-edge { position: absolute; left: -20px; right: -20px; top: 0; height: 10px; border-radius: 10px; background: #fff;
+      box-shadow: 0 0 30px 10px rgba(255, 255, 255, 0.85), 0 0 90px 30px rgba(255, 200, 120, 0.6); opacity: 0; }
+    /* coloured light behind the phone, one per theme */
+    .m7b-glow { position: absolute; left: -200px; right: -200px; top: 360px; height: 1500px; opacity: 0; }
+    /* festival name on the phone's top edge */
+    #m7b-pill { position: absolute; left: 330px; top: 440px; width: 420px; height: 84px; z-index: 6; }
+    .m7b-name { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 999px; font-size: 46px; font-weight: 700;
+      color: #3a1502; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55), 0 0 0 3px rgba(255, 255, 255, 0.7); opacity: 0; }
+    .m7b-deco { position: absolute; inset: 0; opacity: 0; }
+    .m7b-deco img { position: absolute; display: block; }
+    .m7b-snow { position: absolute; border-radius: 50%; background: #fff; box-shadow: 0 0 14px rgba(255, 255, 255, 0.9); }
+    #m7b-fade { position: absolute; left: 0; right: 0; bottom: 0; height: 420px; background: linear-gradient(180deg, transparent, #140701 60%); }
+    /* the year of themes: four small phones and their names */
+    .m7b-label { position: absolute; top: 1200px; width: 240px; text-align: center; }
+    .m7b-label b { display: inline-block; padding: 8px 22px; border-radius: 999px; font-size: 34px; font-weight: 700; color: #3a1502; white-space: nowrap; }
+    #m7b-foot { position: absolute; left: 0; right: 0; top: 1400px; text-align: center; font-size: 76px; font-weight: 700; text-shadow: 0 8px 40px rgba(20, 6, 0, 0.9); }
+    .m7b-spark { position: absolute; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%;
+      background: radial-gradient(circle, #fff 0%, #ffe8a8 35%, rgba(255, 200, 80, 0) 70%); opacity: 0; }
+  </style>
+  <!-- Scene 7b (46.6-56.4 s): the missions page changes theme for each festival (PK, 29-11-2026).
+       The themed pages are re-colours of the real player missions page (assets/missions/theme-<key>.png): only the page
+       colours change, the photos and icons stay. They are illustrations, not real theme designs.
+       Voice (PK's file, scene time, starts 0.15): "ปรับธีมภารกิจได้ตามใจ" 0.2 | "ไม่ว่าเทศกาลไหนก็ไม่พลาด" about 2.15 |
+       "ต่อยอดโอกาสทางธุรกิจ" 4.75 | "ให้สมาชิกตื่นตาตื่นใจทุกครั้งที่เข้ามาเล่น" 6.4 to 9.45. -->
+  <div id="root" data-composition-id="m7b" data-width="1080" data-height="1920">
+    <div class="scene-bg" data-layout-ignore></div>
+    <div class="m7b-glow" id="m7b-glow-cny" style="background: radial-gradient(40% 40% at 50% 50%, rgba(255, 70, 50, 0.55), transparent 70%)" data-layout-ignore></div>
+    <div class="m7b-glow" id="m7b-glow-songkran" style="background: radial-gradient(40% 40% at 50% 50%, rgba(80, 210, 255, 0.5), transparent 70%)" data-layout-ignore></div>
+    <div class="m7b-glow" id="m7b-glow-halloween" style="background: radial-gradient(40% 40% at 50% 50%, rgba(170, 70, 255, 0.55), transparent 70%)" data-layout-ignore></div>
+    <div class="m7b-glow" id="m7b-glow-christmas" style="background: radial-gradient(40% 40% at 50% 50%, rgba(60, 220, 120, 0.45), transparent 70%)" data-layout-ignore></div>
+
+    <h2 class="h2" style="top: 170px; font-size: 100px"><span id="m7b-h1">ธีมภารกิจ</span><br /><span id="m7b-h2"><em>เปลี่ยนได้ทุกเทศกาล</em></span></h2>
+
+    <!-- decorations around the big phone, one set per theme -->
+    <div class="m7b-deco" id="m7b-d-cny" data-layout-ignore>
+      <img id="m7b-lan1" src="assets/deco/lantern.png" style="left: 110px; top: 360px; width: 190px" alt="" />
+      <img id="m7b-lan2" src="assets/deco/lantern.png" style="left: 780px; top: 330px; width: 190px" alt="" />
+      <img id="m7b-plum" src="assets/deco/plum.png" style="left: -10px; top: 1260px; width: 380px" alt="" />
+    </div>
+    <div class="m7b-deco" id="m7b-d-songkran" data-layout-ignore>
+      <img id="m7b-splash" src="assets/deco/splash.png" style="left: 640px; top: 330px; width: 440px" alt="" />
+      <img id="m7b-fr1" src="assets/deco/frangipani.png" style="left: 30px; top: 1240px; width: 230px" alt="" />
+      <img id="m7b-fr2" src="assets/deco/frangipani.png" style="left: 830px; top: 1330px; width: 200px" alt="" />
+    </div>
+    <div class="m7b-deco" id="m7b-d-halloween" data-layout-ignore>
+      <img id="m7b-bats" src="assets/deco/bats.png" style="left: 560px; top: 280px; width: 500px" alt="" />
+      <img id="m7b-pump" src="assets/deco/pumpkins.png" style="left: 0px; top: 1380px; width: 420px" alt="" />
+    </div>
+    <div class="m7b-deco" id="m7b-d-christmas" data-layout-ignore>
+      <i class="m7b-snow" id="m7b-sn0" style="left:20px;top:300px;width:10px;height:10px"></i>
+      <i class="m7b-snow" id="m7b-sn1" style="left:157px;top:551px;width:14px;height:14px"></i>
+      <i class="m7b-snow" id="m7b-sn2" style="left:294px;top:802px;width:20px;height:20px"></i>
+      <i class="m7b-snow" id="m7b-sn3" style="left:431px;top:1053px;width:10px;height:10px"></i>
+      <i class="m7b-snow" id="m7b-sn4" style="left:568px;top:404px;width:14px;height:14px"></i>
+      <i class="m7b-snow" id="m7b-sn5" style="left:705px;top:655px;width:20px;height:20px"></i>
+      <i class="m7b-snow" id="m7b-sn6" style="left:842px;top:906px;width:10px;height:10px"></i>
+      <i class="m7b-snow" id="m7b-sn7" style="left:979px;top:1157px;width:14px;height:14px"></i>
+      <i class="m7b-snow" id="m7b-sn8" style="left:76px;top:508px;width:20px;height:20px"></i>
+      <i class="m7b-snow" id="m7b-sn9" style="left:213px;top:759px;width:10px;height:10px"></i>
+      <i class="m7b-snow" id="m7b-sn10" style="left:350px;top:1010px;width:14px;height:14px"></i>
+      <i class="m7b-snow" id="m7b-sn11" style="left:487px;top:361px;width:20px;height:20px"></i>
+      <i class="m7b-snow" id="m7b-sn12" style="left:624px;top:612px;width:10px;height:10px"></i>
+      <i class="m7b-snow" id="m7b-sn13" style="left:761px;top:863px;width:14px;height:14px"></i>
+      <i class="m7b-snow" id="m7b-sn14" style="left:898px;top:1114px;width:20px;height:20px"></i>
+      <i class="m7b-snow" id="m7b-sn15" style="left:1035px;top:465px;width:10px;height:10px"></i>
+      <i class="m7b-snow" id="m7b-sn16" style="left:132px;top:716px;width:14px;height:14px"></i>
+      <i class="m7b-snow" id="m7b-sn17" style="left:269px;top:967px;width:20px;height:20px"></i>
+      <i class="m7b-snow" id="m7b-sn18" style="left:406px;top:318px;width:10px;height:10px"></i>
+      <i class="m7b-snow" id="m7b-sn19" style="left:543px;top:569px;width:14px;height:14px"></i>
+      <i class="m7b-snow" id="m7b-sn20" style="left:680px;top:820px;width:20px;height:20px"></i>
+      <i class="m7b-snow" id="m7b-sn21" style="left:817px;top:1071px;width:10px;height:10px"></i>
+      <i class="m7b-snow" id="m7b-sn22" style="left:954px;top:422px;width:14px;height:14px"></i>
+      <i class="m7b-snow" id="m7b-sn23" style="left:51px;top:673px;width:20px;height:20px"></i>
+      <i class="m7b-snow" id="m7b-sn24" style="left:188px;top:924px;width:10px;height:10px"></i>
+      <i class="m7b-snow" id="m7b-sn25" style="left:325px;top:1175px;width:14px;height:14px"></i>
+    </div>
+
+    <!-- small phones for the year of themes; they start where the big phone is and fan out -->
+    <div class="m7b-phone" id="m7b-s1" data-layout-allow-overlap><div class="m7b-ph"><img src="assets/missions/theme-cny.png" alt="" /></div></div>
+    <div class="m7b-phone" id="m7b-s2" data-layout-allow-overlap><div class="m7b-ph"><img src="assets/missions/theme-songkran.png" alt="" /></div></div>
+    <div class="m7b-phone" id="m7b-s3" data-layout-allow-overlap><div class="m7b-ph"><img src="assets/missions/theme-halloween.png" alt="" /></div></div>
+
+    <!-- the big phone: the real page, then each theme wipes in over it -->
+    <div class="m7b-phone" id="m7b-big" data-layout-allow-overlap>
+      <div class="m7b-ph">
+        <img src="assets/missions/missions-list.png" alt="" />
+        <img id="m7b-t-cny" src="assets/missions/theme-cny.png" alt="" />
+        <img id="m7b-t-songkran" src="assets/missions/theme-songkran.png" alt="" />
+        <img id="m7b-t-halloween" src="assets/missions/theme-halloween.png" alt="" />
+        <img id="m7b-t-christmas" src="assets/missions/theme-christmas.png" alt="" />
+        <div id="m7b-edge"></div>
+      </div>
+    </div>
+    <div id="m7b-fade" data-layout-ignore></div>
+
+    <div id="m7b-pill" data-layout-allow-overlap>
+      <span class="m7b-name" id="m7b-n-cny" style="background: linear-gradient(160deg, #ffe08a, #f2b630)">ตรุษจีน</span>
+      <span class="m7b-name" id="m7b-n-songkran" style="background: linear-gradient(160deg, #c8f4ff, #6fd6f0)">สงกรานต์</span>
+      <span class="m7b-name" id="m7b-n-halloween" style="background: linear-gradient(160deg, #ffc98a, #ff8e2c)">ฮาโลวีน</span>
+      <span class="m7b-name" id="m7b-n-christmas" style="background: linear-gradient(160deg, #ffd0c8, #fa7064)">คริสต์มาส</span>
+    </div>
+
+    <div class="m7b-label" id="m7b-l1" style="left: 37px"><b style="background: #f2c45c">ตรุษจีน</b></div>
+    <div class="m7b-label" id="m7b-l2" style="left: 292px"><b style="background: #70d6f0">สงกรานต์</b></div>
+    <div class="m7b-label" id="m7b-l3" style="left: 548px"><b style="background: #ff8e2c">ฮาโลวีน</b></div>
+    <div class="m7b-label" id="m7b-l4" style="left: 803px"><b style="background: #fa7064">คริสต์มาส</b></div>
+    <p id="m7b-foot">เว็บคุณ <span class="hl">สดใหม่ตลอดปี</span></p>
+
+    <i class="m7b-spark" id="m7b-k1" style="left: 120px; top: 560px" data-layout-ignore></i>
+    <i class="m7b-spark" id="m7b-k2" style="left: 470px; top: 520px" data-layout-ignore></i>
+    <i class="m7b-spark" id="m7b-k3" style="left: 990px; top: 600px" data-layout-ignore></i>
+    <i class="m7b-spark" id="m7b-k4" style="left: 300px; top: 1150px" data-layout-ignore></i>
+    <i class="m7b-spark" id="m7b-k5" style="left: 780px; top: 1160px" data-layout-ignore></i>
+    <i class="m7b-spark" id="m7b-k6" style="left: 60px; top: 1050px" data-layout-ignore></i>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const hide = (sel) => { gsap.set(sel, { opacity: 0 }); tl.set(sel, { opacity: 0 }, 0); };
+      const THEMES = [["cny", 1.3], ["songkran", 2.3], ["halloween", 3.1], ["christmas", 3.9]];
+      const smalls = ["#m7b-s1", "#m7b-s2", "#m7b-s3"];
+      const labels = ["#m7b-l1", "#m7b-l2", "#m7b-l3", "#m7b-l4"];
+      const sparks = [1, 2, 3, 4, 5, 6].map((n) => "#m7b-k" + n);
+      hide(["#m7b-h2", ...smalls, ...labels, "#m7b-foot"]);
+      THEMES.forEach(([k]) => gsap.set("#m7b-t-" + k, { clipPath: "inset(0% 0% 100% 0%)" }));
+      gsap.set("#m7b-edge", { y: 0, opacity: 0 });
+      tl.set("#m7b-edge", { y: 0, opacity: 0 }, 0);
+
+      // the real page arrives
+      tl.fromTo("#m7b-h1", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.05);
+      tl.fromTo("#m7b-big", { y: 700, opacity: 0, rotation: -6 }, { y: 0, opacity: 1, rotation: 0, duration: 0.8, ease: "power3.out" }, 0.05);
+      tl.fromTo("#m7b-h2", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.8)" }, 1.0);
+
+      // each festival wipes down over the page, with its name, its light and its decorations
+      THEMES.forEach(([k, t], i) => {
+        tl.fromTo("#m7b-t-" + k, { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.45, ease: "power2.inOut" }, t);
+        tl.fromTo("#m7b-edge", { y: 0, opacity: 1 }, { y: 1272, duration: 0.45, ease: "power2.inOut", immediateRender: false }, t);
+        tl.to("#m7b-edge", { opacity: 0, duration: 0.12 }, t + 0.45);
+        tl.to("#m7b-big", { scale: 1.03, duration: 0.15, ease: "power2.out", yoyo: true, repeat: 1 }, t + 0.35);
+        tl.fromTo("#m7b-n-" + k, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(3)" }, t + 0.1);
+        tl.fromTo("#m7b-glow-" + k, { opacity: 0 }, { opacity: 1, duration: 0.4 }, t);
+        tl.fromTo("#m7b-d-" + k, { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, t + 0.2);
+        if (i > 0) {
+          const [p] = THEMES[i - 1];
+          tl.to(["#m7b-n-" + p, "#m7b-glow-" + p, "#m7b-d-" + p], { opacity: 0, duration: 0.25 }, t);
+        }
+      });
+      // a little life in the decorations while they are on screen
+      tl.fromTo(["#m7b-lan1", "#m7b-lan2"], { rotation: -6 }, { rotation: 6, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 1, transformOrigin: "50% 0%" }, 1.4);
+      tl.fromTo("#m7b-splash", { y: 20 }, { y: -20, duration: 0.8, ease: "sine.inOut" }, 2.4);
+      tl.fromTo("#m7b-bats", { x: 30, y: 10 }, { x: -30, y: -20, duration: 0.8, ease: "sine.inOut" }, 3.2);
+      tl.fromTo(".m7b-snow", { y: 0 }, { y: 320, duration: 2.5, ease: "none", stagger: { each: 0.02 } }, 3.95);
+
+      // "ต่อยอดโอกาสทางธุรกิจ": one phone becomes a year of themes
+      const SLOTS = [[-383, -225, -7], [-128, -255, -2.5], [128, -255, 2.5], [383, -225, 7]];
+      tl.to(["#m7b-n-christmas", "#m7b-glow-christmas", "#m7b-d-christmas"], { opacity: 0, duration: 0.3 }, 4.75);
+      tl.to("#m7b-big", { x: SLOTS[3][0], y: SLOTS[3][1], rotation: SLOTS[3][2], scale: 0.4, duration: 0.7, ease: "power3.inOut" }, 4.75);
+      smalls.forEach((s, i) => {
+        tl.fromTo(s, { x: 0, y: 500, rotation: 0, scale: 0.4, opacity: 0 },
+          { x: SLOTS[i][0], y: SLOTS[i][1], rotation: SLOTS[i][2], scale: 0.4, opacity: 1, duration: 0.7, ease: "back.out(1.2)" }, 4.85 + i * 0.08);
+      });
+      labels.forEach((l, i) => tl.fromTo(l, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2.5)" }, 5.25 + i * 0.15));
+
+      // "ให้สมาชิกตื่นตาตื่นใจ...": the line lands, the phones hop one after another, sparkles
+      tl.fromTo("#m7b-foot", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 6.5);
+      [...smalls, "#m7b-big"].forEach((s, i) => {
+        tl.to(s, { y: "-=40", duration: 0.22, ease: "power2.out", yoyo: true, repeat: 1 }, 6.9 + i * 0.16);
+      });
+      sparks.forEach((s, i) => tl.fromTo(s, { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1.6, duration: 0.3, ease: "power2.out", yoyo: true, repeat: 1 }, 7.0 + i * 0.22));
+      window.__timelines["m7b"] = tl;
+    })();
+  </script>
+</template>

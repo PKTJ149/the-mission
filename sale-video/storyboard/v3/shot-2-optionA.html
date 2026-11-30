@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>SmartGame film v3: shot 2, option A (hero objects, then copied)</title>
+<!-- PK chose option A for the problem shot (22-11-2026). Four beats; open with ?shot=1 … 4 at 1080x1920.
+     1 "กล่องสุ่ม" (hero box) | 2 "วงล้อ" (hero wheel; "เปิดไพ่" works the same way with the card)
+     3 "เว็บไหนก็มี" (copied until the colour is gone) | 4 "ต้องซื้ออีกระบบ" (the tower of systems) -->
+<style>
+  @font-face { font-family: "Plex Thai"; font-weight: 600; src: url("../../film/assets/fonts/IBMPlexSansThai-SemiBold.ttf"); }
+  @font-face { font-family: "Plex Thai"; font-weight: 700; src: url("../../film/assets/fonts/IBMPlexSansThai-Bold.ttf"); }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #000; font-family: "Plex Thai", sans-serif; color: #fff; }
+  .shot { position: relative; width: 1080px; height: 1920px; overflow: hidden; display: none; }
+  body[data-shot="1"] #b1, body[data-shot="2"] #b2, body[data-shot="3"] #b3, body[data-shot="4"] #b4 { display: block; }
+  .warm { background: radial-gradient(70% 45% at 50% 58%, #6b4a12 0%, #2c1d08 40%, #0d0a06 75%, #050403 100%); }
+  .word { position: absolute; left: 0; right: 0; text-align: center; font-weight: 700; letter-spacing: -4px; line-height: 1; }
+  .count { position: absolute; left: 70px; top: 190px; font-size: 46px; font-weight: 600; color: #e9c877; letter-spacing: 3px; }
+  .obj { position: absolute; }
+
+  /* ---------- 1: the box slams down, full frame ---------- */
+  #b1 .word { top: 300px; font-size: 250px; color: #ffe9a8; text-shadow: 0 0 80px rgba(255, 190, 60, .7), 0 10px 0 rgba(0,0,0,.4); }
+  #b1 .ring { position: absolute; left: 50%; top: 1500px; border-radius: 50%; border: 6px solid rgba(255, 220, 130, .7); transform: translate(-50%, -50%) scaleY(.28); }
+  #b1 .floor { position: absolute; left: 50%; top: 1500px; width: 1300px; height: 300px; margin: -150px 0 0 -650px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 200, 80, .75), transparent); filter: blur(20px); }
+  #b1 .obj { left: 20px; top: 560px; width: 1040px; filter: drop-shadow(0 60px 60px rgba(0,0,0,.7)); }
+  #b1 .dust { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: #ffe7a0; box-shadow: 0 0 20px #ffcf5a; }
+  /* speed lines above the box: it has just landed */
+  #b1 .streak { position: absolute; width: 10px; border-radius: 10px; background: linear-gradient(180deg, transparent, rgba(255, 230, 160, .8)); }
+
+  /* ---------- 2: the wheel spins in, bigger than the frame ---------- */
+  #b2 .word { top: 370px; font-size: 290px; color: #ffe9a8; text-shadow: 0 0 80px rgba(255, 190, 60, .7), 0 10px 0 rgba(0,0,0,.4); }
+  #b2 .obj { left: -210px; top: 760px; width: 1500px; transform: rotate(18deg); filter: drop-shadow(0 0 80px rgba(255, 190, 60, .6)); }
+  #b2 .ghost { position: absolute; left: -210px; top: 760px; width: 1500px; opacity: .35; filter: blur(14px); }
+  #b2 .past { position: absolute; top: 250px; font-size: 70px; font-weight: 700; color: rgba(255, 233, 168, .35); }
+
+  /* ---------- 3: copied a hundred times; the colour fades the further the copy ---------- */
+  #b3 { background: radial-gradient(60% 40% at 50% 50%, #3a2c14 0%, #17130d 45%, #070707 100%); }
+  #b3 .clone { position: absolute; background: center / contain no-repeat; }
+  #b3 .plate { z-index: 50; position: absolute; left: 0; right: 0; top: 760px; padding: 50px 0 60px; background: rgba(8, 8, 10, .78); border-block: 3px solid rgba(255,255,255,.25); text-align: center; backdrop-filter: blur(10px); }
+  #b3 .plate small { display: block; font-size: 60px; font-weight: 600; color: #b9bcc7; }
+  #b3 .plate b { display: block; font-size: 220px; font-weight: 700; line-height: 1.05; letter-spacing: -4px; color: #f1f2f6; }
+  #b3 .tag { z-index: 40; position: absolute; padding: 6px 20px; border-radius: 10px; background: rgba(0,0,0,.7); border: 2px solid rgba(255,255,255,.3); font-size: 34px; font-weight: 600; color: #d9dbe3; }
+
+  /* ---------- 4: every new game is another system to buy. The tower leans. ---------- */
+  #b4 { background: radial-gradient(70% 45% at 50% 70%, #33343d 0%, #15161b 55%, #07070a 100%); }
+  #b4 h2 { position: absolute; left: 0; right: 0; top: 190px; text-align: center; font-size: 130px; font-weight: 700; line-height: 1.1; letter-spacing: -2px; }
+  #b4 h2 em { display: block; font-style: normal; color: #ff6b6b; text-shadow: 0 0 60px rgba(255, 70, 70, .5); }
+  #b4 .crate { position: absolute; left: 290px; width: 500px; height: 250px; border-radius: 26px; border: 4px solid rgba(255,255,255,.3);
+    background: linear-gradient(160deg, #5a5d6b, #2a2c36); box-shadow: 0 30px 50px rgba(0,0,0,.6), inset 0 3px 0 rgba(255,255,255,.25); display: flex; align-items: center; gap: 24px; padding: 0 34px; }
+  #b4 .crate i { flex: none; width: 170px; height: 170px; background: center / contain no-repeat; filter: grayscale(1) brightness(1.2); }
+  #b4 .crate b { font-size: 62px; font-weight: 700; color: #e9eaf0; white-space: nowrap; }
+  #b4 .price { position: absolute; padding: 12px 30px; border-radius: 16px; background: #ff5a5f; font-size: 50px; font-weight: 700; white-space: nowrap; box-shadow: 0 16px 40px rgba(0,0,0,.6), 0 0 50px rgba(255, 70, 70, .6); }
+  #b4 .ground { position: absolute; left: 50%; top: 1790px; width: 1000px; height: 160px; margin-left: -500px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.8), transparent); }
+  /* the next crate is still falling */
+  #b4 .falling { opacity: .9; filter: blur(3px); }
+</style>
+</head>
+<body>
+  <section class="shot warm" id="b1">
+    <p class="count">01 · เกมที่ทุกเว็บมี</p>
+    <p class="word">กล่องสุ่ม</p>
+    <div class="floor"></div>
+    <div class="ring" style="width: 900px; height: 900px"></div>
+    <div class="ring" style="width: 1300px; height: 1300px; opacity: .5"></div>
+    <div class="ring" style="width: 1750px; height: 1750px; opacity: .25"></div>
+    <div id="streaks"></div>
+    <img class="obj" src="../../assets/games/stack/giftbox-open.png" alt="">
+    <div id="dust"></div>
+  </section>
+
+  <section class="shot warm" id="b2">
+    <p class="count">03 · เกมที่ทุกเว็บมี</p>
+    <p class="past" style="left: 70px">กล่องสุ่ม</p><p class="past" style="left: 440px">เปิดไพ่</p>
+    <p class="word">วงล้อ</p>
+    <img class="ghost" style="transform: rotate(4deg)" src="../../assets/games/stack/wheel-gold.png" alt="">
+    <img class="ghost" style="transform: rotate(11deg); opacity: .5" src="../../assets/games/stack/wheel-gold.png" alt="">
+    <img class="obj" src="../../assets/games/stack/wheel-gold.png" alt="">
+  </section>
+
+  <section class="shot" id="b3">
+    <div id="clones"></div>
+    <span class="tag" style="left: 120px; top: 520px">เว็บ A</span><span class="tag" style="left: 760px; top: 420px">เว็บ B</span>
+    <span class="tag" style="left: 90px; top: 1330px">เว็บ C</span><span class="tag" style="left: 800px; top: 1480px">เว็บ D</span>
+    <span class="tag" style="left: 470px; top: 260px">เว็บ E</span><span class="tag" style="left: 480px; top: 1640px">เว็บ F</span>
+    <div class="plate"><small>กล่องสุ่ม · เปิดไพ่ · วงล้อ</small><b>เว็บไหนก็มี</b></div>
+  </section>
+
+  <section class="shot" id="b4">
+    <h2>อยากได้เกมใหม่?<em>ต้องซื้ออีกระบบ</em></h2>
+    <div class="ground"></div>
+    <div id="tower"></div>
+  </section>
+
+<script>
+  document.body.dataset.shot = new URLSearchParams(location.search).get("shot") || "1";
+  const g = "../../assets/games/";
+  const el = (parent, cls, css, html = "") => { const d = document.createElement("div"); d.className = cls; d.style.cssText = css; d.innerHTML = html; document.getElementById(parent).appendChild(d); return d; };
+
+  // 1: dust thrown out by the landing, and speed lines above the box (fixed positions)
+  [[150, 1380, 1], [260, 1250, .7], [90, 1520, 1.3], [920, 1400, 1], [840, 1260, .8], [990, 1540, 1.4], [380, 1640, .9], [700, 1660, 1.1], [540, 1700, .6], [60, 1300, .5], [1010, 1280, .6]]
+    .forEach(([x, y, s]) => el("dust", "dust", `left:${x}px;top:${y}px;transform:scale(${s})`));
+  [[260, 520, 260], [420, 470, 340], [560, 440, 380], [700, 480, 320], [840, 530, 250]].forEach(([x, y, h]) => el("streaks", "streak", `left:${x}px;top:${y}px;height:${h}px`));
+
+  // 3: 8 rings of copies around the centre. Each ring out is smaller and has lost more colour.
+  const pics = ["stack/giftbox-open.png", "stack/card-open.png", "stack/wheel-gold.png"];
+  let n = 0;
+  for (let ring = 0; ring < 8; ring++) {
+    const count = ring === 0 ? 3 : 6 + ring * 5, r = ring === 0 ? 150 : 170 + ring * 150, size = 330 - ring * 30, grey = Math.min(1, ring / 4);
+    for (let i = 0; i < count; i++) {
+      const a = (i / count) * Math.PI * 2 + ring * 0.5, x = 540 + Math.cos(a) * r * 0.82, y = 960 + Math.sin(a) * r * 1.25;
+      el("clones", "clone", `left:${x - size / 2}px;top:${y - size / 2}px;width:${size}px;height:${size}px;z-index:${20 - ring};background-image:url(${g}${pics[n++ % 3]});` +
+        `filter:grayscale(${grey}) brightness(${1 - ring * 0.07}) blur(${ring > 5 ? 2 : 0}px);transform:rotate(${(i % 5) * 9 - 18}deg)`);
+    }
+  }
+
+  // 4: four crates, each leaning a little more than the one below; a fifth is still falling
+  const crates = [["stack/wheel-gold.png", "ระบบ 1", 0, 0], ["stack/giftbox-open.png", "ระบบ 2", -3, 18], ["stack/card-open.png", "ระบบ 3", 4, -10], ["stack/wheel-gold.png", "ระบบ 4", -7, 34]];
+  crates.forEach(([pic, name, rot, dx], i) => {
+    el("tower", "crate", `top:${1530 - i * 262}px;transform:translateX(${dx}px) rotate(${rot}deg)`, `<i style="background-image:url(${g}${pic})"></i><b>${name}</b>`);
+    el("tower", "price", `left:${i % 2 ? 60 : 760}px;top:${1600 - i * 262}px;transform:rotate(${i % 2 ? -8 : 7}deg)`, "+ ซื้อเพิ่ม");
+  });
+  el("tower", "crate falling", "top:330px;transform:translateX(70px) rotate(14deg);display:none", "");
+</script>
+</body>
+</html>

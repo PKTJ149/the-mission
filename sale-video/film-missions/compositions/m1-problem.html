@@ -1,0 +1,62 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .phc { position: absolute; inset: 0; border-radius: 130.5px; overflow: hidden; }
+    .phc img { position: absolute; left: -1.28%; top: 0; width: 102.06%; height: 100%; display: block; }
+    #m1-card { overflow: hidden; border-radius: 22px; }
+    .m1-dot { position: absolute; left: 569px; top: 81px; width: 24.75px; height: 24.75px; border-radius: 50%; }
+    .m1-st { position: absolute; left: 612px; top: 63px; font-size: 31px; font-weight: 700; white-space: nowrap; line-height: normal; }
+  </style>
+  <!-- Scene 1 (0-8 s): storyboard frames 1-3 (Frame 1618877042-44). Voice (scene time): "ลูกค้าเข้ามาฝาก" 0.5 | "เล่นจบ" 2.64 | "แล้วก็เงียบไปเลย" 4.16 | "พรุ่งนี้จะเจอกันอีกไหมนะ" 6.14 -->
+  <div id="root" data-composition-id="m1" data-width="1080" data-height="1920">
+    <div class="scene-bg" data-layout-ignore></div>
+    <div class="fg" id="m1-ph" style="--x:25.85;--y:444.2;--w:341.893;--h:709.635;" data-layout-allow-overlap><div class="phc"><img src="assets/missions-v3/phone-home.png" alt="" /><img id="m1-phg" src="assets/missions-v3/phone-home-gray.png" alt="" /></div></div>
+    <p class="ttl" id="m1-t1" style="--y:88;--fs:34.547;"><span id="m1-t1a">ลูกค้าฝาก</span>&nbsp;&nbsp;<span id="m1-t1b">เล่นเกม</span></p>
+    <p class="ttl" id="m1-t2" style="--y:145;--fs:57.578;">แล้วก็<em>หายไป</em></p>
+    <div class="fg" id="m1-card" style="--x:28;--y:225;--w:372;--h:164;" data-layout-allow-overlap><img class="fill" src="assets/missions-v3/customer-card-clean.png" alt="" style="" /><i class="m1-dot" id="m1-don" style="background:#06ff0e;box-shadow:0 0 18px #06ff0e"></i><b class="m1-st" id="m1-son" style="color:#06ff0e">Online</b><i class="m1-dot" id="m1-doff" style="background:#ff0606"></i><b class="m1-st" id="m1-soff" style="color:#ff0606">offline 20 hrs</b></div>
+    <p class="ttl" id="m1-t3" style="--y:93;--fs:34.547;">พรุ่งนี้...เขาจะกลับมาไหม ?</p>
+    <p class="ttl" id="m1-q" style="--y:286;--fs:347.385;color:#ff7044;text-shadow:0 0 60px rgba(255,112,68,0.45)">?</p>
+    <div class="cal" id="m1-w-d1" style="--x:37;--y:775" data-layout-allow-overlap><div class="c0"><img src="assets/missions-v3/calendar.svg" alt="" /><b>วันที่</b><i>1</i></div><div class="c1" id="m1-w-k1"><img src="assets/missions-v3/check.svg" alt="" /></div></div>
+    <div class="cal" id="m1-w-d2" style="--x:89;--y:775" data-layout-allow-overlap><div class="c0"><img src="assets/missions-v3/calendar.svg" alt="" /><b>วันที่</b><i>2</i></div><div class="c1" id="m1-w-k2"><img src="assets/missions-v3/check.svg" alt="" /></div></div>
+    <div class="cal" id="m1-w-d3" style="--x:141;--y:775" data-layout-allow-overlap><div class="c0"><img src="assets/missions-v3/calendar.svg" alt="" /><b>วันที่</b><i>3</i></div><div class="c1" id="m1-w-k3"><img src="assets/missions-v3/check.svg" alt="" /></div></div>
+    <div class="cal" id="m1-w-d4" style="--x:193;--y:775" data-layout-allow-overlap><div class="c0"><img src="assets/missions-v3/calendar.svg" alt="" /><b>วันที่</b><i>4</i></div><div class="c1" id="m1-w-k4"><img src="assets/missions-v3/check.svg" alt="" /></div></div>
+    <div class="cal" id="m1-w-d5" style="--x:245;--y:775" data-layout-allow-overlap><div class="c0"><img src="assets/missions-v3/calendar.svg" alt="" /><b>วันที่</b><i>5</i></div><div class="c1" id="m1-w-k5"><img src="assets/missions-v3/check.svg" alt="" /></div></div>
+    <div class="cal" id="m1-w-d6" style="--x:297;--y:775" data-layout-allow-overlap><div class="c0"><img src="assets/missions-v3/calendar.svg" alt="" /><b>วันที่</b><i>6</i></div><div class="c1" id="m1-w-k6"><img src="assets/missions-v3/check.svg" alt="" /></div></div>
+    <div class="cal" id="m1-w-d7" style="--x:349;--y:775" data-layout-allow-overlap><div class="c0"><img src="assets/missions-v3/calendar.svg" alt="" /><b>วันที่</b><i>7</i></div><div class="c1" id="m1-w-k7"><img src="assets/missions-v3/check.svg" alt="" /></div></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const hide = (sel) => { gsap.set(sel, { opacity: 0 }); tl.set(sel, { opacity: 0 }, 0); };
+      // a day chip turns into the orange tick
+      const tick = (p, d, t) => tl.fromTo(`#${p}-k${d}`, { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(3)" }, t);
+      // today's chip is drawn bigger in the storyboard (55 px instead of 43)
+      const big = (p, d, t, s) => tl.to(`#${p}-d${d}`, { scale: s, duration: 0.35, ease: "back.out(2)" }, t);
+      // frame 1: the customer plays (card online); frame 2: gone (offline, phone grey); frame 3: will they come back?
+      const days = [1, 2, 3, 4, 5, 6, 7].map((d) => "#m1-w-d" + d);
+      hide(["#m1-t1a", "#m1-t1b", "#m1-t2", "#m1-t3", "#m1-q", "#m1-phg", "#m1-doff", "#m1-soff", ...days]);
+      gsap.set("#m1-ph", { rotation: 5.27 });
+      tl.set("#m1-ph", { rotation: 5.27 }, 0);
+      tl.fromTo("#m1-ph", { y: 700, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: "power3.out" }, 0.05);
+      tl.fromTo("#m1-t1a", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.45);
+      tl.fromTo("#m1-card", { opacity: 0, x: -500 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }, 0.6);
+      tl.fromTo("#m1-don", { scale: 1 }, { scale: 1.5, duration: 0.35, ease: "sine.inOut", yoyo: true, repeat: 5 }, 1.2);
+      tl.fromTo("#m1-t1b", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 2.64);
+      // gone
+      tl.fromTo("#m1-t2", { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.8)" }, 4.1);
+      tl.to("#m1-card", { y: 40.5, duration: 0.45, ease: "power2.out" }, 4.1);
+      tl.to(["#m1-don", "#m1-son"], { opacity: 0, duration: 0.2 }, 4.3);
+      tl.fromTo(["#m1-doff", "#m1-soff"], { opacity: 0 }, { opacity: 1, duration: 0.25 }, 4.35);
+      tl.to("#m1-ph", { x: 13.5, y: 40.5, duration: 0.6, ease: "power2.out" }, 4.1);
+      tl.fromTo("#m1-phg", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 4.15);
+      // will they come back?
+      tl.to(["#m1-t1", "#m1-t2", "#m1-card"], { opacity: 0, y: "-=30", duration: 0.3, ease: "power2.in" }, 5.9);
+      tl.fromTo("#m1-t3", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 6.1);
+      tl.to("#m1-ph", { y: -510.75, opacity: 0.56, duration: 0.8, ease: "power3.inOut" }, 5.95);
+      tl.fromTo("#m1-q", { opacity: 0, scale: 0.3, rotation: -12 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.6, ease: "back.out(2)" }, 6.35);
+      tl.fromTo(days, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)", stagger: 0.06 }, 6.7);
+      tl.to("#m1-q", { scale: 1.06, duration: 0.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, 7.1);
+      window.__timelines["m1"] = tl;
+    })();
+  </script>
+</template>

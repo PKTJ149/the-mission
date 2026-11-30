@@ -1,0 +1,273 @@
+/* Featured "ภารกิจ" menu item (our own addition, PK 22-11-2026): orange and white, as loud as the
+   Minigames row above it but clearly a different product. One 6 s loop; only transform, opacity
+   and stroke-dashoffset animate. */
+
+.icon {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  /* keep the row as tall as the other menu items (their icons are 14px) */
+  margin: -3px 8px -3px -4px;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.4));
+  transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :where(a, div):hover > .icon {
+    transform: scale(1.12);
+  }
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  width: 26px;
+  height: 26px;
+  overflow: visible;
+}
+
+/* the whole board: a little hop and tilt as each tick lands (about 16 %, 26 % and 36 % of the loop), then a
+   bounce and a happy wiggle when the star pops (PK, 24-11-2026: make the icon move) */
+.board {
+  transform-box: view-box;
+  transform-origin: 13px 24px;
+  animation: board 6s infinite;
+}
+
+@keyframes board {
+  0%,
+  12% {
+    transform: none;
+  }
+  16% {
+    transform: translateY(-1.4px) rotate(-5deg);
+  }
+  21% {
+    transform: none;
+  }
+  26% {
+    transform: translateY(-1.4px) rotate(5deg);
+  }
+  31% {
+    transform: none;
+  }
+  36% {
+    transform: translateY(-1.4px) rotate(-5deg);
+  }
+  41% {
+    transform: none;
+  }
+  46% {
+    transform: translateY(-2.6px) scale(1.1);
+  }
+  50% {
+    transform: translateY(-1.5px) rotate(-9deg) scale(1.1);
+  }
+  54% {
+    transform: translateY(-1px) rotate(8deg) scale(1.06);
+  }
+  58% {
+    transform: rotate(-5deg) scale(1.03);
+  }
+  62% {
+    transform: rotate(2deg);
+  }
+  66%,
+  100% {
+    transform: none;
+  }
+}
+
+/* ticks draw themselves one after another */
+.tick {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: tick 6s infinite;
+}
+
+.tick2 {
+  animation-delay: 0.6s;
+}
+
+.tick3 {
+  animation-delay: 1.2s;
+}
+
+.star {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: star 6s infinite;
+}
+
+/* ---- the menu row: liquid glass (PK, 24-11-2026), with a light sweep when the star pops ----
+   Clear glass that blurs what is behind it, a bright rim and top edge, light bending up from the bottom edge, and
+   a glossy lens over the top half (.row::before). Clear while not open; tinted orange when this page is open. */
+.row {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  margin: 6px 0;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0.14) 55%, rgba(255, 255, 255, 0.22) 100%);
+  -webkit-backdrop-filter: blur(12px) saturate(105%);
+  backdrop-filter: blur(12px) saturate(105%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.35),
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.85),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.22),
+    inset 0 -10px 18px -8px rgba(255, 255, 255, 0.3),
+    inset 6px 0 14px -10px rgba(255, 255, 255, 0.45),
+    0 4px 12px -4px rgba(0, 0, 0, 0.35);
+  text-shadow: 0 1px 2px rgba(120, 45, 0, 0.55);
+  transition: box-shadow 150ms ease;
+}
+
+/* the glossy lens over the top half of the glass */
+.row::before {
+  content: "";
+  position: absolute;
+  inset: 1px 1px 50% 1px;
+  z-index: -1;
+  border-radius: 11px 11px 50% 50% / 11px 11px 10px 10px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.05) 100%);
+  pointer-events: none;
+}
+
+.row::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -45%;
+  width: 45%;
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.55) 50%, rgba(255, 255, 255, 0) 100%);
+  pointer-events: none;
+  animation: row-sweep 6s infinite;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .row:hover {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.1) 55%, rgba(255, 255, 255, 0.18) 100%);
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.55),
+      inset 0 1px 0.5px #fff,
+      inset 0 -1px 1px rgba(255, 255, 255, 0.3),
+      inset 0 -10px 18px -8px rgba(255, 255, 255, 0.45),
+      inset 6px 0 14px -10px rgba(255, 255, 255, 0.55),
+      0 6px 16px -4px rgba(0, 0, 0, 0.35);
+  }
+}
+
+.row.rowActive {
+  /* PK, 24-11-2026: clear glass until chosen; the open page shows its own colour */
+  background: linear-gradient(135deg, rgba(234, 88, 12, 0.95) 0%, rgba(249, 115, 22, 0.88) 52%, rgba(253, 186, 116, 0.8) 100%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  backdrop-filter: blur(12px) saturate(180%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.6),
+    inset 0 1px 0.5px #fff,
+    inset 0 -10px 18px -8px rgba(255, 200, 130, 0.8),
+    inset -3px 0 0 #fff,
+    0 4px 14px -2px rgba(247, 103, 7, 0.5);
+}
+
+/* ---- NEW badge: white with orange text ---- */
+.badge {
+  margin-left: auto;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(120, 45, 0, 0.45);
+  color: #d9480f;
+  text-shadow: none;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 14px;
+  letter-spacing: 0.04em;
+  animation: badge 6s infinite;
+}
+
+@keyframes tick {
+  0%,
+  8% {
+    stroke-dashoffset: 1;
+  }
+  16%,
+  80% {
+    stroke-dashoffset: 0;
+  }
+  88%,
+  100% {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes star {
+  0%,
+  42% {
+    opacity: 0;
+    transform: scale(0.2) rotate(-40deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.35) rotate(8deg);
+  }
+  56%,
+  80% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+  88%,
+  100% {
+    opacity: 0;
+    transform: scale(0.2) rotate(0deg);
+  }
+}
+
+@keyframes row-sweep {
+  0%,
+  42% {
+    transform: translateX(0);
+    animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1);
+  }
+  58%,
+  100% {
+    transform: translateX(340%);
+  }
+}
+
+@keyframes badge {
+  0%,
+  44%,
+  60%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.18);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .board {
+    animation: none;
+  }
+
+  .tick {
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+
+  .star {
+    opacity: 1;
+    animation: none;
+  }
+
+  .badge,
+  .row::after {
+    animation: none;
+  }
+}

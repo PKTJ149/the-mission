@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="th" data-resolution="portrait">
+  <head>
+    <meta charset="utf-8" />
+    <title>SmartPLAY missions film</title>
+    <!-- Missions sales film, storyline A "7 days" (stills in ../storyboard/missions-v1, script in ../VO-SCRIPT-MISSIONS.md).
+         Draft 1, 22-11-2026: 61 s, nine scenes. Draft 2, 29-11-2026: themes scene m7b added at 46.6 s (9.8 s), film 70.8 s, music extended by repeating 36.8-46.6 s, each timed to its voice line (PK's take 3, cut into nine files).
+         Scene cuts: 0 / 8 / 13.6 / 20.4 / 27.6 / 34 / 39 / 46.6 / 54 s. Music: HeyGen catalog, PK's pick "A". -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "PlexThai"; src: url("assets/fonts/IBMPlexSansThai-SemiBold.ttf"); font-weight: 600; }
+      @font-face { font-family: "PlexThai"; src: url("assets/fonts/IBMPlexSansThai-Bold.ttf"); font-weight: 700; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0d0503; }
+      #root { font-family: "PlexThai", sans-serif; color: #fff; }
+      .center { position: absolute; left: 0; width: 1080px; text-align: center; }
+      .scene-bg { position: absolute; inset: 0; background: radial-gradient(70% 45% at 50% 55%, #5a2408 0%, #33130a 42%, #1c0a05 75%, #0d0503 100%); }
+
+      /* shared pieces, taken from the approved stills */
+      .kicker { position: absolute; left: 0; right: 0; top: 190px; text-align: center; font-size: 54px; font-weight: 700; color: #ffd8a8; letter-spacing: 2px; }
+      .h2 { position: absolute; left: 0; right: 0; text-align: center; font-size: 124px; font-weight: 700; line-height: 1.12; letter-spacing: -2px; text-shadow: 0 8px 40px rgba(40, 12, 0, 0.9); }
+      .h2 em, .hl { font-style: normal; color: #ff8a3d; text-shadow: 0 0 50px rgba(255, 122, 47, 0.55), 0 8px 40px rgba(20, 6, 0, 0.9); }
+      .h2 span { display: inline-block; }
+      /* the week: seven day chips; each has an "on" layer and a "now" ring that the scenes fade in */
+      .week { position: absolute; left: 50px; right: 50px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 14px; }
+      .dayw { position: relative; aspect-ratio: 1 / 1.25; }
+      .day { position: absolute; inset: 0; border-radius: 26px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+        border: 3px solid rgba(255, 255, 255, 0.22); background: rgba(255, 255, 255, 0.07); color: rgba(255, 255, 255, 0.5); font-size: 30px; font-weight: 600; }
+      .day b { font-size: 60px; line-height: 1; font-weight: 700; }
+      .day.on { opacity: 0; border-color: #fff; background: linear-gradient(170deg, #ffd43b, #f76707); color: #3a1502; box-shadow: 0 0 50px rgba(255, 170, 60, 0.8); }
+      .day.on.lit { opacity: 1; }
+      .day.on::after { content: "✓"; font-size: 40px; font-weight: 700; line-height: 1; }
+      .daynow { position: absolute; inset: 0; border-radius: 26px; border: 3px solid #ffd43b; box-shadow: 0 0 0 6px rgba(255, 212, 59, 0.35); opacity: 0; }
+      /* phone showing the real player missions page */
+      .ph { position: absolute; inset: 0; border: 14px solid #15151c; border-radius: 90px; overflow: hidden; background: #000 url("assets/missions/missions-list.png") top / cover no-repeat;
+        box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3), 0 60px 120px rgba(0, 0, 0, 0.7), 0 0 140px rgba(255, 150, 50, 0.5); }
+      /* a mission card: orange icon, condition, reward */
+      .taskw { position: absolute; left: 130px; width: 820px; }
+      .task { display: flex; align-items: center; gap: 26px; width: 820px; padding: 28px 34px; border-radius: 36px; background: linear-gradient(150deg, #fff, #ffecd6);
+        color: #3a1502; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55), 0 0 0 3px rgba(255, 255, 255, 0.6); }
+      .task i { flex: none; display: grid; place-items: center; width: 110px; height: 110px; border-radius: 28px; background: linear-gradient(160deg, #ff922b, #e8590c); font-style: normal; font-size: 62px; font-weight: 700; color: #fff; }
+      .task span { flex: 1; font-size: 34px; font-weight: 600; color: #8a4a1f; }
+      .task span b { display: block; font-size: 56px; font-weight: 700; color: #3a1502; line-height: 1.15; }
+      .task u { text-decoration: none; padding: 10px 26px; border-radius: 999px; background: #2f9e44; color: #fff; font-size: 40px; font-weight: 700; white-space: nowrap; }
+      .coin { position: absolute; left: 0; top: 0; width: 110px; height: 110px; border-radius: 50%; border: 6px solid #ffe38a; display: grid; place-items: center; font-size: 58px; font-weight: 700; color: #8a5a0c;
+        background: radial-gradient(circle at 35% 30%, #fff3b0, #ffc93c 45%, #c98700 100%); box-shadow: 0 0 50px rgba(255, 201, 60, 0.9); }
+      .rays { position: absolute; left: 50%; width: 2800px; height: 2800px; margin-left: -1400px; border-radius: 50%;
+        background: repeating-conic-gradient(from 5deg, rgba(255, 220, 140, 0.3) 0deg 3deg, transparent 3deg 13deg);
+        -webkit-mask: radial-gradient(circle, #000 8%, transparent 55%); mask: radial-gradient(circle, #000 8%, transparent 55%); }
+      .tapring { position: absolute; width: 160px; height: 160px; margin: -80px 0 0 -80px; border-radius: 50%; border: 8px solid #fff; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="70.8" data-width="1080" data-height="1920">
+      <div id="m1" data-composition-id="m1" data-composition-src="compositions/m1-problem.html" data-start="0" data-duration="8" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="m2" data-composition-id="m2" data-composition-src="compositions/m2-day1.html" data-start="8" data-duration="5.6" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="m3" data-composition-id="m3" data-composition-src="compositions/m3-days.html" data-start="13.6" data-duration="6.8" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="m4" data-composition-id="m4" data-composition-src="compositions/m4-reminder.html" data-start="20.4" data-duration="7.2" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="m5" data-composition-id="m5" data-composition-src="compositions/m5-reward.html" data-start="27.6" data-duration="6.4" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="m6" data-composition-id="m6" data-composition-src="compositions/m6-everyone.html" data-start="34" data-duration="5" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="m7" data-composition-id="m7" data-composition-src="compositions/m7-goals.html" data-start="39" data-duration="7.6" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <!-- themes (PK, 29-11-2026): 9.8 s scene added after the goals; everything after it moved 9.8 s later -->
+      <div id="m7b" data-composition-id="m7b" data-composition-src="compositions/m7b-themes.html" data-start="46.6" data-duration="9.8" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="m8" data-composition-id="m8" data-composition-src="compositions/m8-results.html" data-start="56.4" data-duration="7.4" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <!-- ending: the logo animation, with the week and the button laid over it -->
+      <div id="logo" style="z-index: 1" data-composition-id="logo" data-composition-src="compositions/logo.html" data-start="63.8" data-duration="7" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="m9" style="z-index: 2" data-composition-id="m9" data-composition-src="compositions/m9-end.html" data-start="63.8" data-duration="7" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+
+      <audio id="bgm" class="clip" src="assets/music/bgm-missions-A-71s.m4a" data-start="0" data-duration="70.8" data-track-index="11" data-volume="0.3"></audio>
+
+      <!-- voice: one file per line, each scene is timed to it -->
+      <audio id="vo1" class="clip" src="assets/voice/ms-01-problem.mp3" data-start="0.5" data-duration="7.19" data-track-index="10" data-volume="1"></audio>
+      <audio id="vo2" class="clip" src="assets/voice/ms-02-day1.mp3" data-start="8.4" data-duration="4.8" data-track-index="10" data-volume="1"></audio>
+      <audio id="vo3" class="clip" src="assets/voice/ms-03-days.mp3" data-start="13.9" data-duration="5.9" data-track-index="10" data-volume="1"></audio>
+      <audio id="vo4" class="clip" src="assets/voice/ms-04-reminder.mp3" data-start="20.8" data-duration="5.05" data-track-index="10" data-volume="1"></audio>
+      <audio id="vo5" class="clip" src="assets/voice/ms-05-reward.mp3" data-start="28" data-duration="4.08" data-track-index="10" data-volume="1"></audio>
+      <audio id="vo6" class="clip" src="assets/voice/ms-06-everyone.mp3" data-start="34.5" data-duration="3.9" data-track-index="10" data-volume="1"></audio>
+      <audio id="vo7" class="clip" src="assets/voice/ms-07-goals.mp3" data-start="39.4" data-duration="6.23" data-track-index="10" data-volume="1"></audio>
+      <audio id="vo7b" class="clip" src="assets/voice/ms-07b-themes.mp3" data-start="46.75" data-duration="9.48" data-track-index="10" data-volume="1"></audio>
+      <audio id="vo8" class="clip" src="assets/voice/ms-08-results.mp3" data-start="56.8" data-duration="5.95" data-track-index="10" data-volume="1"></audio>
+      <audio id="vo9" class="clip" src="assets/voice/ms-09-end.mp3" data-start="67.4" data-duration="2.08" data-track-index="10" data-volume="1"></audio>
+
+      <!-- sound effects on visible actions -->
+      <audio id="fx-1a" class="clip" src="assets/sfx/teaser-pop.wav" data-start="0.7" data-duration="0.172" data-track-index="13" data-volume="0.35"></audio>
+      <audio id="fx-1b" class="clip" src="assets/sfx/teaser-pop.wav" data-start="2.75" data-duration="0.172" data-track-index="13" data-volume="0.35"></audio>
+      <audio id="fx-1c" class="clip" src="assets/sfx/teaser-whoosh-out.wav" data-start="4.1" data-duration="0.6" data-track-index="12" data-volume="0.4"></audio>
+      <audio id="fx-2a" class="clip" src="assets/sfx/teaser-whoosh-in.wav" data-start="8" data-duration="0.6" data-track-index="12" data-volume="0.45"></audio>
+      <audio id="fx-2b" class="clip" src="assets/sfx/wall-name-pop.wav" data-start="10.15" data-duration="0.18" data-track-index="13" data-volume="0.5"></audio>
+      <audio id="fx-2c" class="clip" src="assets/sfx/check-ding.wav" data-start="12.4" data-duration="0.36" data-track-index="14" data-volume="0.5"></audio>
+      <audio id="fx-3a" class="clip" src="assets/sfx/wall-name-pop.wav" data-start="14" data-duration="0.18" data-track-index="13" data-volume="0.5"></audio>
+      <audio id="fx-3b" class="clip" src="assets/sfx/check-ding.wav" data-start="14.55" data-duration="0.36" data-track-index="14" data-volume="0.4"></audio>
+      <audio id="fx-3c" class="clip" src="assets/sfx/wall-name-pop.wav" data-start="14.95" data-duration="0.18" data-track-index="13" data-volume="0.5"></audio>
+      <audio id="fx-3d" class="clip" src="assets/sfx/check-ding.wav" data-start="15.5" data-duration="0.36" data-track-index="14" data-volume="0.4"></audio>
+      <audio id="fx-3e" class="clip" src="assets/sfx/wall-name-pop.wav" data-start="15.85" data-duration="0.18" data-track-index="13" data-volume="0.5"></audio>
+      <audio id="fx-3f" class="clip" src="assets/sfx/check-ding.wav" data-start="16.4" data-duration="0.36" data-track-index="14" data-volume="0.4"></audio>
+      <audio id="fx-3g" class="clip" src="assets/sfx/wall-name-pop.wav" data-start="16.75" data-duration="0.18" data-track-index="13" data-volume="0.5"></audio>
+      <audio id="fx-3h" class="clip" src="assets/sfx/check-ding.wav" data-start="17.3" data-duration="0.36" data-track-index="14" data-volume="0.4"></audio>
+      <audio id="fx-4a" class="clip" src="assets/sfx/teaser-pop.wav" data-start="22.45" data-duration="0.172" data-track-index="13" data-volume="0.55"></audio>
+      <audio id="fx-4b" class="clip" src="assets/sfx/wall-name-pop.wav" data-start="25.9" data-duration="0.18" data-track-index="13" data-volume="0.5"></audio>
+      <audio id="fx-4c" class="clip" src="assets/sfx/check-ding.wav" data-start="26.7" data-duration="0.36" data-track-index="14" data-volume="0.5"></audio>
+      <audio id="fx-5a" class="clip" src="assets/sfx/check-ding.wav" data-start="28.1" data-duration="0.36" data-track-index="14" data-volume="0.5"></audio>
+      <audio id="fx-5b" class="clip" src="assets/sfx/teaser-whoosh-in.wav" data-start="29.7" data-duration="0.6" data-track-index="12" data-volume="0.45"></audio>
+      <audio id="fx-5c" class="clip" src="assets/sfx/teaser-sting.wav" data-start="30.2" data-duration="1.912" data-track-index="12" data-volume="0.5"></audio>
+      <audio id="fx-6a" class="clip" src="assets/sfx/wall-whoosh.wav" data-start="34.1" data-duration="1.2" data-track-index="12" data-volume="0.4"></audio>
+      <audio id="fx-7a" class="clip" src="assets/sfx/wall-name-pop.wav" data-start="39.85" data-duration="0.18" data-track-index="13" data-volume="0.45"></audio>
+      <audio id="fx-7b" class="clip" src="assets/sfx/wall-name-pop.wav" data-start="41.1" data-duration="0.18" data-track-index="13" data-volume="0.45"></audio>
+      <audio id="fx-7c" class="clip" src="assets/sfx/wall-name-pop.wav" data-start="42.3" data-duration="0.18" data-track-index="13" data-volume="0.45"></audio>
+      <audio id="fx-7d" class="clip" src="assets/sfx/wall-name-pop.wav" data-start="43.3" data-duration="0.18" data-track-index="13" data-volume="0.45"></audio>
+      <audio id="fx-7ba" class="clip" src="assets/sfx/teaser-whoosh-in.wav" data-start="47.85" data-duration="0.6" data-track-index="12" data-volume="0.4"></audio>
+      <audio id="fx-7bb" class="clip" src="assets/sfx/teaser-whoosh-in.wav" data-start="48.85" data-duration="0.6" data-track-index="12" data-volume="0.4"></audio>
+      <audio id="fx-7bc" class="clip" src="assets/sfx/teaser-whoosh-in.wav" data-start="49.65" data-duration="0.6" data-track-index="12" data-volume="0.4"></audio>
+      <audio id="fx-7bd" class="clip" src="assets/sfx/teaser-whoosh-in.wav" data-start="50.45" data-duration="0.6" data-track-index="12" data-volume="0.4"></audio>
+      <audio id="fx-7be" class="clip" src="assets/sfx/wall-whoosh.wav" data-start="51.3" data-duration="1.2" data-track-index="12" data-volume="0.4"></audio>
+      <audio id="fx-7bf" class="clip" src="assets/sfx/wall-name-pop.wav" data-start="51.85" data-duration="0.18" data-track-index="13" data-volume="0.45"></audio>
+      <audio id="fx-7bg" class="clip" src="assets/sfx/wall-name-pop.wav" data-start="52.0" data-duration="0.18" data-track-index="13" data-volume="0.45"></audio>
+      <audio id="fx-7bh" class="clip" src="assets/sfx/wall-name-pop.wav" data-start="52.15" data-duration="0.18" data-track-index="13" data-volume="0.45"></audio>
+      <audio id="fx-7bi" class="clip" src="assets/sfx/wall-name-pop.wav" data-start="52.3" data-duration="0.18" data-track-index="13" data-volume="0.45"></audio>
+      <audio id="fx-7bj" class="clip" src="assets/sfx/check-ding.wav" data-start="53.1" data-duration="0.36" data-track-index="14" data-volume="0.45"></audio>
+      <audio id="fx-8a" class="clip" src="assets/sfx/check-ding.wav" data-start="60.2" data-duration="0.36" data-track-index="14" data-volume="0.5"></audio>
+      <audio id="fx-8b" class="clip" src="assets/sfx/teaser-pop.wav" data-start="60.9" data-duration="0.172" data-track-index="13" data-volume="0.45"></audio>
+      <audio id="fx-9a" class="clip" src="assets/sfx/teaser-whoosh-in.wav" data-start="63.85" data-duration="0.6" data-track-index="12" data-volume="0.5"></audio>
+      <audio id="fx-9b" class="clip" src="assets/sfx/teaser-pop.wav" data-start="64.4" data-duration="0.172" data-track-index="13" data-volume="0.45"></audio>
+      <audio id="fx-9c" class="clip" src="assets/sfx/teaser-pop.wav" data-start="64.92" data-duration="0.172" data-track-index="13" data-volume="0.5"></audio>
+      <audio id="fx-9d" class="clip" src="assets/sfx/teaser-sting.wav" data-start="65.25" data-duration="1.912" data-track-index="12" data-volume="0.5"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

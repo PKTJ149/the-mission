@@ -1,0 +1,55 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #m1-grey-bg { position: absolute; inset: 0; background: radial-gradient(70% 45% at 50% 55%, #3a3a44 0%, #1b1b21 55%, #0a0a0d 100%); }
+    #m1-phw { position: absolute; left: 300px; top: 720px; width: 480px; height: 1040px; }
+    #m1-phgrey { position: absolute; inset: 0; background: #000 url("assets/missions/missions-list.png") top / cover no-repeat; filter: grayscale(1) brightness(0.45); }
+    .m1-pill { position: absolute; padding: 18px 40px; border-radius: 999px; background: linear-gradient(150deg, #fff, #ffecd6); color: #3a1502; font-size: 52px; font-weight: 700; white-space: nowrap; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5); }
+    .m1-pill b { color: #e8590c; }
+    #m1-pill1 { left: 60px; top: 900px; }
+    #m1-pill2 { right: 60px; top: 1160px; }
+    #m1-off { position: absolute; left: 0; right: 0; top: 1160px; text-align: center; font-size: 64px; font-weight: 700; color: #c9ccd6; text-shadow: 0 4px 30px #000; }
+    #m1-week { top: 1620px; filter: grayscale(1); }
+  </style>
+  <!-- Scene 1 (0-8 s): the customer deposits, plays, then goes quiet. Still: shot-01. -->
+  <div id="root" data-composition-id="m1" data-width="1080" data-height="1920">
+    <div class="scene-bg" data-layout-ignore></div>
+    <div id="m1-grey-bg" data-layout-ignore></div>
+    <h2 class="h2" style="top: 250px"><span id="m1-w1">ลูกค้าฝาก</span> <span id="m1-w2">เล่น</span><br /><span id="m1-w3">แล้วก็<em>หายไป</em></span></h2>
+    <div id="m1-phw" data-layout-allow-overlap><div class="ph"><div id="m1-phgrey"></div></div></div>
+    <div class="m1-pill" id="m1-pill1" data-layout-allow-overlap>ฝาก <b>฿500</b></div>
+    <div class="m1-pill" id="m1-pill2" data-layout-allow-overlap>เล่น <b>12 เกม</b></div>
+    <p id="m1-off" data-layout-allow-overlap>พรุ่งนี้… เขาจะกลับมาไหม?</p>
+    <div class="week" id="m1-week"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // seven day chips; "lit" = already done when the scene starts
+      function week(id, lit) { let h = ""; for (let d = 1; d <= 7; d++) h += `<div class="dayw" id="${id}-w${d}" data-layout-allow-overlap><div class="day">วัน<b>${d}</b></div><div class="day on${d <= lit ? " lit" : ""}" id="${id}-on${d}">วัน<b>${d}</b></div><div class="daynow" id="${id}-now${d}"></div></div>`; document.getElementById(id).innerHTML = h; }
+      const light = (id, d, t) => { tl.fromTo(`#${id}-on${d}`, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(3)" }, t); tl.to(`#${id}-now${d}`, { opacity: 0, duration: 0.2 }, t); };
+      const hide = (sel) => { gsap.set(sel, { opacity: 0 }); tl.set(sel, { opacity: 0 }, 0); };
+      // voice (starts 0.5): "ลูกค้าเข้ามาฝาก" 0.5, "เล่นจบ" 2.64, "แล้วก็เงียบไปเลย" 4.16, "พรุ่งนี้จะเจอกันอีกไหมนะ" 6.14
+      week("m1-week", 0);
+      hide(["#m1-grey-bg", "#m1-phgrey", "#m1-w2", "#m1-w3", "#m1-pill1", "#m1-pill2", "#m1-off"]);
+      const days = [1, 2, 3, 4, 5, 6, 7].map((d) => "#m1-week-w" + d);
+      hide(days);
+      const pop = (sel, t) => tl.fromTo(sel, { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: "back.out(2)" }, t);
+      // the customer is here: the phone is alive
+      tl.fromTo("#m1-phw", { scale: 1.08, y: -40 }, { scale: 1, y: 0, duration: 1.4, ease: "power2.out" }, 0);
+      tl.fromTo("#m1-w1", { scale: 1.12 }, { scale: 1, duration: 0.6, ease: "power3.out" }, 0);   // on screen from the first frame (the thumbnail) pop("#m1-pill1", 0.7);
+      pop("#m1-w2", 2.6); pop("#m1-pill2", 2.75);
+      // ...and gone: colour drains, the phone tips over, the room goes cold
+      tl.to(["#m1-pill1", "#m1-pill2"], { opacity: 0, y: 90, duration: 0.45, ease: "power2.in", stagger: 0.08 }, 4.0);
+      pop("#m1-w3", 4.1);
+      tl.to("#m1-grey-bg", { opacity: 1, duration: 0.9, ease: "power2.inOut" }, 4.1);
+      tl.to("#m1-phgrey", { opacity: 1, duration: 0.9, ease: "power2.inOut" }, 4.1);
+      tl.to("#m1-phw", { rotation: 8, y: 20, scale: 0.97, duration: 1.0, ease: "power2.inOut" }, 4.1);
+      // the question, and an empty week ahead
+      tl.fromTo("#m1-off", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 5.8);
+      tl.fromTo(days, { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out", stagger: 0.07 }, 6.3);
+      tl.to("#m1-off", { scale: 1.05, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 1 }, 7.0);
+      window.__timelines["m1"] = tl;
+    })();
+  </script>
+</template>

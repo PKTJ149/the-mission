@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>Prototype: 3D mystery box and card, drawn in code</title>
+<!-- PK's idea (22-11-2026): draw the box and the card ourselves in 3D, black and gold, so the box can really open
+     and the card can really flip. ?obj=box|card and ?p=0…1 (how far the action has gone). 1080x1920. -->
+<style>
+  @font-face { font-family: "Plex Thai"; font-weight: 700; src: url("../../film/assets/fonts/IBMPlexSansThai-Bold.ttf"); }
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1080px; height: 1920px; overflow: hidden; font-family: "Plex Thai", sans-serif; color: #fff;
+    background: radial-gradient(70% 45% at 50% 60%, #6b4a12 0%, #2c1d08 40%, #0d0a06 75%, #050403 100%); }
+  .word { position: absolute; left: 0; right: 0; top: 250px; text-align: center; font-size: 230px; font-weight: 700; letter-spacing: -4px; color: #ffe9a8; text-shadow: 0 0 80px rgba(255,190,60,.7), 0 10px 0 rgba(0,0,0,.4); }
+  .stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; perspective: 2400px; perspective-origin: 50% 45%; }
+  .floor { position: absolute; left: 50%; top: 1560px; width: 1300px; height: 320px; margin: -160px 0 0 -650px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,200,80,.7), transparent); filter: blur(24px); }
+  .gold { background: linear-gradient(100deg, #8a5a0c 0%, #f6d77a 22%, #fff3c4 38%, #d9a530 55%, #9a6a12 78%, #f1cf6a 100%); }
+
+  /* ---------- box: 560 px cube. Faces are black with a gold ribbon; the lid is its own group, hinged at the back ---------- */
+  .box { position: absolute; left: 260px; top: 1010px; width: 560px; height: 560px; transform-style: preserve-3d; }
+  .face { position: absolute; left: 0; top: 0; width: 560px; height: 560px; border: 5px solid #caa243;
+    background: linear-gradient(90deg, transparent 39%, #8a5a0c 39%, #f6d77a 44%, #fff3c4 50%, #d9a530 56%, #9a6a12 61%, transparent 61%), linear-gradient(160deg, #2b2b31 0%, #101013 60%, #050506 100%); }
+  .f-front { transform: translateZ(280px); }
+  .f-back { transform: rotateY(180deg) translateZ(280px); }
+  .f-right { transform: rotateY(90deg) translateZ(280px); filter: brightness(.72); }
+  .f-left { transform: rotateY(-90deg) translateZ(280px); filter: brightness(.55); }
+  .f-bottom { transform: rotateX(-90deg) translateZ(280px); background: #050506; }
+  /* light pouring out of the open box */
+  .inner { position: absolute; left: 20px; top: 0; width: 520px; height: 520px; transform: rotateX(90deg) translateZ(240px); border-radius: 30px;
+    background: radial-gradient(closest-side, #fff 0%, #ffe38a 35%, #ffb42e 65%, transparent 100%); }
+  .beam { position: absolute; left: 30px; top: -900px; width: 500px; height: 900px; transform-origin: 50% 100%;
+    background: linear-gradient(0deg, rgba(255,226,140,.85), rgba(255,200,80,.25) 55%, transparent); clip-path: polygon(20% 100%, 80% 100%, 135% 0, -35% 0); filter: blur(10px); }
+  .lid { position: absolute; left: -16px; top: -16px; width: 592px; height: 592px; transform-style: preserve-3d; transform-origin: 50% 50% -296px; }
+  .lid-top { position: absolute; inset: 0; border: 5px solid #caa243; transform: rotateX(90deg) translateZ(296px);
+    background: linear-gradient(90deg, transparent 40%, #8a5a0c 40%, #f6d77a 45%, #fff3c4 50%, #d9a530 55%, #9a6a12 60%, transparent 60%),
+      linear-gradient(0deg, transparent 40%, #8a5a0c 40%, #f6d77a 45%, #fff3c4 50%, #d9a530 55%, #9a6a12 60%, transparent 60%), linear-gradient(160deg, #3a3a42, #17171b); }
+  .lid-side { position: absolute; left: 0; top: 0; width: 592px; height: 110px; border: 5px solid #caa243;
+    background: linear-gradient(90deg, transparent 40%, #8a5a0c 40%, #f6d77a 45%, #fff3c4 50%, #d9a530 55%, #9a6a12 60%, transparent 60%), linear-gradient(160deg, #2f2f36, #111114); }
+  .ls-front { transform: translateZ(296px); }
+  .ls-right { transform: rotateY(90deg) translateZ(296px); filter: brightness(.72); }
+  .ls-left { transform: rotateY(-90deg) translateZ(296px); filter: brightness(.55); }
+  .ls-back { transform: rotateY(180deg) translateZ(296px); }
+  /* bow on the lid: two loops and a knot, standing up */
+  .bow { position: absolute; left: 296px; top: 0; transform-style: preserve-3d; transform: translateY(-2px); }
+  .loop { position: absolute; left: -130px; top: -150px; width: 260px; height: 150px; border-radius: 50% 50% 46% 46%; border: 26px solid #e3b84a; border-bottom-width: 14px; box-shadow: inset 0 0 0 3px #8a5a0c, 0 0 0 3px #8a5a0c; }
+  .knot { position: absolute; left: -44px; top: -64px; width: 88px; height: 72px; border-radius: 22px; border: 3px solid #8a5a0c; }
+  /* things flying out */
+  .loot { position: absolute; left: 280px; top: 280px; transform-style: preserve-3d; }
+  .coin { position: absolute; width: 120px; height: 120px; margin: -60px; border-radius: 50%; border: 6px solid #ffe38a; display: grid; place-items: center; font-size: 62px; font-weight: 700; color: #8a5a0c;
+    background: radial-gradient(circle at 35% 30%, #fff3b0, #ffc93c 45%, #c98700 100%); box-shadow: 0 0 50px rgba(255,201,60,.9); }
+  .star { position: absolute; width: 70px; height: 70px; margin: -35px; background: #fff3c4; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); filter: drop-shadow(0 0 20px #ffd76a); }
+  .ticket { position: absolute; width: 230px; height: 110px; margin: -55px -115px; border-radius: 16px; border: 4px solid #fff3c4; display: grid; place-items: center; font-size: 50px; font-weight: 700; color: #2a1a00; box-shadow: 0 0 40px rgba(255,201,60,.8); }
+
+  /* ---------- card: two faces back to back ---------- */
+  .card { position: absolute; left: 240px; top: 760px; width: 600px; height: 860px; transform-style: preserve-3d; }
+  .side { position: absolute; inset: 0; border-radius: 44px; backface-visibility: hidden; overflow: hidden; box-shadow: 0 60px 100px rgba(0,0,0,.7), 0 0 90px rgba(255,190,60,.45); }
+  .c-back { padding: 16px; }
+  .c-back > div { width: 100%; height: 100%; border-radius: 30px; display: grid; place-items: center; position: relative;
+    background: radial-gradient(circle at 50% 50%, #3a2c10 0%, #17130c 55%, #0a0806 100%); }
+  .c-back > div::before { content: ""; position: absolute; inset: 26px; border-radius: 20px; border: 4px solid #caa243; box-shadow: inset 0 0 0 10px #0a0806, inset 0 0 0 13px #8a5a0c; }
+  .q { font-size: 420px; font-weight: 700; line-height: 1; background: linear-gradient(170deg, #fff3c4, #e3b84a 45%, #8a5a0c); -webkit-background-clip: text; color: transparent; filter: drop-shadow(0 8px 0 rgba(0,0,0,.5)); }
+  .corner { position: absolute; width: 70px; height: 70px; border: 5px solid #e3b84a; }
+  .c-front { transform: rotateY(180deg); padding: 16px; }
+  .c-front > div { width: 100%; height: 100%; border-radius: 30px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; position: relative;
+    background: radial-gradient(circle at 50% 42%, #fff7d6 0%, #ffe08a 30%, #f1b93a 62%, #b97a12 100%); color: #3a2200; }
+  .c-front small { font-size: 62px; font-weight: 700; }
+  .c-front b { font-size: 190px; font-weight: 700; line-height: 1; letter-spacing: -4px; }
+  .c-front span { font-size: 72px; font-weight: 700; }
+  .rays { position: absolute; left: 50%; top: 1190px; width: 2400px; height: 2400px; margin: -1200px; border-radius: 50%;
+    background: repeating-conic-gradient(from 6deg, rgba(255,220,130,.22) 0deg 3deg, transparent 3deg 14deg); -webkit-mask: radial-gradient(circle, #000 10%, transparent 55%); }
+  .edge { position: absolute; left: 50%; top: 0; width: 26px; height: 100%; margin-left: -13px; border-radius: 13px; transform: rotateY(90deg); }
+</style>
+</head>
+<body>
+  <p class="word" id="word"></p>
+  <div class="floor"></div>
+  <div class="rays" id="rays"></div>
+  <div class="stage" id="stage"></div>
+<script>
+  const q = new URLSearchParams(location.search), obj = q.get("obj") || "box", p = Math.max(0, Math.min(1, +(q.get("p") ?? 1)));
+  const stage = document.getElementById("stage"), ease = (x) => 1 - Math.pow(1 - x, 3);
+  document.getElementById("word").textContent = obj === "box" ? "กล่องสุ่ม" : "เปิดไพ่";
+
+  if (obj === "box") {
+    document.getElementById("rays").style.opacity = p * 0.9;
+    const open = ease(p);          // lid angle
+    const fly = ease(Math.max(0, (p - 0.25) / 0.75));   // loot leaves a moment after the lid starts
+    // loot: [type, sideways, up, depth, turn, label] at full flight
+    const loot = [["coin", -330, 1050, 60, -20, "฿"], ["coin", 300, 1180, -40, 25, "฿"], ["coin", -90, 1400, 120, 10, "฿"], ["coin", 420, 760, 90, 40, "฿"], ["coin", -470, 720, -60, -35, "฿"],
+      ["ticket", 130, 900, 160, -12, "สิทธิ์ +1"], ["ticket", -250, 1300, -30, 14, "เครดิต"],
+      ["star", -180, 760, 200, 0, ""], ["star", 230, 1420, 40, 30, ""], ["star", 480, 1120, -80, 60, ""], ["star", -420, 1120, 120, 20, ""], ["star", 40, 1140, 220, 45, ""]];
+    stage.innerHTML = `<div class="box" style="transform: rotateX(-24deg) rotateY(-34deg)">
+      <div class="face f-back"></div><div class="face f-left"></div><div class="face f-bottom"></div>
+      <div class="inner" style="opacity:${p}"></div>
+      <div class="beam" style="opacity:${fly * 0.9}; transform: translateZ(0) scaleY(${0.3 + fly * 0.7})"></div>
+      <div class="loot">${loot.map(([t, x, y, z, r, label]) => `<div class="${t}${t === "ticket" ? " gold" : ""}" style="transform: translate3d(${x * fly}px, ${-y * fly}px, ${z * fly}px) rotateY(34deg) rotateX(24deg) rotateZ(${r * fly}deg) scale(${0.2 + fly * 0.8}); opacity:${Math.min(1, fly * 3)}">${label}</div>`).join("")}</div>
+      <div class="face f-right"></div><div class="face f-front"></div>
+      <div class="lid" style="transform: rotateX(${open * 118}deg)">
+        <div class="lid-side ls-back"></div><div class="lid-side ls-left"></div><div class="lid-side ls-right"></div><div class="lid-side ls-front"></div>
+        <div class="lid-top"></div>
+        <div class="bow"><div class="loop" style="transform: translateX(-120px) rotateZ(-18deg)"></div><div class="loop" style="transform: translateX(120px) rotateZ(18deg)"></div><div class="knot gold"></div></div>
+      </div>
+    </div>`;
+  } else {
+    // card: flips 180 degrees about its vertical axis, with a little lift and tilt mid-flip
+    const turn = ease(p) * 180, lift = Math.sin(p * Math.PI) * 120;
+    document.getElementById("rays").style.opacity = Math.max(0, (p - 0.5) * 2) * 0.95;
+    stage.innerHTML = `<div class="card" style="transform: translateY(${-lift}px) rotateX(${8 + Math.sin(p * Math.PI) * 10}deg) rotateY(${turn}deg) rotateZ(${-4 + p * 4}deg)">
+      <div class="side c-back gold"><div><span class="q">?</span>
+        <i class="corner" style="left:50px;top:50px;border-right:0;border-bottom:0"></i><i class="corner" style="right:50px;top:50px;border-left:0;border-bottom:0"></i>
+        <i class="corner" style="left:50px;bottom:50px;border-right:0;border-top:0"></i><i class="corner" style="right:50px;bottom:50px;border-left:0;border-top:0"></i></div></div>
+      <div class="side c-front gold"><div><small>คุณได้รับ</small><b>1,500</b><span>เครดิต</span></div></div>
+    </div>`;
+  }
+</script>
+</body>
+</html>

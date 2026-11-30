@@ -1,0 +1,542 @@
+/* Missions sale page, SmartPLAY orange (PK, 24-11-2026). The same light liquid-glass family as the Minigames sale
+   page: soft warm colour fields behind clear glass panels. Video first: three columns - heading and days 1 to 3,
+   the phone with the film in the middle (always nearly as tall as the page), days 4 to 7 and the results.
+   Fluid: every size is a design px times --u, which follows the board (the design board is 1180 x 800). */
+.page {
+  /* top bar 72 px + bottom margin/padding 24 px, plus a little air (as on the Minigames page) */
+  --shell-offset: 100px;
+  --page-h: max(480px, calc(100dvh - var(--shell-offset)));
+  /* dark board (PK, 30-11-2026): light words */
+  --ink: #fff4ea;
+  --muted: rgba(255, 236, 220, 0.72);
+  --orange: #f76707;
+  --orange-deep: #d9480f;
+  font-family: var(--mg-font), sans-serif;
+  height: var(--page-h);
+  display: grid;
+}
+
+.board {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #140600;
+  color: var(--ink);
+  overflow: hidden;
+  isolation: isolate;
+  container-type: size;
+  --u: min(100cqw / 1180, 100cqh / 800);
+  /* the phone: nearly the page's height, but never more than about a third of its width */
+  --phone-h: min(100cqh - var(--u) * 48, 100cqw * 0.31 * 539 / 263.35);
+  --gap: calc(var(--u) * 46);
+  column-gap: var(--gap);
+  padding: calc(var(--u) * 26) calc(var(--u) * 30);
+}
+
+/* warm colour fields behind the glass */
+.aurora {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(40% 55% at 8% 6%, rgba(247, 103, 7, 0.28), rgba(247, 103, 7, 0) 70%),
+    radial-gradient(36% 50% at 94% 8%, rgba(255, 146, 43, 0.18), rgba(255, 146, 43, 0) 70%),
+    radial-gradient(40% 50% at 92% 98%, rgba(217, 72, 15, 0.26), rgba(217, 72, 15, 0) 70%),
+    radial-gradient(34% 45% at 4% 96%, rgba(255, 112, 68, 0.18), rgba(255, 112, 68, 0) 70%),
+    radial-gradient(50% 60% at 50% 50%, #3a1200, #140600 75%);
+}
+
+/* ---- the side columns ---- */
+.side {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  /* both groups sit together in the middle of the column, level with the phone */
+  justify-content: center;
+  gap: calc(var(--u) * 34);
+}
+
+/* ---- heading ---- */
+.head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  color: var(--ink);
+}
+
+.logo {
+  display: block;
+  height: calc(var(--u) * 38);
+  width: auto;
+  margin-bottom: calc(var(--u) * 22);
+}
+
+/* white liquid-glass eyebrow with an orange target icon */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 8);
+  margin-bottom: calc(var(--u) * 14);
+  padding: calc(var(--u) * 6) calc(var(--u) * 14) calc(var(--u) * 6) calc(var(--u) * 8);
+  border-radius: 999px;
+  border: 1px solid rgba(255, 169, 77, 0.35);
+  background: rgba(255, 255, 255, 0.07);
+  -webkit-backdrop-filter: blur(calc(var(--u) * 12));
+  backdrop-filter: blur(calc(var(--u) * 12));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  color: #ffb27a;
+  font-size: calc(var(--u) * 14);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.eyebrowIcon {
+  flex: none;
+  width: calc(var(--u) * 22);
+  height: calc(var(--u) * 22);
+  filter: drop-shadow(0 1px 1px rgba(150, 60, 0, 0.3));
+}
+
+.title {
+  margin: 0;
+  font-size: calc(var(--u) * 40);
+  line-height: 1.28;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+}
+
+.accent {
+  background: linear-gradient(90deg, #f76707 0%, #ff922b 55%, #f59f00 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.lead {
+  margin: calc(var(--u) * 10) 0 0;
+  font-size: calc(var(--u) * 17);
+  line-height: 1.5;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+/* "ลองกดหน้าภารกิจจริง": the page's one button, in SmartPLAY orange; opens the live missions page */
+.tryLive {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 8);
+  margin-top: calc(var(--u) * 18);
+  height: calc(var(--u) * 48);
+  padding: 0 calc(var(--u) * 20) 0 calc(var(--u) * 16);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ff922b 0%, #f76707 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 calc(var(--u) * 8) calc(var(--u) * 20) rgba(247, 103, 7, 0.38);
+  color: #fff;
+  /* the shell's original CSS sets every button's font with !important from --font-family, so set that here */
+  --font-family: var(--mg-font), sans-serif;
+  font-family: var(--font-family);
+  font-size: calc(var(--u) * 16);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.tryLive svg {
+  width: calc(var(--u) * 20);
+  height: calc(var(--u) * 20);
+}
+
+.tryArrow {
+  transition: transform 200ms ease;
+}
+
+.tryLive:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 calc(var(--u) * 12) calc(var(--u) * 26) rgba(247, 103, 7, 0.46);
+}
+
+.tryLive:hover .tryArrow {
+  transform: translateX(3px);
+}
+
+.tryLive:focus-visible {
+  outline: 2px solid var(--orange-deep);
+  outline-offset: 3px;
+}
+
+/* ---- the phone in the middle, on an orange halo ---- */
+.center {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.halo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--phone-h) * 0.95);
+  height: calc(var(--phone-h) * 0.95);
+  translate: -50% -50%;
+  z-index: -1;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, #ffa94d, #ffd43b, #ff8787, #ff922b, #ffa94d);
+  filter: blur(calc(var(--u) * 60));
+  opacity: 0.35;
+  animation: halo-turn 14s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes halo-turn {
+  to {
+    rotate: 360deg;
+  }
+}
+
+/* ---- the mission cards: one glass row each ---- */
+.missions {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 14);
+}
+
+/* the dark mission card from PK's Figma (Section 7, 30-11-2026): 462 x 100 Figma px, sized with --f (one Figma px;
+   the Figma page is 1.285x the 1180 px design board) */
+.card {
+  --f: calc(var(--u) / 1.285);
+  position: relative;
+  isolation: isolate;
+  height: calc(var(--f) * 100);
+  border-radius: calc(var(--f) * 16);
+  /* liquid glass in plain CSS (PK, 30-11-2026): see .glass below */
+  color: #e9e9e9;
+  font-family: var(--card-font), var(--mg-font), sans-serif;
+  /* the walking highlight: the same 9.8 s loop on every card, each one 1.4 s after the one before */
+  animation: card-lift 9.8s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 1.4s);
+  --spot-at: calc(var(--x, -9999) * 1px) calc(var(--y, -9999) * 1px);
+}
+
+/* the orange ring of the highlighted day */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 3;
+  border-radius: inherit;
+  border: 2px solid #ff922b;
+  box-shadow:
+    0 0 0 calc(var(--u) * 4) rgba(255, 146, 43, 0.16),
+    0 calc(var(--u) * 10) calc(var(--u) * 26) rgba(247, 103, 7, 0.28);
+  opacity: 0;
+  pointer-events: none;
+  animation: card-ring 9.8s ease-in-out infinite;
+  animation-delay: inherit;
+}
+
+@keyframes card-lift {
+  0%,
+  15%,
+  100% {
+    transform: none;
+  }
+  4%,
+  11% {
+    transform: translateY(calc(var(--u) * -3));
+  }
+}
+
+@keyframes card-ring {
+  0%,
+  15%,
+  100% {
+    opacity: 0;
+  }
+  4%,
+  11% {
+    opacity: 1;
+  }
+}
+
+/* the dashed line from the card into the phone, with a dot that runs along it when the card's day lights up */
+.link {
+  position: absolute;
+  top: 50%;
+  width: calc(var(--gap) - var(--u) * 6);
+  height: 2px;
+  margin-top: -1px;
+  background: repeating-linear-gradient(90deg, rgba(247, 103, 7, 0.45) 0 calc(var(--u) * 5), transparent calc(var(--u) * 5) calc(var(--u) * 9));
+  pointer-events: none;
+}
+
+.cardLeft .link {
+  left: 100%;
+}
+
+/* the right column's lines run the other way, into the phone on their left */
+.cardRight .link {
+  right: 100%;
+  scale: -1 1;
+}
+
+.link::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: calc(var(--u) * 8);
+  height: calc(var(--u) * 8);
+  margin: calc(var(--u) * -4) 0 0 calc(var(--u) * -4);
+  border-radius: 50%;
+  background: #ff922b;
+  box-shadow: 0 0 calc(var(--u) * 8) rgba(255, 146, 43, 0.9);
+  opacity: 0;
+  animation: link-dot 9.8s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 1.4s);
+}
+
+@keyframes link-dot {
+  0%,
+  3% {
+    left: 0;
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  12% {
+    left: 100%;
+    opacity: 1;
+  }
+  14%,
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+/* ---- the spotlight glow, as on the Minigames page, in orange ---- */
+.spot {
+  position: absolute;
+  inset: -1px;
+  z-index: 2;
+  padding: 2px;
+  border-radius: inherit;
+  background:
+    radial-gradient(calc(var(--u) * 90) circle at var(--spot-at), rgba(255, 255, 255, 0.95), transparent 100%),
+    radial-gradient(calc(var(--u) * 150) circle at var(--spot-at), #ff922b, transparent 100%);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+.spotGlow {
+  position: absolute;
+  inset: -2px;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(calc(var(--u) * 130) circle at var(--spot-at), rgba(255, 146, 43, 0.5), transparent 100%);
+  filter: blur(calc(var(--u) * 12));
+  pointer-events: none;
+}
+
+/* ---- liquid glass, plain CSS (PK, 30-11-2026), for the mission cards and the results box ----
+   A see-through dark pane that blurs and warms what is behind it, a light sheen across the top half, and a rim
+   drawn as a gradient ring (bright on the top-left where the light hits, faint on the bottom-right). */
+.card,
+.results {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.03) 48%, rgba(255, 255, 255, 0) 52%, rgba(255, 255, 255, 0.02) 100%),
+    rgba(34, 16, 8, 0.42);
+  -webkit-backdrop-filter: blur(22px) saturate(180%) brightness(1.08);
+  backdrop-filter: blur(22px) saturate(180%) brightness(1.08);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.28),
+    inset 0 calc(var(--u) * -16) calc(var(--u) * 28) calc(var(--u) * -18) rgba(255, 140, 68, 0.22),
+    0 calc(var(--u) * 18) calc(var(--u) * 36) calc(var(--u) * -14) rgba(0, 0, 0, 0.65);
+}
+
+.card::after,
+.results::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0.14) 28%, rgba(255, 255, 255, 0.05) 60%, rgba(255, 186, 140, 0.3) 100%);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+/* ---- inside a card (Figma positions, card-relative; the button and the count sit from the right edge) ---- */
+.cardHead {
+  position: absolute;
+  left: calc(var(--f) * 10);
+  top: calc(var(--f) * 10);
+  right: calc(var(--f) * 10);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--f) * 9);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.cardIcon {
+  flex: none;
+  width: calc(var(--f) * 24);
+  height: calc(var(--f) * 24);
+}
+
+.cardDay,
+.cardTitle {
+  font-size: calc(var(--f) * 14);
+  font-weight: 700;
+  line-height: normal;
+}
+
+.cardDay {
+  color: #888;
+}
+
+.cardTitle {
+  color: #fff;
+}
+
+.cardText {
+  position: absolute;
+  left: calc(var(--f) * 9);
+  top: calc(var(--f) * 47);
+  max-width: calc(var(--f) * 199);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: calc(var(--f) * 12);
+  font-weight: 400;
+  line-height: normal;
+}
+
+.cardCount {
+  position: absolute;
+  right: calc(var(--f) * 114);
+  top: calc(var(--f) * 47);
+  font-size: calc(var(--f) * 12);
+  font-weight: 700;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+/* progress: a grey track, filled orange up to --p */
+.cardBar {
+  position: absolute;
+  left: calc(var(--f) * 9);
+  right: calc(var(--f) * 114);
+  top: calc(var(--f) * 71);
+  height: calc(var(--f) * 6);
+  border-radius: calc(var(--f) * 21);
+  background: linear-gradient(90deg, #ff8c44 0 var(--p, 0%), rgba(255, 255, 255, 0.2) var(--p, 0%));
+}
+
+.cardBtn {
+  position: absolute;
+  right: calc(var(--f) * 17);
+  top: calc(var(--f) * 46);
+  width: calc(var(--f) * 87);
+  height: calc(var(--f) * 32);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: calc(var(--f) * 8);
+  background: #ff8c44;
+  color: #000;
+  font-size: calc(var(--f) * 12);
+  font-weight: 700;
+  line-height: normal;
+  white-space: nowrap;
+  filter: drop-shadow(0 calc(var(--f) * 4) calc(var(--f) * 2) rgba(0, 0, 0, 0.41));
+}
+
+/* ---- results (Figma: 476 x 180, rgba(31, 31, 31, 0.74), radius 26) ---- */
+.results {
+  --f: calc(var(--u) / 1.285);
+  padding: calc(var(--f) * 17) calc(var(--f) * 37) calc(var(--f) * 22);
+  border-radius: calc(var(--f) * 26);
+  position: relative;
+  isolation: isolate;
+  font-family: var(--card-font), var(--mg-font), sans-serif;
+  font-weight: 700;
+}
+
+.resultsTitle {
+  margin: 0;
+  font-size: calc(var(--f) * 15.43);
+  line-height: normal;
+  color: #fff;
+}
+
+.resultList {
+  list-style: none;
+  margin: calc(var(--f) * 8) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(var(--f) * 24);
+}
+
+.result {
+  display: flex;
+  flex-direction: column;
+  color: #ff8c44;
+}
+
+.result strong {
+  font-size: calc(var(--f) * 49.8);
+  font-weight: 700;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.result span {
+  font-size: calc(var(--f) * 15.43);
+  line-height: normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .halo,
+  .card,
+  .card::before,
+  .link::after {
+    animation: none;
+  }
+
+  .tryLive,
+  .tryArrow {
+    transition: none;
+  }
+}

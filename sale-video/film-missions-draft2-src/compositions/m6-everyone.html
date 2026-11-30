@@ -1,0 +1,45 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #m6-wallw { position: absolute; left: -120px; top: 560px; width: 1320px; }
+    #m6-wall { width: 1320px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+    .m6-mini { display: flex; align-items: center; gap: 8px; padding: 14px; border-radius: 22px; background: rgba(255, 255, 255, 0.1); border: 2px solid rgba(255, 255, 255, 0.2); }
+    .m6-mini i { flex: none; width: 54px; height: 54px; border-radius: 50%; margin-right: 6px; }
+    .m6-mini b { position: relative; flex: 1; height: 44px; border-radius: 10px; background: rgba(255, 255, 255, 0.14); }
+    .m6-mini u { position: absolute; inset: 0; border-radius: 10px; background: linear-gradient(170deg, #ffd43b, #f76707); box-shadow: 0 0 16px rgba(255, 170, 60, 0.7); }
+    #m6-veil { position: absolute; inset: 0; background: linear-gradient(180deg, #3a1403 0%, rgba(58, 20, 3, 0.95) 22%, transparent 36%, transparent 80%, #140701 100%); }
+  </style>
+  <!-- Scene 6 (34-39 s): pull back from one customer to the whole site. Still: shot-05. -->
+  <div id="root" data-composition-id="m6" data-width="1080" data-height="1920">
+    <div class="scene-bg" data-layout-ignore></div>
+    <div id="m6-wallw" data-layout-ignore><div id="m6-wall"></div></div>
+    <div id="m6-veil" data-layout-ignore></div>
+    <h2 class="h2" style="top: 190px; font-size: 112px"><span id="m6-h1">ไม่ใช่แค่คนเดียว</span><br /><span id="m6-h2"><em>ทั้งเว็บ กลับมาทุกวัน</em></span></h2>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // seven day chips; "lit" = already done when the scene starts
+      function week(id, lit) { let h = ""; for (let d = 1; d <= 7; d++) h += `<div class="dayw" id="${id}-w${d}" data-layout-allow-overlap><div class="day">วัน<b>${d}</b></div><div class="day on${d <= lit ? " lit" : ""}" id="${id}-on${d}">วัน<b>${d}</b></div><div class="daynow" id="${id}-now${d}"></div></div>`; document.getElementById(id).innerHTML = h; }
+      const light = (id, d, t) => { tl.fromTo(`#${id}-on${d}`, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(3)" }, t); tl.to(`#${id}-now${d}`, { opacity: 0, duration: 0.2 }, t); };
+      const hide = (sel) => { gsap.set(sel, { opacity: 0 }); tl.set(sel, { opacity: 0 }, 0); };
+      // voice (starts 0.5): "คูณด้วยลูกค้าทุกคนของคุณ" 0.6, "เว็บก็คึกคักได้ทุกวัน" 2.6
+      // 36 customers, one row each: a face and seven days. Row 16 is the customer we followed, lit from the start.
+      const cols = ["#ff8787", "#74c0fc", "#b197fc", "#63e6be", "#ffd43b", "#ffa94d"], wall = document.getElementById("m6-wall"), ME = 16;
+      for (let i = 0; i < 36; i++) { let days = ""; for (let d = 0; d < 7; d++) days += `<b>${(i * 7 + d * 3) % 11 === 0 && i !== ME ? "" : `<u id="m6-u${i}-${d}"></u>`}</b>`;
+        wall.insertAdjacentHTML("beforeend", `<div class="m6-mini" id="m6-m${i}"><i style="background:${cols[i % 6]}"></i>${days}</div>`); }
+      hide(["#m6-h1", "#m6-h2"]);
+      // pull back from one customer to the whole site
+      tl.fromTo("#m6-wallw", { scale: 2.4, rotation: 0, transformOrigin: "660px 526px" }, { scale: 1, rotation: -6, transformOrigin: "660px 526px", duration: 2.3, ease: "power2.inOut" }, 0.1);
+      tl.to("#m6-wallw", { y: -50, duration: 2.6, ease: "none" }, 2.4);
+      // everyone else's week fills in, spreading out from our customer
+      for (let i = 0; i < 36; i++) { if (i === ME) continue;
+        const dist = Math.abs((i % 3) - 1) + Math.abs(Math.floor(i / 3) - 5);
+        for (let d = 0; d < 7; d++) { if ((i * 7 + d * 3) % 11 === 0) continue;
+          tl.fromTo(`#m6-u${i}-${d}`, { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2.5)" }, 0.9 + dist * 0.22 + d * 0.07); } }
+      tl.fromTo("#m6-h1", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.6);
+      tl.fromTo("#m6-h2", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.8)" }, 2.6);
+      window.__timelines["m6"] = tl;
+    })();
+  </script>
+</template>

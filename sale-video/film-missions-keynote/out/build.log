@@ -1,0 +1,39 @@
+events 144 dur 61 → /Users/martinfranck/Projects/the mission/sale-video/film-missions-keynote/out/events.json
+sfx peak 0.609
+wrote /Users/martinfranck/Projects/the mission/sale-video/film-missions-keynote/out/sfx.wav
+mix loudness -16.0 LUFS
+wrote /Users/martinfranck/Projects/the mission/sale-video/film-missions-keynote/out/mix.wav peak 0.7
+w2 0/488  1s
+w0 0/488  1s
+w1 0/488  1s
+w2 60/488  3s
+w0 60/488  3s
+w1 60/488  4s
+w2 120/488  7s
+w0 120/488  7s
+w1 120/488  7s
+w2 180/488  10s
+w0 180/488  11s
+w1 180/488  11s
+w2 240/488  13s
+w0 240/488  14s
+w1 240/488  15s
+w2 300/488  17s
+w0 300/488  17s
+w1 300/488  19s
+w2 360/488  20s
+w0 360/488  21s
+w1 360/488  23s
+w2 420/488  23s
+w0 420/488  24s
+w2 480/488  27s
+w0 480/488  28s
+w1 420/488  44s
+w1 480/488  65s
+done /Users/martinfranck/Projects/the mission/sale-video/film-missions-keynote/out/video.mp4 1464 frames 66s
+/Users/martinfranck/Projects/the mission/sale-video/film-missions-keynote/smartplay-missions-keynote.mp4
+    I:         -14.0 LUFS
+    LRA:         4.1 LU
+    Peak:       -1.4 dBFS
+/Users/martinfranck/Projects/the mission/sale-video/film-missions-keynote/subtitles_th.srt 9 cues
+done: /Users/martinfranck/Projects/the mission/sale-video/film-missions-keynote/smartplay-missions-keynote.mp4

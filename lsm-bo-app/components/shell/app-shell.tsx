@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import type { ShellData } from "@/lib/api/shell";
 import { Sidebar } from "./sidebar";
@@ -12,6 +13,10 @@ import { Topbar } from "./topbar";
 export function AppShell({ shell, children }: { shell: ShellData; children: ReactNode }) {
   const [collapsed, setCollapsed] = useState(false);
   const toggle = () => setCollapsed((value) => !value);
+  // Our Minigames sale page has no support chat button: it sat over the phone (PK, 24-11-2026).
+  // ORIGINAL: every page shows it.
+  const pathname = usePathname();
+  const showSupport = pathname !== "/minigames-preview" && pathname !== "/missions-preview";
 
   return (
     <div data-v-4a0b3382="" className="min-h-screen flex flex-column surface-ground">
@@ -34,7 +39,7 @@ export function AppShell({ shell, children }: { shell: ShellData; children: Reac
           </div>
         </div>{" "}
       </div>{" "}
-      <SupportWidget repliedCount={shell.supportRepliedCount} />{" "}
+      {showSupport && <SupportWidget repliedCount={shell.supportRepliedCount} />}{" "}
     </div>
   );
 }

@@ -1,0 +1,77 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #m4-phw { position: absolute; left: 220px; top: 400px; width: 640px; height: 1388px; }
+    #m4-dim { position: absolute; inset: 0; background: #000; opacity: 0; }
+    #m4-popw { position: absolute; left: 110px; right: 110px; top: 640px; }
+    #m4-pop { padding: 50px 50px 46px; border-radius: 48px; background: linear-gradient(160deg, #fff, #ffecd6); color: #3a1502; text-align: center;
+      box-shadow: 0 40px 100px rgba(0, 0, 0, 0.7), 0 0 0 4px rgba(255, 255, 255, 0.7), 0 0 120px rgba(255, 160, 60, 0.6); }
+    #m4-bellw { width: 150px; height: 150px; margin: -125px auto 20px; }
+    #m4-bell { display: grid; place-items: center; width: 150px; height: 150px; border-radius: 50%; background: linear-gradient(160deg, #ffa94d, #e8590c); font-size: 84px; box-shadow: 0 16px 40px rgba(232, 89, 12, 0.6), 0 0 0 10px #fff; }
+    #m4-pop h3 { font-size: 76px; font-weight: 700; line-height: 1.15; }
+    #m4-pop p { margin-top: 10px; font-size: 44px; font-weight: 600; color: #8a4a1f; }
+    #m4-timer { display: inline-flex; align-items: center; gap: 18px; margin-top: 30px; padding: 16px 40px; border-radius: 26px; background: #fff0f0; border: 4px solid #fa5252; color: #e03131; font-size: 40px; font-weight: 700; }
+    #m4-timer b { font-size: 84px; line-height: 1; letter-spacing: 2px; font-variant-numeric: tabular-nums; }
+    #m4-go { margin-top: 34px; height: 130px; border-radius: 999px; display: grid; place-items: center; background: linear-gradient(90deg, #f76707, #ffa94d); color: #fff; font-size: 62px; font-weight: 700; box-shadow: 0 16px 40px rgba(247, 103, 7, 0.5); }
+    #m4-fabw { position: absolute; right: 30px; top: 1310px; width: 170px; height: 170px; }
+    #m4-fab { position: relative; display: grid; place-items: center; width: 170px; height: 170px; border-radius: 50%; background: linear-gradient(160deg, #ffd43b, #f76707); border: 8px solid #fff; font-size: 84px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 0 16px rgba(255, 212, 59, 0.25); }
+    #m4-fab u { position: absolute; right: -10px; top: -14px; min-width: 64px; height: 64px; padding: 0 12px; border-radius: 999px; background: #fa5252; border: 5px solid #fff; display: grid; place-items: center; font-size: 36px; font-weight: 700; text-decoration: none; }
+    #m4-tag { position: absolute; left: 140px; right: 140px; top: 1500px; padding: 12px 0 16px; border-radius: 999px; background: rgba(13, 5, 3, 0.88); box-shadow: 0 0 0 3px rgba(255, 138, 61, 0.5); text-align: center; font-size: 58px; font-weight: 700; }
+    #m4-week { top: 1640px; }
+  </style>
+  <!-- Scene 4 (20.4-27.6 s): day 6, the reminder pop-up and the countdown bring the customer back. Still: shot-03b. The pop-up is our drawing, not one of the six real designs. -->
+  <div id="root" data-composition-id="m4" data-width="1080" data-height="1920">
+    <div class="scene-bg" data-layout-ignore></div>
+    <p class="kicker" id="m4-k">วันที่ 6 · ลูกค้าเกือบลืม</p>
+    <div id="m4-phw" data-layout-allow-overlap><div class="ph"><div id="m4-dim"></div></div></div>
+    <div id="m4-popw" data-layout-allow-overlap>
+      <div id="m4-pop">
+        <div id="m4-bellw"><div id="m4-bell">🔔</div></div>
+        <h3>ภารกิจรอคุณอยู่!</h3>
+        <p>เหลืออีก 1 ข้อ ก็รับรางวัลใหญ่ได้แล้ว</p>
+        <div id="m4-timer">หมดเวลาใน <b id="m4-clock">02:14:36</b></div>
+        <div id="m4-go">ทำภารกิจเลย</div>
+      </div>
+    </div>
+    <div class="tapring" id="m4-tap" style="left: 540px; top: 1290px" data-layout-ignore></div>
+    <div id="m4-fabw" data-layout-allow-overlap><div id="m4-fab">🎯<u>1</u></div></div>
+    <p id="m4-tag" data-layout-allow-overlap>แจ้งเตือนเอง <span class="hl">นับถอยหลังให้</span></p>
+    <div class="week" id="m4-week" data-layout-allow-overlap></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // seven day chips; "lit" = already done when the scene starts
+      function week(id, lit) { let h = ""; for (let d = 1; d <= 7; d++) h += `<div class="dayw" id="${id}-w${d}" data-layout-allow-overlap><div class="day">วัน<b>${d}</b></div><div class="day on${d <= lit ? " lit" : ""}" id="${id}-on${d}">วัน<b>${d}</b></div><div class="daynow" id="${id}-now${d}"></div></div>`; document.getElementById(id).innerHTML = h; }
+      const light = (id, d, t) => { tl.fromTo(`#${id}-on${d}`, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(3)" }, t); tl.to(`#${id}-now${d}`, { opacity: 0, duration: 0.2 }, t); };
+      const hide = (sel) => { gsap.set(sel, { opacity: 0 }); tl.set(sel, { opacity: 0 }, 0); };
+      // voice (starts 0.4): "แล้วถ้าลูกค้าลืมล่ะ" 0.5, "ระบบจะเด้งเตือนให้" 2.05, "แล้วบอกด้วยว่าเหลือเวลาอีกเท่าไหร่" 3.4
+      week("m4-week", 5);
+      hide(["#m4-popw", "#m4-fabw", "#m4-tag", "#m4-dim", "#m4-tap"]);
+      gsap.set("#m4-week-now6", { opacity: 1 }); tl.set("#m4-week-now6", { opacity: 1 }, 0);
+      // day 6: nobody is looking. The screen goes dark and the day-6 ring fades
+      tl.fromTo("#m4-k", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.1);
+      tl.fromTo("#m4-dim", { opacity: 0 }, { opacity: 0.62, duration: 1.1, ease: "power2.inOut" }, 0.4);
+      tl.to("#m4-week-now6", { opacity: 0.25, duration: 1.1, ease: "power2.inOut" }, 0.5);
+      // the system reminds them: pop-up, ringing bell, the floating mission button
+      tl.fromTo("#m4-popw", { opacity: 0, scale: 0.3, y: 260 }, { opacity: 1, scale: 1, y: 0, duration: 0.5, ease: "back.out(1.7)" }, 2.05);
+      tl.fromTo("#m4-bellw", { rotation: -20, transformOrigin: "50% 10%" }, { rotation: 20, transformOrigin: "50% 10%", duration: 0.12, ease: "sine.inOut", yoyo: true, repeat: 9 }, 2.35);
+      tl.to("#m4-bellw", { rotation: 0, duration: 0.15 }, 3.6);
+      tl.fromTo("#m4-fabw", { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.5)" }, 2.4);
+      tl.to("#m4-week-now6", { opacity: 1, duration: 0.3 }, 2.3);
+      // the countdown ticks down, one second at a time
+      const clock = document.getElementById("m4-clock"), tick = { v: 0 };
+      tl.to(tick, { v: 3.6, duration: 3.6, ease: "none", onUpdate: () => { clock.textContent = "02:14:" + (36 - Math.floor(tick.v)); } }, 2.6);
+      tl.fromTo("#m4-timer", { scale: 1 }, { scale: 1.09, duration: 0.25, ease: "sine.inOut", yoyo: true, repeat: 7 }, 3.4);
+      tl.fromTo("#m4-tag", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 3.5);
+      // the customer taps, the pop-up drops into day 6 and the streak is safe
+      tl.fromTo("#m4-tap", { opacity: 0.9, scale: 0.3 }, { opacity: 0, scale: 1.8, duration: 0.5, ease: "power2.out", immediateRender: false }, 5.5);
+      tl.to("#m4-go", { scale: 0.93, duration: 0.1, ease: "power2.out", yoyo: true, repeat: 1 }, 5.5);
+      tl.to("#m4-popw", { x: 284, y: 680, scale: 0.08, opacity: 0, duration: 0.5, ease: "power3.in" }, 5.85);
+      tl.to("#m4-dim", { opacity: 0, duration: 0.6, ease: "power2.out" }, 5.9);
+      light("m4-week", 6, 6.3);
+      tl.to("#m4-week-w6", { y: -30, duration: 0.2, ease: "power2.out", yoyo: true, repeat: 1 }, 6.3);
+      window.__timelines["m4"] = tl;
+    })();
+  </script>
+</template>

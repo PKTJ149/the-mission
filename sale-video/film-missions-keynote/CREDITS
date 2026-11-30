@@ -1,0 +1,36 @@
+SmartPLAY "7 days", keynote cut
+Third-party material used in this film
+
+Style and engine
+  "Dark Tech Keynote" style and render tools from the Lemo-Opuscar library (github.com/lemomo-ai/lemo-opuscar).
+  engine.js is the style's drawing engine, copied from its demo and set to a portrait frame; audio/mix.py is adapted
+  from the library's demos. See the library's LICENSE.
+
+Fonts (all SIL Open Font License 1.1)
+  IBM Plex Sans Thai (IBM) — copied from ../film/assets/fonts/, the face of the first SmartPLAY film
+  Inter (Rasmus Andersson) — licence text: fonts/OFL-inter.txt
+  Inter Tight (Rasmus Andersson)
+  JetBrains Mono (JetBrains) — licence text: fonts/OFL-jetbrainsmono.txt
+
+Voice
+  The recorded narration of the first film (../film/assets/voice/ms-01 … ms-09.mp3): ElevenLabs Eleven v4,
+  voice "Raccoon - Friendly", PK's take 3 (22-11-2026). Used unchanged. Subject to the ElevenLabs terms of PK's account.
+
+Music and sound
+  Score written for this film (audio/compose.py), played with CC0 samples:
+    VS Chamber Orchestra: Community Edition (Versilian Studios), CC0
+    Versilian Community Sample Library (Versilian Studios), CC0
+  Foley synthesized in code (audio/foley.py); no recordings.
+
+Artwork from the team's Figma storyboard (file "PK-secondbrain", section "Section 5", read 29-11-2026)
+  figma/src/phone.png (player missions page in a handset), figma/src/gift.png, figma/bell.png (gold bell),
+  figma/alert.png (MISSION ALERT pop-up), figma/card.png + card_done.png (sub-mission card), figma/src/stamp.svg,
+  figma/src/calendar.svg, figma/src/check.svg, figma/complete.png (MISSION Complete emblem).
+  All supplied by PK in the storyboard; their sources and licences (stock, generated or drawn) are PK's to confirm.
+  figma/complete.png is a 3x upscale of a 376 px render: the emblem was too complex to export as vectors.
+  Impact (system font) is used for the calendar numbers, as in the storyboard.
+
+Brand and content
+  SmartPLAY logo (missions-logo.svg) from ../film/assets/logo/ — the team's own asset.
+  Words on screen, claims (+94 %, +52 %) and rules: ../briefs/SMARTPLAY-BRIEF-AND-SCRIPT.md.
+  Other interface elements are drawn in code; mission names, rewards and the countdown are illustrations.

@@ -1,0 +1,73 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s4-h { top: 70px; font-size: 96px; font-weight: 700; line-height: 1.1; }
+    /* the phone is 780 wide; its height follows the 430 x 932 design so the screen fills it exactly */
+    #s4-tilt { position: absolute; left: 150px; top: 330px; width: 780px; height: 1658px; transform: rotate(-3deg); }
+    #s4-ph { left: 0; top: 0; width: 780px; height: 1658px; }
+    #s4-ph .s4-lay { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+    #s4-ph .s4-it { position: absolute; height: auto; }
+    #s4-sweep { position: absolute; left: 0; top: 0; width: 100%; height: 220px; background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.75), transparent); }
+    .s4-chip { position: absolute; display: flex; align-items: center; gap: 18px; padding: 16px 34px 16px 16px; border-radius: 999px; background: rgba(255, 255, 255, 0.96);
+      color: #17092e; font-size: 46px; font-weight: 700; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5); }
+    .s4-chip b { display: grid; place-items: center; width: 68px; height: 68px; border-radius: 50%; background: #17a34a; color: #fff; font-size: 40px; }
+  </style>
+  <!-- Shot 4 (15.4-19.6 s): one game re-skinned in three steps, using PK's four Figma frames (PK-secondbrain, "Section 6",
+       22-11-2026): start (fireworks) -> new background -> new game items -> new colours on the whole page.
+       The pictures are in assets/fest: reskin-a / reskin-b are frames 1 and 2, reskin-c-plate is frame 3 without its nine items,
+       cny-plate is frame 4 without its items, and the nine pouches are separate images so they can pop in.
+       Voice (scene time, the real recorded words): "สร้างสรรค์มินิเกมได้ไม่จำกัด" 0.6 to 2.2. -->
+  <div id="root" class="purple" data-composition-id="s4" data-width="1080" data-height="1920">
+    <h2 class="center" id="s4-h">เกมเดิม<br /><span class="grad">เปลี่ยนได้ทั้งหน้า</span></h2>
+    <div id="s4-tilt" data-layout-allow-overflow>
+      <div class="ph" id="s4-ph">
+        <img class="s4-lay" src="assets/fest/reskin-a.jpg" alt="" />
+        <img class="s4-lay" id="s4-bg" src="assets/fest/reskin-b.jpg" alt="" />
+        <img class="s4-lay" id="s4-game" src="assets/fest/reskin-c-plate.jpg" alt="" />
+        <img class="s4-lay" id="s4-ui" src="assets/fest/cny-plate.jpg" alt="" />
+        <img class="s4-it" id="s4-i1" src="assets/fest/cny-item.png" alt="" style="left: 8.837%; top: 25.429%; width: 24.342%" />
+        <img class="s4-it" id="s4-i2" src="assets/fest/cny-item.png" alt="" style="left: 37.830%; top: 25.429%; width: 24.342%" />
+        <img class="s4-it" id="s4-i3" src="assets/fest/cny-item.png" alt="" style="left: 66.821%; top: 25.429%; width: 24.342%" />
+        <img class="s4-it" id="s4-i4" src="assets/fest/cny-item.png" alt="" style="left: 8.837%; top: 38.806%; width: 24.342%" />
+        <img class="s4-it" id="s4-i5" src="assets/fest/cny-item.png" alt="" style="left: 37.830%; top: 38.806%; width: 24.342%" />
+        <img class="s4-it" id="s4-i6" src="assets/fest/cny-item.png" alt="" style="left: 66.821%; top: 38.806%; width: 24.342%" />
+        <img class="s4-it" id="s4-i7" src="assets/fest/cny-item.png" alt="" style="left: 8.837%; top: 52.181%; width: 24.342%" />
+        <img class="s4-it" id="s4-i8" src="assets/fest/cny-item.png" alt="" style="left: 37.830%; top: 52.181%; width: 24.342%" />
+        <img class="s4-it" id="s4-i9" src="assets/fest/cny-item.png" alt="" style="left: 66.821%; top: 52.181%; width: 24.342%" />
+        <div id="s4-sweep"></div>
+      </div>
+    </div>
+    <div class="s4-chip" id="s4-c1" style="left: 40px; top: 1500px"><b>1</b>พื้นหลัง</div>
+    <div class="s4-chip" id="s4-c2" style="left: 700px; top: 1040px"><b>2</b>ตัวเกม</div>
+    <div class="s4-chip" id="s4-c3" style="left: 40px; top: 640px"><b>3</b>สีทั้งหน้า</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const items = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => "#s4-i" + n);
+      const chip = (id, t) => tl.fromTo(id, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.2)" }, t);
+      tl.fromTo("#s4-h", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.1);
+      // the phone rises into frame, still in its first skin
+      tl.fromTo("#s4-ph", { y: 1500, scale: 0.9 }, { y: 0, scale: 1, duration: 0.6, ease: "power4.out" }, 0);
+      gsap.set(["#s4-bg", "#s4-game", "#s4-ui", ...items], { opacity: 0 }); tl.set(["#s4-bg", "#s4-game", "#s4-ui", ...items], { opacity: 0 }, 0);
+      gsap.set("#s4-sweep", { opacity: 0 }); tl.set("#s4-sweep", { opacity: 0 }, 0);
+      // 1: background
+      tl.fromTo("#s4-sweep", { y: -220, opacity: 1 }, { y: 1658, opacity: 1, duration: 0.5, ease: "power2.inOut" }, 0.7);
+      tl.fromTo("#s4-bg", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, 0.78);
+      chip("#s4-c1", 0.75);
+      // 2: the old items go, the nine new ones pop in one after another
+      tl.fromTo("#s4-game", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power2.out" }, 1.45);
+      tl.fromTo(items, { opacity: 0, scale: 0.2, rotation: -25 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.3, ease: "back.out(2.4)", stagger: 0.06 }, 1.5);
+      chip("#s4-c2", 1.5);
+      // 3: buttons and colours
+      tl.fromTo("#s4-sweep", { y: -220, opacity: 1 }, { y: 1658, opacity: 1, duration: 0.5, ease: "power2.inOut", immediateRender: false }, 2.5);
+      tl.fromTo("#s4-ui", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, 2.58);
+      chip("#s4-c3", 2.5);
+      tl.set("#s4-sweep", { opacity: 0 }, 3.05);
+      // out: dive through the screen into the festival world
+      tl.to(["#s4-c1", "#s4-c2", "#s4-c3", "#s4-h"], { opacity: 0, duration: 0.2, ease: "power2.in" }, 3.7);
+      tl.to("#s4-ph", { scale: 3.2, y: 1100, duration: 0.5, ease: "power3.in" }, 3.7);
+      window.__timelines["s4"] = tl;
+    })();
+  </script>
+</template>

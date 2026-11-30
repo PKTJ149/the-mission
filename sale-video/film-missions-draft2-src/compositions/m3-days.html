@@ -1,0 +1,52 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .m3-streak { position: absolute; top: 420px; width: 8px; height: 1100px; border-radius: 8px; background: linear-gradient(180deg, transparent, rgba(255, 220, 150, 0.5), transparent); }
+    .m3-card { top: 1140px; }
+    .m3-card .task span b { font-size: 50px; white-space: nowrap; }
+    #m3-week { top: 1640px; }
+  </style>
+  <!-- Scene 3 (13.6-20.4 s): days 2 to 5, a new mission each day. Still: shot-03. -->
+  <div id="root" data-composition-id="m3" data-width="1080" data-height="1920">
+    <div class="scene-bg" data-layout-ignore></div>
+    <p class="kicker" id="m3-k">วันที่ 2 → 6 · ภารกิจใหม่ทุกวัน</p>
+    <div class="m3-streak" id="m3-st1" style="left: 90px" data-layout-ignore></div>
+    <div class="m3-streak" id="m3-st2" style="left: 980px; height: 900px" data-layout-ignore></div>
+    <div class="m3-streak" id="m3-st3" style="left: 540px; top: 380px; height: 300px" data-layout-ignore></div>
+    <div class="taskw m3-card" id="m3-c2" data-layout-allow-overlap><div class="task" data-layout-allow-overlap><i>฿</i><span data-layout-allow-overlap>วันที่ 2<b data-layout-allow-overlap>ฝากครบ 500 บาท</b></span><u data-layout-allow-overlap id="m3-b2">✓ สำเร็จ</u></div></div>
+    <div class="taskw m3-card" id="m3-c3" data-layout-allow-overlap><div class="task" data-layout-allow-overlap><i>▶</i><span data-layout-allow-overlap>วันที่ 3<b data-layout-allow-overlap>เล่นครบเทิร์น</b></span><u data-layout-allow-overlap id="m3-b3">✓ สำเร็จ</u></div></div>
+    <div class="taskw m3-card" id="m3-c4" data-layout-allow-overlap><div class="task" data-layout-allow-overlap><i>♥</i><span data-layout-allow-overlap>วันที่ 4<b data-layout-allow-overlap>ชวนเพื่อน 1 คน</b></span><u data-layout-allow-overlap id="m3-b4">✓ สำเร็จ</u></div></div>
+    <div class="taskw m3-card" id="m3-c5" data-layout-allow-overlap><div class="task" data-layout-allow-overlap><i>★</i><span data-layout-allow-overlap>วันที่ 5<b data-layout-allow-overlap>เล่นมินิเกม 3 ครั้ง</b></span><u data-layout-allow-overlap id="m3-b5">+2 สิทธิ์</u></div></div>
+    <div class="week" id="m3-week"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // seven day chips; "lit" = already done when the scene starts
+      function week(id, lit) { let h = ""; for (let d = 1; d <= 7; d++) h += `<div class="dayw" id="${id}-w${d}" data-layout-allow-overlap><div class="day">วัน<b data-layout-allow-overlap>${d}</b></div><div class="day on${d <= lit ? " lit" : ""}" id="${id}-on${d}">วัน<b data-layout-allow-overlap>${d}</b></div><div class="daynow" id="${id}-now${d}"></div></div>`; document.getElementById(id).innerHTML = h; }
+      const light = (id, d, t) => { tl.fromTo(`#${id}-on${d}`, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(3)" }, t); tl.to(`#${id}-now${d}`, { opacity: 0, duration: 0.2 }, t); };
+      const hide = (sel) => { gsap.set(sel, { opacity: 0 }); tl.set(sel, { opacity: 0 }, 0); };
+      // voice (starts 0.3): "วันต่อไปก็มีเรื่องใหม่" 0.4, "วันถัดไปก็มีอีก" 2.2, "ลูกค้าเลยมีเหตุผลให้แวะมาทุกวัน" 3.85
+      week("m3-week", 1);
+      hide(["#m3-b2", "#m3-b3", "#m3-b4", "#m3-b5"]);
+      tl.fromTo("#m3-k", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.1);
+      tl.fromTo(["#m3-st1", "#m3-st2", "#m3-st3"], { y: -1500 }, { y: 1500, duration: 1.1, ease: "none", repeat: 4, stagger: 0.3 }, 0);
+      // a new card every beat; the older ones step back up the screen
+      const T = [0.4, 1.35, 2.25, 3.15];
+      const SLOT = [{ y: 0, scale: 1.04, opacity: 1, rotation: -1 }, { y: -260, scale: 0.97, opacity: 0.9, rotation: 2 }, { y: -500, scale: 0.92, opacity: 0.75, rotation: -2 }, { y: -720, scale: 0.86, opacity: 0.55, rotation: 3 }];
+      T.forEach((t, i) => {
+        const day = i + 2, card = "#m3-c" + day;
+        tl.fromTo(card, { x: 1050, y: 0, rotation: 12, scale: 1.04, opacity: 0 }, { x: 0, ...SLOT[0], duration: 0.45, ease: "back.out(1.5)" }, t);
+        T.slice(i + 1).forEach((later, k) => tl.to(card, { ...SLOT[k + 1], duration: 0.4, ease: "power3.out" }, later));
+        tl.fromTo("#m3-b" + day, { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(3)" }, t + 0.5);
+        light("m3-week", day, t + 0.55);
+      });
+      // five days in a row: the lit chips ripple, day 6 is next
+      const lit = [1, 2, 3, 4, 5].map((d) => "#m3-week-w" + d);
+      tl.to(lit, { y: -26, duration: 0.22, ease: "power2.out", yoyo: true, repeat: 1, stagger: 0.08 }, 4.2);
+      tl.to(lit, { y: -26, duration: 0.22, ease: "power2.out", yoyo: true, repeat: 1, stagger: 0.08 }, 5.4);
+      tl.fromTo("#m3-week-now6", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 4.9);
+      window.__timelines["m3"] = tl;
+    })();
+  </script>
+</template>

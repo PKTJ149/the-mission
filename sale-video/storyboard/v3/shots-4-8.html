@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>SmartGame film v3: stills for shots 4-8</title>
+<!-- Storyboard stills for the v3 rebuild (PK, 22-11-2026). Open with ?shot=4 … 8 at 1080x1920.
+     No ?shot shows all five side by side. Shots 1-3 are in shots.html. -->
+<style>
+  @font-face { font-family: "Plex Thai"; font-weight: 500; src: url("../../film/assets/fonts/IBMPlexSansThai-Medium.ttf"); }
+  @font-face { font-family: "Plex Thai"; font-weight: 600; src: url("../../film/assets/fonts/IBMPlexSansThai-SemiBold.ttf"); }
+  @font-face { font-family: "Plex Thai"; font-weight: 700; src: url("../../film/assets/fonts/IBMPlexSansThai-Bold.ttf"); }
+  * { box-sizing: border-box; margin: 0; }
+  body { display: flex; gap: 40px; background: #111; font-family: "Plex Thai", sans-serif; color: #fff; }
+  .shot { position: relative; flex: none; width: 1080px; height: 1920px; overflow: hidden; }
+  body[data-shot] .shot { display: none; }
+  body[data-shot="4"] #s4, body[data-shot="5"] #s5, body[data-shot="6"] #s6, body[data-shot="7"] #s7, body[data-shot="7b"] #s7b, body[data-shot="8"] #s8 { display: block; }
+  .purple { background: radial-gradient(80% 50% at 50% 38%, #5a2bd0 0%, #2a1178 38%, #120836 70%, #06031a 100%); }
+  .phone { position: absolute; border: 14px solid #15151c; border-radius: 96px; overflow: hidden; background: #000 top/cover no-repeat;
+    box-shadow: 0 0 0 3px rgba(255,255,255,.28), 0 60px 120px rgba(0,0,0,.65), 0 0 140px rgba(150,100,255,.45); }
+  em { font-style: normal; background: linear-gradient(90deg, #7df3ff, #b9a2ff); -webkit-background-clip: text; color: transparent; }
+
+  /* ---------- Shot 4: one game, re-skinned layer by layer (phone almost fills the frame) ---------- */
+  #s4 h2 { position: absolute; left: 0; right: 0; top: 70px; text-align: center; font-size: 96px; font-weight: 700; line-height: 1.1; }
+  #s4 .phone { left: 150px; top: 330px; width: 780px; height: 1690px; transform: rotate(-3deg); }
+  #s4 .layer { position: absolute; inset: 0; background: top/cover no-repeat; }
+  #s4 .new { background-image: url("../../assets/games/11-cny-pouch/screen-2-grid.png"); }
+  /* the old gold skin is being wiped away diagonally */
+  #s4 .old { background-image: url("../../assets/games/20-gold-boxes/screen-2-grid.png"); clip-path: polygon(0 0, 100% 0, 100% 34%, 0 62%); }
+  #s4 .wipe { position: absolute; left: -10%; top: 48%; width: 120%; height: 10px; background: #fff; transform: rotate(-19.5deg);
+    box-shadow: 0 0 30px 8px #fff, 0 0 120px 40px rgba(255,90,90,.8); }
+  #s4 .chip { position: absolute; display: flex; align-items: center; gap: 18px; padding: 16px 34px 16px 16px; border-radius: 999px;
+    background: rgba(255,255,255,.96); color: #17092e; font-size: 46px; font-weight: 700; box-shadow: 0 20px 50px rgba(0,0,0,.5); }
+  #s4 .chip b { display: grid; place-items: center; width: 68px; height: 68px; border-radius: 50%; background: #6e3cf0; color: #fff; font-size: 40px; }
+  #s4 .chip.done b { background: #17a34a; }
+  #s4 .c1 { left: 40px; top: 1500px; } #s4 .c2 { right: 30px; top: 1040px; } #s4 .c3 { left: 40px; top: 640px; opacity: .55; }
+
+  /* ---------- Shot 5: inside the festival world, full bleed. Next festival is already wiping in ---------- */
+  #s5 { background: #000; }
+  #s5 .world { position: absolute; inset: 0; background: url("../../assets/games/05-songkran-bowl/screen-2-grid.png") -410px -700px / 1900px auto no-repeat; }
+  #s5 .next { position: absolute; inset: 0; background: url("../../assets/games/09-halloween-chest/screen-2-grid.png") -410px -700px / 1900px auto no-repeat;
+    clip-path: polygon(78% 0, 100% 0, 100% 100%, 58% 100%); }
+  #s5 .edge { position: absolute; left: 68%; top: -5%; width: 12px; height: 110%; background: #fff; transform: rotate(6.4deg);
+    box-shadow: 0 0 30px 8px #fff, 0 0 120px 40px rgba(255,150,40,.85); }
+  #s5 .bats { position: absolute; right: -330px; top: 500px; width: 900px; transform: rotate(-12deg); filter: drop-shadow(0 10px 20px rgba(0,0,0,.6)); }
+  #s5 .scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,20,30,.96) 0%, rgba(0,20,30,.8) 16%, rgba(0,20,30,.2) 28%, transparent 40%, transparent 70%, rgba(0,10,20,.9) 100%); }
+  #s5 .splash { position: absolute; width: 620px; filter: drop-shadow(0 0 30px rgba(120,230,255,.6)); }
+  #s5 .sp1 { left: -150px; top: 420px; transform: rotate(18deg); } #s5 .sp2 { left: 120px; bottom: 250px; width: 760px; transform: rotate(-8deg); }
+  #s5 .flower { position: absolute; left: 30px; bottom: 150px; width: 260px; transform: rotate(-14deg); }
+  #s5 .name { position: absolute; left: 60px; top: 120px; }
+  #s5 .name small { display: block; font-size: 50px; font-weight: 600; color: #b9f3ff; }
+  #s5 .name b { display: block; font-size: 210px; font-weight: 700; line-height: 1.05; letter-spacing: -3px; text-shadow: 0 8px 40px rgba(0,40,60,.9); }
+  #s5 .year { position: absolute; left: 40px; right: 40px; bottom: 70px; display: flex; justify-content: space-between; align-items: center; }
+  #s5 .year span { font-size: 36px; font-weight: 600; color: rgba(255,255,255,.6); }
+  #s5 .year .on { padding: 8px 28px; border-radius: 999px; background: #fff; color: #06323d; font-size: 42px; font-weight: 700; }
+
+  /* ---------- Shot 6: pull back. Every theme is one screen in a huge wall of games ---------- */
+  #s6 .wall { position: absolute; left: 50%; top: 560px; width: 2300px; margin-left: -1150px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 34px;
+    transform: perspective(2200px) rotateX(48deg) rotateZ(-28deg); transform-origin: 50% 12%; }
+  #s6 .wall div { aspect-ratio: 1075 / 1500; border-radius: 40px; background: top/cover no-repeat; border: 4px solid rgba(255,255,255,.35);
+    box-shadow: 0 40px 80px rgba(0,0,0,.6); }
+  #s6 .wall div:nth-child(3n+2) { transform: translateY(-90px); } #s6 .wall div:nth-child(3n) { transform: translateY(70px); }
+  #s6 .fade { position: absolute; inset: 0; background: linear-gradient(180deg, #1a0a52 0%, rgba(26,10,82,.95) 22%, rgba(26,10,82,0) 40%, transparent 84%, rgba(6,3,26,.9) 100%); }
+  #s6 h2 { position: absolute; left: 0; right: 0; top: 120px; text-align: center; font-size: 132px; font-weight: 700; line-height: 1.12; text-shadow: 0 8px 40px rgba(10,0,50,.9); }
+  #s6 h2 span { display: block; font-size: 84px; }
+  #s6 .count { position: absolute; left: 50%; bottom: 110px; transform: translateX(-50%); padding: 18px 46px; border-radius: 999px; white-space: nowrap;
+    background: rgba(255,255,255,.96); color: #17092e; font-size: 50px; font-weight: 700; box-shadow: 0 20px 60px rgba(0,0,0,.6); }
+
+  /* ---------- Shot 7: one feature per screen (1 of 3 shown). Big, with its own little animation ---------- */
+  #s7 .no { position: absolute; left: 80px; top: 130px; font-size: 54px; font-weight: 600; color: #b9a2ff; letter-spacing: 4px; }
+  #s7 h2 { position: absolute; left: 80px; top: 210px; font-size: 150px; font-weight: 700; line-height: 1.08; letter-spacing: -2px; }
+  #s7 .sub { position: absolute; left: 80px; top: 570px; font-size: 62px; font-weight: 500; color: #e1d6ff; }
+  #s7 .card { position: absolute; left: 80px; right: 80px; border-radius: 48px; border: 3px solid rgba(255,255,255,.3);
+    background: linear-gradient(150deg, rgba(255,255,255,.22), rgba(255,255,255,.06)); box-shadow: 0 40px 90px rgba(0,0,0,.45), inset 0 2px 0 rgba(255,255,255,.4); }
+  #s7 .dep { top: 760px; height: 250px; display: flex; align-items: center; justify-content: space-between; padding: 0 60px; }
+  #s7 .dep span { font-size: 56px; font-weight: 600; color: #e1d6ff; } #s7 .dep b { font-size: 110px; font-weight: 700; }
+  #s7 .tix { top: 1260px; height: 360px; padding: 44px 60px; }
+  #s7 .tix span { font-size: 56px; font-weight: 600; color: #e1d6ff; }
+  #s7 .tix b { position: absolute; left: 60px; bottom: 30px; font-size: 200px; font-weight: 700; line-height: 1; }
+  #s7 .tix i { position: absolute; right: 60px; bottom: 60px; padding: 10px 40px; border-radius: 999px; background: #22c55e; font-style: normal; font-size: 84px; font-weight: 700;
+    box-shadow: 0 0 60px rgba(34,197,94,.8); }
+  /* coins dropping from the deposit into the ticket counter */
+  #s7 .coin { position: absolute; width: 96px; height: 96px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff3b0, #ffc93c 45%, #c98700 100%);
+    border: 5px solid #ffe38a; box-shadow: 0 0 40px rgba(255,201,60,.8); }
+  #s7 .trail { position: absolute; left: 520px; top: 1000px; width: 40px; height: 270px; border-radius: 20px; background: linear-gradient(180deg, transparent, rgba(255,201,60,.55)); filter: blur(10px); }
+  #s7 .peek { position: absolute; left: 80px; right: 80px; height: 200px; border-radius: 48px 48px 0 0; border: 3px solid rgba(255,255,255,.2); border-bottom: 0;
+    background: rgba(255,255,255,.08); padding: 36px 60px; font-size: 52px; font-weight: 600; color: rgba(255,255,255,.7); }
+  #s7 .p2 { top: 1730px; } #s7 .p3 { top: 1830px; left: 120px; right: 120px; }
+  #s7 .peek b { color: #b9a2ff; margin-right: 24px; }
+
+  /* ---------- Shot 7b: results (PK, 22-11-2026). Real measured uplifts from PK: repeat play +82%,
+     deposit frequency +65%, deposits +87%. Cause first (two cards), then the payoff (the chart). ---------- */
+  #s7b .kicker { position: absolute; left: 80px; top: 120px; padding: 10px 30px; border-radius: 999px; background: rgba(255,255,255,.14);
+    border: 2px solid rgba(255,255,255,.3); font-size: 44px; font-weight: 600; color: #e1d6ff; }
+  #s7b h2 { position: absolute; left: 80px; top: 230px; font-size: 128px; font-weight: 700; line-height: 1.1; letter-spacing: -2px; }
+  #s7b .stat { position: absolute; top: 560px; width: 440px; height: 300px; padding: 34px 40px; border-radius: 44px; border: 3px solid rgba(255,255,255,.3);
+    background: linear-gradient(150deg, rgba(255,255,255,.22), rgba(255,255,255,.06)); box-shadow: 0 30px 70px rgba(0,0,0,.4), inset 0 2px 0 rgba(255,255,255,.4); }
+  #s7b .stat span { display: block; font-size: 48px; font-weight: 600; color: #e1d6ff; }
+  #s7b .stat b { display: block; margin-top: 6px; font-size: 136px; font-weight: 700; line-height: 1.1; color: #7dffb0; text-shadow: 0 0 40px rgba(60,255,150,.5); }
+  #s7b .st1 { left: 80px; } #s7b .st2 { right: 80px; }
+  #s7b .chart { position: absolute; left: 0; top: 900px; width: 1080px; height: 860px; }
+  #s7b .big { position: absolute; left: 80px; top: 960px; }
+  #s7b .big span { display: block; font-size: 60px; font-weight: 600; color: #e1d6ff; }
+  #s7b .big b { display: block; font-size: 290px; font-weight: 700; line-height: 1; letter-spacing: -6px; color: #7dffb0; text-shadow: 0 0 80px rgba(60,255,150,.6); }
+  #s7b .start { position: absolute; left: 318px; top: 1560px; padding: 8px 26px; border-radius: 999px; background: #fff; color: #17092e; font-size: 38px; font-weight: 700; white-space: nowrap; }
+  #s7b .note { position: absolute; left: 0; right: 0; bottom: 60px; text-align: center; font-size: 32px; font-weight: 500; color: rgba(255,255,255,.55); }
+
+  /* ---------- Shot 8: end card. Three phones still swapping themes, logo, then the button on the last beat ---------- */
+  #s8 .phone { width: 420px; height: 910px; top: 150px; }
+  #s8 .l { left: 40px; top: 230px; transform: rotate(-9deg); background-image: url("../../assets/games/13-valentine-heart/screen-2-grid.png"); }
+  #s8 .r { right: 40px; top: 230px; transform: rotate(9deg); background-image: url("../../assets/games/07-santa-chest/screen-2-grid.png"); }
+  #s8 .m { left: 310px; width: 460px; height: 997px; top: 110px; background-image: url("../../assets/games/05-songkran-bowl/screen-2-grid.png"); }
+  #s8 .glow { position: absolute; left: 0; right: 0; top: 700px; height: 1220px; background: linear-gradient(180deg, transparent 0%, #160a44 34%, #0b0528 100%); }
+  #s8 .logo { position: absolute; left: 50%; top: 1215px; width: 800px; transform: translateX(-50%); filter: drop-shadow(0 0 60px rgba(190,150,255,.8)); }
+  #s8 .line { position: absolute; left: 0; right: 0; top: 1420px; text-align: center; font-size: 70px; font-weight: 700; }
+  #s8 .cta { position: absolute; left: 140px; right: 140px; top: 1580px; height: 170px; border-radius: 999px; display: grid; place-items: center; overflow: hidden;
+    background: linear-gradient(90deg, #6e3cf0, #c44dff); font-size: 78px; font-weight: 700;
+    box-shadow: 0 0 0 4px rgba(255,255,255,.35), 0 30px 80px rgba(150,70,255,.7), inset 0 3px 0 rgba(255,255,255,.4); }
+  /* light sweeping across the button */
+  #s8 .cta::after { content: ""; position: absolute; top: -20%; left: 58%; width: 120px; height: 140%; background: rgba(255,255,255,.5); transform: skewX(-22deg); filter: blur(14px); }
+</style>
+</head>
+<body>
+  <section class="shot purple" id="s4">
+    <h2>เกมเดิม<br><em>เปลี่ยนได้ทั้งหน้า</em></h2>
+    <div class="phone"><div class="layer new"></div><div class="layer old"></div><div class="wipe"></div></div>
+    <div class="chip done c1"><b>1</b>พื้นหลัง</div>
+    <div class="chip done c2"><b>2</b>ตัวเกม</div>
+    <div class="chip c3"><b>3</b>สีทั้งหน้า</div>
+  </section>
+
+  <section class="shot" id="s5">
+    <div class="world"></div><div class="next"></div>
+    <div class="scrim"></div>
+    <img class="splash sp1" src="../../film/assets/deco/splash.png" alt=""><img class="splash sp2" src="../../film/assets/deco/splash.png" alt="">
+    <img class="flower" src="../../film/assets/deco/frangipani.png" alt="">
+    <div class="edge"></div>
+    <img class="bats" src="../../film/assets/deco/bats.png" alt="">
+    <div class="name"><small>เมษายน</small><b>สงกรานต์</b></div>
+    <div class="year"><span>ตรุษจีน</span><span>วาเลนไทน์</span><span class="on">สงกรานต์</span><span>ฮาโลวีน</span><span>ลอยกระทง</span><span>คริสต์มาส</span></div>
+  </section>
+
+  <section class="shot purple" id="s6">
+    <div class="wall" id="wall"></div>
+    <div class="fade"></div>
+    <h2>สร้างสรรค์เกม<span>ได้<em>หลากหลาย</em> ดั่งใจนึก</span></h2>
+    <div class="count">ระบบเดียว · เกมไม่ซ้ำ</div>
+  </section>
+
+  <section class="shot purple" id="s7">
+    <p class="no">01 / 03</p>
+    <h2>แจกสิทธิ์<br><em>อัตโนมัติ</em></h2>
+    <p class="sub">ฝากปุ๊บ ได้สิทธิ์เล่นปั๊บ</p>
+    <div class="card dep"><span>ลูกค้าฝากเงิน</span><b>฿500</b></div>
+    <div class="trail"></div>
+    <div class="coin" style="left:440px;top:985px"></div><div class="coin" style="left:540px;top:1080px"></div><div class="coin" style="left:470px;top:1175px"></div>
+    <div class="card tix"><span>สิทธิ์เล่นเกม</span><b>11</b><i>+1</i></div>
+    <div class="peek p2"><b>02</b>คุมงบได้</div>
+    <div class="peek p3"><b>03</b>ผูกกับภารกิจ</div>
+  </section>
+
+  <!-- Shot 7b: what the merchant gets. Numbers supplied by PK (22-11-2026) -->
+  <section class="shot purple" id="s7b">
+    <p class="kicker">หลังเริ่มใช้ SmartGame</p>
+    <h2>ผลลัพธ์<br><em>ที่วัดได้จริง</em></h2>
+    <div class="stat st1"><span>ลูกค้าเล่นซ้ำ</span><b>+82%</b></div>
+    <div class="stat st2"><span>ฝากบ่อยขึ้น</span><b>+65%</b></div>
+    <svg class="chart" viewBox="0 0 1080 860">
+      <defs>
+        <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3dff96" stop-opacity=".55"/><stop offset="1" stop-color="#3dff96" stop-opacity="0"/></linearGradient>
+        <filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="14"/></filter>
+      </defs>
+      <g stroke="rgba(255,255,255,.12)" stroke-width="3"><path d="M0 780H1080M0 600H1080M0 420H1080M0 240H1080"/></g>
+      <path d="M430 120V790" stroke="#fff" stroke-width="4" stroke-dasharray="14 14" opacity=".7"/>
+      <path d="M0 700 C120 690 200 712 300 696 S400 690 430 692 C560 680 640 560 760 400 S960 150 1080 70 V860 H0Z" fill="url(#fill)"/>
+      <path id="line" d="M0 700 C120 690 200 712 300 696 S400 690 430 692 C560 680 640 560 760 400 S960 150 1080 70" fill="none" stroke="#3dff96" stroke-width="26" filter="url(#glow)" opacity=".8"/>
+      <path d="M0 700 C120 690 200 712 300 696 S400 690 430 692" fill="none" stroke="#b9a2ff" stroke-width="12" stroke-linecap="round"/>
+      <path d="M430 692 C560 680 640 560 760 400 S960 150 1080 70" fill="none" stroke="#7dffb0" stroke-width="14" stroke-linecap="round"/>
+      <circle cx="430" cy="692" r="22" fill="#fff"/><circle cx="1010" cy="118" r="26" fill="#fff"/><circle cx="1010" cy="118" r="54" fill="none" stroke="#fff" stroke-width="5" opacity=".5"/>
+    </svg>
+    <div class="big"><span>ยอดฝาก</span><b>+87%</b></div>
+    <span class="start">เริ่มใช้</span>
+    <p class="note">* เทียบกับช่วงก่อนใช้งาน</p>
+  </section>
+
+  <section class="shot purple" id="s8">
+    <div class="phone l"></div><div class="phone r"></div><div class="phone m"></div>
+    <div class="glow"></div>
+    <img class="logo" src="../../film/assets/logo/SmartGame-Logo.svg" alt="SmartGame">
+    <p class="line">มินิเกม สำหรับ<em>ทุกเทศกาล</em></p>
+    <div class="cta">ติดต่อเปิดใช้งาน</div>
+  </section>
+
+<script>
+  const shot = new URLSearchParams(location.search).get("shot");
+  if (shot) { document.body.dataset.shot = shot; document.body.style.gap = 0; }
+  // Shot 6: 30 real game screens (wheels use screen.png, the rest their grid or cover)
+  const g = "../../assets/games/";
+  ["09-halloween-chest/screen-2-grid", "22-wheel-blue/screen", "13-valentine-heart/screen-2-grid", "01-underwater-chest/screen-1-cover", "25-wheel-temple-fair/screen", "11-cny-pouch/screen-2-grid",
+   "04-krathong/screen-2-grid", "06-cupcake-houses/screen-1-cover", "23-wheel-pink/screen", "07-santa-chest/screen-2-grid", "03-planets/screen-1-cover", "05-songkran-bowl/screen-2-grid",
+   "24-wheel-fruit-soda/screen", "10-candy-jars/screen-1-cover", "20-gold-boxes/screen-2-grid", "26-wheel-sunflower/screen", "12-fruit-basket/screen-1-cover", "16-balloons/screen-1-cover",
+   "02-claw-machine/screen-1-cover", "27-wheel-halloween/screen", "17-red-envelopes/screen-1-cover", "19-gold-cards/screen-2-grid", "15-gold-eggs/screen-1-cover", "21-wheel-gold/screen",
+   "18-steam-train/screen-1-cover", "08-boxing/screen-1-cover", "14-fireworks/screen-1-cover", "13-valentine-heart/screen-1-cover", "22-wheel-blue/screen", "04-krathong/screen-1-cover"]
+    .forEach((p) => { const d = document.createElement("div"); d.style.backgroundImage = `url("${g}${p}.png")`; document.getElementById("wall").appendChild(d); });
+</script>
+</body>
+</html>

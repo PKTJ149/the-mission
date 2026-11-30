@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>Missions film, storyline A "7 days": storyboard stills</title>
+<!-- PK asked for stills of storyline A (22-11-2026): follow one customer for seven days.
+     Open with ?shot=1 … 6 at 1080x1920. The phone shows the real player missions page (captured from wallet-app).
+     The day cards and their conditions ("ฝากครบ 500 บาท" …) are illustrations, not real mission data. -->
+<style>
+  @font-face { font-family: "Plex Thai"; font-weight: 600; src: url("../../film/assets/fonts/IBMPlexSansThai-SemiBold.ttf"); }
+  @font-face { font-family: "Plex Thai"; font-weight: 700; src: url("../../film/assets/fonts/IBMPlexSansThai-Bold.ttf"); }
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1080px; height: 1920px; overflow: hidden; font-family: "Plex Thai", sans-serif; color: #fff; }
+  .shot { position: absolute; inset: 0; display: none; overflow: hidden;
+    background: radial-gradient(70% 45% at 50% 55%, #5a2408 0%, #33130a 42%, #1c0a05 75%, #0d0503 100%); }
+  body[data-shot="1"] #s1, body[data-shot="2"] #s2, body[data-shot="3"] #s3, body[data-shot="4"] #s4, body[data-shot="5"] #s5, body[data-shot="6"] #s6, body[data-shot="3b"] #s3b, body[data-shot="5b"] #s5b, body[data-shot="7"] #s7 { display: block; }
+  .kicker { position: absolute; left: 0; right: 0; top: 190px; text-align: center; font-size: 54px; font-weight: 700; color: #ffd8a8; letter-spacing: 2px; }
+  h2 { position: absolute; left: 0; right: 0; text-align: center; font-size: 124px; font-weight: 700; line-height: 1.12; letter-spacing: -2px; text-shadow: 0 8px 40px rgba(40,12,0,.9); }
+  h2 em { font-style: normal; color: #ff8a3d; text-shadow: 0 0 50px rgba(255,122,47,.55), 0 8px 40px rgba(20,6,0,.9); }
+  /* the week: seven day chips */
+  .week { position: absolute; left: 50px; right: 50px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 14px; }
+  .day { aspect-ratio: 1 / 1.25; border-radius: 26px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+    border: 3px solid rgba(255,255,255,.22); background: rgba(255,255,255,.07); color: rgba(255,255,255,.5); font-size: 30px; font-weight: 600; }
+  .day b { font-size: 60px; line-height: 1; font-weight: 700; }
+  .day.on { border-color: #fff; background: linear-gradient(170deg, #ffd43b, #f76707); color: #3a1502; box-shadow: 0 0 50px rgba(255,170,60,.8); }
+  .day.on::after { content: "✓"; font-size: 40px; font-weight: 700; line-height: 1; }
+  .day.now { border-color: #ffd43b; color: #fff; box-shadow: 0 0 0 6px rgba(255,212,59,.35); }
+  /* phone with the real missions page */
+  .ph { position: absolute; border: 14px solid #15151c; border-radius: 90px; overflow: hidden; background: #000 url("../../assets/missions/missions-list.png") top / cover no-repeat;
+    box-shadow: 0 0 0 3px rgba(255,255,255,.3), 0 60px 120px rgba(0,0,0,.7), 0 0 140px rgba(255,150,50,.5); }
+  /* a mission toast: white card, orange icon, condition, reward */
+  .task { position: absolute; display: flex; align-items: center; gap: 26px; width: 820px; padding: 28px 34px; border-radius: 36px; background: linear-gradient(150deg, #fff, #ffecd6);
+    color: #3a1502; box-shadow: 0 30px 70px rgba(0,0,0,.55), 0 0 0 3px rgba(255,255,255,.6); }
+  .task i { flex: none; display: grid; place-items: center; width: 110px; height: 110px; border-radius: 28px; background: linear-gradient(160deg, #ff922b, #e8590c); font-style: normal; font-size: 62px; font-weight: 700; color: #fff; }
+  .task span { flex: 1; font-size: 34px; font-weight: 600; color: #8a4a1f; }
+  .task span b { display: block; font-size: 56px; font-weight: 700; color: #3a1502; line-height: 1.15; }
+  .task u { text-decoration: none; padding: 10px 26px; border-radius: 999px; background: #2f9e44; color: #fff; font-size: 40px; font-weight: 700; white-space: nowrap; }
+  .coin { position: absolute; width: 110px; height: 110px; border-radius: 50%; border: 6px solid #ffe38a; display: grid; place-items: center; font-size: 58px; font-weight: 700; color: #8a5a0c;
+    background: radial-gradient(circle at 35% 30%, #fff3b0, #ffc93c 45%, #c98700 100%); box-shadow: 0 0 50px rgba(255,201,60,.9); }
+  .rays { position: absolute; left: 50%; width: 2800px; height: 2800px; margin-left: -1400px; border-radius: 50%;
+    background: repeating-conic-gradient(from 5deg, rgba(255,220,140,.3) 0deg 3deg, transparent 3deg 13deg); -webkit-mask: radial-gradient(circle, #000 8%, transparent 55%); }
+
+  /* 1: the question. The app has just been closed; the week ahead is empty */
+  #s1 { background: radial-gradient(70% 45% at 50% 55%, #3a3a44 0%, #1b1b21 55%, #0a0a0d 100%); }
+  #s1 h2 { top: 250px; }
+  #s1 .ph { left: 300px; top: 720px; width: 480px; height: 1040px; transform: rotate(8deg); filter: grayscale(1) brightness(.45); }
+  #s1 .off { position: absolute; left: 0; right: 0; top: 1160px; text-align: center; font-size: 64px; font-weight: 700; color: #c9ccd6; }
+  #s1 .week { top: 1620px; filter: grayscale(1); }
+
+  /* 2: day 1 */
+  #s2 .ph { left: 220px; top: 420px; width: 640px; height: 1388px; }
+  #s2 .task { left: 130px; top: 1010px; transform: rotate(-3deg); }
+  #s2 .week { top: 1640px; z-index: 5; }
+  #s2 .fade { position: absolute; left: 0; right: 0; bottom: 0; height: 520px; background: linear-gradient(180deg, transparent, #140701 55%); }
+
+  /* 3: days 2-6, fast */
+  #s3 .task { left: 130px; }
+  #s3 .week { top: 1640px; }
+  #s3 .streak { position: absolute; top: 420px; width: 8px; height: 1100px; border-radius: 8px; background: linear-gradient(180deg, transparent, rgba(255,220,150,.5), transparent); }
+
+  /* 3b (added by PK, 22-11-2026): the reminder pop-up and the countdown pull the customer back on day 6 */
+  #s3b .ph { left: 220px; top: 400px; width: 640px; height: 1388px; filter: brightness(.38); }
+  #s3b .pop { position: absolute; left: 110px; right: 110px; top: 640px; padding: 50px 50px 46px; border-radius: 48px; background: linear-gradient(160deg, #fff, #ffecd6); color: #3a1502; text-align: center;
+    box-shadow: 0 40px 100px rgba(0,0,0,.7), 0 0 0 4px rgba(255,255,255,.7), 0 0 120px rgba(255,160,60,.6); }
+  #s3b .pop .bell { display: grid; place-items: center; width: 150px; height: 150px; margin: -125px auto 20px; border-radius: 50%; background: linear-gradient(160deg, #ffa94d, #e8590c); font-size: 84px; box-shadow: 0 16px 40px rgba(232,89,12,.6), 0 0 0 10px #fff; }
+  #s3b .pop h3 { font-size: 76px; font-weight: 700; line-height: 1.15; }
+  #s3b .pop p { margin-top: 10px; font-size: 44px; font-weight: 600; color: #8a4a1f; }
+  #s3b .timer { display: inline-flex; align-items: center; gap: 18px; margin-top: 30px; padding: 16px 40px; border-radius: 26px; background: #fff0f0; border: 4px solid #fa5252; color: #e03131; font-size: 40px; font-weight: 700; }
+  #s3b .timer b { font-size: 84px; line-height: 1; letter-spacing: 2px; font-variant-numeric: tabular-nums; }
+  #s3b .go { margin-top: 34px; height: 130px; border-radius: 999px; display: grid; place-items: center; background: linear-gradient(90deg, #f76707, #ffa94d); color: #fff; font-size: 62px; font-weight: 700; box-shadow: 0 16px 40px rgba(247,103,7,.5); }
+  /* the floating mission button that stays on the player's screen */
+  #s3b .fab { position: absolute; right: 70px; top: 1400px; display: grid; place-items: center; width: 170px; height: 170px; border-radius: 50%; background: linear-gradient(160deg, #ffd43b, #f76707); border: 8px solid #fff; font-size: 84px;
+    box-shadow: 0 20px 50px rgba(0,0,0,.6), 0 0 0 16px rgba(255,212,59,.25); }
+  #s3b .fab u { position: absolute; right: -10px; top: -14px; min-width: 64px; height: 64px; padding: 0 12px; border-radius: 999px; background: #fa5252; border: 5px solid #fff; display: grid; place-items: center; font-size: 36px; font-weight: 700; text-decoration: none; }
+  #s3b .tagline { position: absolute; left: 0; right: 0; top: 1500px; text-align: center; font-size: 58px; font-weight: 700; text-shadow: 0 6px 30px rgba(0,0,0,.9); }
+  #s3b .tagline em { font-style: normal; color: #ff8a3d; }
+  #s3b .week { top: 1640px; }
+
+  /* 5b (added by PK, 22-11-2026): missions set up for each marketing goal. Outcomes only, never the settings screens */
+  #s5b h2 { top: 190px; font-size: 108px; }
+  #s5b .pair { position: absolute; left: 60px; right: 60px; height: 250px; display: grid; grid-template-columns: 0.82fr 80px 1fr; align-items: center; }
+  #s5b .goal { height: 100%; display: flex; flex-direction: column; justify-content: center; padding: 0 34px; border-radius: 36px; border: 3px solid rgba(255,255,255,.35); background: rgba(255,255,255,.1); }
+  #s5b .goal small { font-size: 32px; font-weight: 600; color: #ffd8a8; }
+  #s5b .goal b { font-size: 52px; font-weight: 700; line-height: 1.2; }
+  #s5b .arrow { text-align: center; font-size: 64px; font-weight: 700; color: #ff8a3d; }
+  #s5b .mis { height: 100%; display: flex; align-items: center; gap: 24px; padding: 0 30px; border-radius: 36px; background: linear-gradient(150deg, #fff, #ffecd6); color: #3a1502; box-shadow: 0 24px 60px rgba(0,0,0,.5); }
+  #s5b .mis i { flex: none; display: grid; place-items: center; width: 110px; height: 110px; border-radius: 28px; font-style: normal; font-size: 60px; font-weight: 700; color: #fff; }
+  #s5b .mis span { font-size: 30px; font-weight: 600; color: #8a4a1f; }
+  #s5b .mis span b { display: block; font-size: 48px; font-weight: 700; color: #3a1502; line-height: 1.2; }
+  #s5b .foot { position: absolute; left: 0; right: 0; top: 1690px; text-align: center; font-size: 60px; font-weight: 700; }
+  #s5b .foot em { font-style: normal; color: #ff8a3d; }
+
+  /* 4: day 7, the big reward */
+  #s4 .rays { top: -350px; }
+  #s4 h2 { top: 270px; }
+  #s4 .chest { position: absolute; left: 90px; top: 640px; width: 900px; filter: drop-shadow(0 60px 60px rgba(0,0,0,.6)); }
+  #s4 .week { top: 1640px; }
+
+  /* 5: pull back, the whole site */
+  #s5 .wall { position: absolute; left: -120px; top: 560px; width: 1320px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; transform: rotate(-6deg); }
+  #s5 .mini { display: flex; align-items: center; gap: 8px; padding: 14px; border-radius: 22px; background: rgba(255,255,255,.1); border: 2px solid rgba(255,255,255,.2); }
+  #s5 .mini i { flex: none; width: 54px; height: 54px; border-radius: 50%; margin-right: 6px; }
+  #s5 .mini b { flex: 1; height: 44px; border-radius: 10px; background: linear-gradient(170deg, #ffd43b, #f76707); box-shadow: 0 0 16px rgba(255,170,60,.7); }
+  #s5 .mini b.off { background: rgba(255,255,255,.14); box-shadow: none; }
+  #s5 .veil { position: absolute; inset: 0; background: linear-gradient(180deg, #3a1403 0%, rgba(58,20,3,.95) 22%, transparent 36%, transparent 80%, #140701 100%); }
+  #s5 h2 { top: 190px; font-size: 112px; }
+
+  /* 6: results */
+  #s6 h2 { top: 300px; text-align: left; left: 80px; }
+  #s6 .big { position: absolute; left: 80px; top: 720px; }
+  #s6 .big span { display: block; font-size: 64px; font-weight: 600; color: #ffd8a8; }
+  #s6 .big b { display: block; font-size: 320px; font-weight: 700; line-height: 1; letter-spacing: -6px; color: #ff8a3d; text-shadow: 0 0 80px rgba(255,122,47,.6); }
+  #s6 .second { position: absolute; left: 80px; right: 80px; top: 1290px; display: flex; align-items: baseline; gap: 24px; padding: 34px 44px; border-radius: 44px; border: 3px solid rgba(255,255,255,.4); background: rgba(255,255,255,.12); }
+  #s6 .second b { font-size: 150px; font-weight: 700; line-height: 1; color: #fff; }
+  #s6 .second span { font-size: 56px; font-weight: 600; }
+  #s6 svg { position: absolute; left: 0; top: 760px; width: 1080px; height: 520px; }
+  #s6 .note { position: absolute; left: 0; right: 0; top: 1560px; text-align: center; font-size: 32px; font-weight: 600; color: rgba(255,255,255,.6); }
+  #s7 .cta { position: absolute; left: 140px; right: 140px; top: 1390px; height: 160px; border-radius: 999px; display: grid; place-items: center; font-size: 74px; font-weight: 700;
+    background: linear-gradient(90deg, #f76707, #ffa94d); box-shadow: 0 0 0 4px rgba(255,255,255,.45), 0 30px 80px rgba(247,103,7,.7); }
+  /* 7: ending */
+  #s7 .rays { top: -700px; opacity: .7; }
+  #s7 .week { top: 330px; }
+  #s7 .logo { position: absolute; left: 90px; top: 700px; width: 900px; filter: drop-shadow(0 0 60px rgba(255,190,110,.8)); }
+  #s7 .line { position: absolute; left: 0; right: 0; top: 1010px; text-align: center; font-size: 92px; font-weight: 700; line-height: 1.2; text-shadow: 0 8px 40px rgba(40,12,0,.9); }
+  #s7 .line em { font-style: normal; color: #ff8a3d; text-shadow: 0 0 50px rgba(255,122,47,.55); }
+  #s7 .cta::after { content: ""; position: absolute; top: -20%; left: 60%; width: 120px; height: 140%; background: rgba(255,255,255,.5); transform: skewX(-22deg); filter: blur(14px); }
+  #s7 .cta { overflow: hidden; }
+  #s7 .sub { position: absolute; left: 0; right: 0; top: 1600px; text-align: center; font-size: 50px; font-weight: 600; color: #ffd8a8; }
+</style>
+</head>
+<body>
+  <!-- 1: the question (0-4 s) -->
+  <section class="shot" id="s1">
+    <h2>ลูกค้าฝาก เล่น<br>แล้วก็<em>หายไป</em></h2>
+    <div class="ph"></div>
+    <p class="off">พรุ่งนี้… เขาจะกลับมาไหม?</p>
+    <div class="week" data-on="0"></div>
+  </section>
+
+  <!-- 2: day 1 (4-10 s) -->
+  <section class="shot" id="s2">
+    <p class="kicker">วันที่ 1</p>
+    <div class="ph"></div>
+    <div class="fade"></div>
+    <div class="task"><i>✓</i><span>ภารกิจวันนี้<b>เช็กอินเข้าเว็บ</b></span><u>+1 สิทธิ์</u></div>
+    <div class="week" data-on="1"></div>
+  </section>
+
+  <!-- 3: days 2-6, cut fast (10-22 s) -->
+  <section class="shot" id="s3">
+    <p class="kicker">วันที่ 2 → 6 · ภารกิจใหม่ทุกวัน</p>
+    <div class="streak" style="left: 90px"></div><div class="streak" style="left: 980px; height: 900px"></div><div class="streak" style="left: 540px; top: 380px; height: 300px"></div>
+    <div class="task" style="top: 420px; transform: rotate(3deg) scale(.86); opacity: .55"><i>฿</i><span>วันที่ 2<b>ฝากครบ 500 บาท</b></span><u>✓ สำเร็จ</u></div>
+    <div class="task" style="top: 640px; transform: rotate(-2deg) scale(.92); opacity: .75"><i>▶</i><span>วันที่ 3<b>เล่นครบเทิร์น</b></span><u>✓ สำเร็จ</u></div>
+    <div class="task" style="top: 880px; transform: rotate(2deg) scale(.97); opacity: .9"><i>♥</i><span>วันที่ 4<b>ชวนเพื่อน 1 คน</b></span><u>✓ สำเร็จ</u></div>
+    <div class="task" style="top: 1140px; transform: rotate(-1deg) scale(1.04)"><i>★</i><span>วันที่ 5<b>เล่นมินิเกม 3 ครั้ง</b></span><u>+2 สิทธิ์</u></div>
+    <div class="week" data-on="5" data-now="6"></div>
+  </section>
+
+  <!-- 3b: day 6, almost forgotten. The pop-up and the countdown bring the customer back -->
+  <section class="shot" id="s3b">
+    <p class="kicker">วันที่ 6 · ลูกค้าเกือบลืม</p>
+    <div class="ph"></div>
+    <div class="pop">
+      <div class="bell">🔔</div>
+      <h3>ภารกิจรอคุณอยู่!</h3>
+      <p>เหลืออีก 1 ข้อ ก็รับรางวัลใหญ่ได้แล้ว</p>
+      <div class="timer">หมดเวลาใน <b>02:14:36</b></div>
+      <div class="go">ทำภารกิจเลย</div>
+    </div>
+    <div class="fab">🎯<u>1</u></div>
+    <p class="tagline">แจ้งเตือนเอง <em>นับถอยหลังให้</em></p>
+    <div class="week" data-on="5" data-now="6"></div>
+  </section>
+
+  <!-- 4: day 7, the big reward (22-30 s) -->
+  <section class="shot" id="s4">
+    <div class="rays"></div>
+    <p class="kicker">วันที่ 7</p>
+    <h2>ครบทุกภารกิจ<br><em>รับรางวัลใหญ่</em></h2>
+    <img class="chest" src="../../assets/games/stack/giftbox-open.png" alt="">
+    <div id="coins"></div>
+    <div class="week" data-on="7"></div>
+  </section>
+
+  <!-- 5: pull back to every customer (30-38 s) -->
+  <section class="shot" id="s5">
+    <div class="wall" id="wall"></div>
+    <div class="veil"></div>
+    <h2>ไม่ใช่แค่คนเดียว<br><em>ทั้งเว็บ กลับมาทุกวัน</em></h2>
+  </section>
+
+  <!-- 5b: one mission system, set for whatever the merchant wants to achieve -->
+  <section class="shot" id="s5b">
+    <h2>ตั้งภารกิจได้<br><em>ตามเป้าหมายของคุณ</em></h2>
+    <div class="pair" style="top: 560px"><div class="goal"><small>อยากให้</small><b>ลูกค้าฝากเพิ่ม</b></div><div class="arrow">→</div><div class="mis"><i style="background: linear-gradient(160deg,#ffd43b,#f59f00)">฿</i><span>ภารกิจ<b>ฝากสะสมครบยอด</b></span></div></div>
+    <div class="pair" style="top: 840px"><div class="goal"><small>อยากดัน</small><b>ค่ายเกมที่เลือก</b></div><div class="arrow">→</div><div class="mis"><i style="background: linear-gradient(160deg,#74c0fc,#1c7ed6)">▶</i><span>ภารกิจ<b>เล่นค่ายนี้ให้ครบเทิร์น</b></span></div></div>
+    <div class="pair" style="top: 1120px"><div class="goal"><small>อยากได้</small><b>ลูกค้าใหม่</b></div><div class="arrow">→</div><div class="mis"><i style="background: linear-gradient(160deg,#ff8787,#e03131)">♥</i><span>ภารกิจ<b>ชวนเพื่อนที่ฝากจริง</b></span></div></div>
+    <div class="pair" style="top: 1400px"><div class="goal"><small>อยากดึง</small><b>ลูกค้าเก่ากลับมา</b></div><div class="arrow">→</div><div class="mis"><i style="background: linear-gradient(160deg,#63e6be,#0ca678)">↺</i><span>ภารกิจ<b>ต้อนรับกลับ เฉพาะกลุ่ม</b></span></div></div>
+    <p class="foot">ระบบเดียว <em>ตั้งได้ทุกแบบ</em></p>
+  </section>
+
+  <!-- 6: results and contact (38-50 s) -->
+  <section class="shot" id="s6">
+    <p class="kicker" style="text-align: left; left: 80px">หลังเริ่มใช้ภารกิจ</p>
+    <h2>ผลลัพธ์<br><em>ที่วัดได้จริง</em></h2>
+    <svg viewBox="0 0 1080 520"><path d="M0 470 C200 462 330 474 430 462 C600 440 700 300 830 190 S1010 60 1080 30" fill="none" stroke="#ff8a3d" stroke-width="12" stroke-linecap="round" opacity=".5"/></svg>
+    <div class="big"><span>เข้าเว็บทุกวัน</span><b>+94%</b></div>
+    <div class="second"><b>+52%</b><span>ลูกค้าเก่ากลับมา</span></div>
+    <p class="note">* เทียบกับช่วงก่อนใช้งาน</p>
+  </section>
+
+  <!-- 7: the ending. The week from the story, all seven days lit, becomes the sign-off -->
+  <section class="shot" id="s7">
+    <div class="rays"></div>
+    <div class="week" data-on="7"></div>
+    <img class="logo" src="../../film/assets/logo/missions-logo.svg" alt="SmartPLAY">
+    <p class="line">ภารกิจ ที่ทำให้ลูกค้า<br><em>กลับมาทุกวัน</em></p>
+    <div class="cta">ติดต่อเปิดใช้งาน</div>
+    <p class="sub">สนใจ ทักทีมงานได้เลย</p>
+  </section>
+
+<script>
+  document.body.dataset.shot = new URLSearchParams(location.search).get("shot") || "1";
+  // every .week gets seven day chips; data-on = how many are done, data-now = the day in progress
+  document.querySelectorAll(".week").forEach((w) => { const on = +w.dataset.on, now = +w.dataset.now || 0;
+    for (let d = 1; d <= 7; d++) w.insertAdjacentHTML("beforeend", `<div class="day${d <= on ? " on" : d === now ? " now" : ""}">วัน<b>${d}</b></div>`); });
+  // 4: coins thrown out of the chest (fixed positions)
+  [[150, 760, 1], [860, 700, 1.2], [80, 1100, .8], [930, 1050, .9], [300, 600, .7], [720, 590, .8], [510, 520, 1.1], [60, 880, .6], [980, 860, .7]]
+    .forEach(([x, y, s]) => document.getElementById("coins").insertAdjacentHTML("beforeend", `<div class="coin" style="left:${x - 55}px;top:${y}px;transform:scale(${s})">฿</div>`));
+  // 5: 36 customers, almost every day lit
+  const cols = ["#ff8787", "#74c0fc", "#b197fc", "#63e6be", "#ffd43b", "#ffa94d"];
+  for (let i = 0; i < 36; i++) { let days = ""; for (let d = 0; d < 7; d++) days += `<b class="${(i * 7 + d * 3) % 11 === 0 ? "off" : ""}"></b>`;
+    document.getElementById("wall").insertAdjacentHTML("beforeend", `<div class="mini"><i style="background:${cols[i % 6]}"></i>${days}</div>`); }
+</script>
+</body>
+</html>

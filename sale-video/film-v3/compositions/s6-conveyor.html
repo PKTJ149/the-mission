@@ -1,0 +1,94 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    /* 7 columns of 330 px cards. At scale 1 the middle three fill the frame; at 0.44 all seven do. */
+    #s6-rig, #s6-labels { position: absolute; left: -687px; top: -1908px; width: 2454px; height: 5736px; display: flex; gap: 24px; }
+    /* name labels live in their own copy of the rig, above every card, so no neighbouring card can cover them (PK, 22-11-2026) */
+    #s6-labels { z-index: 5; pointer-events: none; }
+    .s6-slot { position: relative; flex: none; width: 330px; height: 454px; }
+    .s6-col { flex: none; width: 330px; display: flex; flex-direction: column; gap: 24px; }
+    .s6-card { position: relative; flex: none; width: 330px; height: 454px; }
+    .s6-pillw { position: absolute; left: 50%; top: -60px; width: 0; display: flex; justify-content: center; z-index: 5; }
+    .s6-pill { padding: 14px 40px; border-radius: 999px; white-space: nowrap; background: linear-gradient(90deg, #6e3cf0, #a04dff); border: 6px solid #fff;
+      font-size: 64px; font-weight: 700; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6); }
+    .s6-ring { position: absolute; inset: -10px; border-radius: 44px; border: 10px solid #fff; box-shadow: 0 0 90px rgba(190, 150, 255, 0.95); }
+    #s6-fade { z-index: 6; background: linear-gradient(180deg, rgba(6, 3, 26, 0.9) 0%, transparent 13%, transparent 87%, rgba(6, 3, 26, 0.95) 100%); }
+    #s6-band { z-index: 7; position: absolute; left: 0; right: 0; top: 740px; padding: 64px 0 76px; background: rgba(18, 8, 54, 0.66); -webkit-backdrop-filter: blur(24px) saturate(150%);
+      backdrop-filter: blur(24px) saturate(150%); border-block: 3px solid rgba(255, 255, 255, 0.3); box-shadow: 0 0 120px rgba(0, 0, 0, 0.6); text-align: center; }
+    #s6-h { font-size: 128px; font-weight: 700; line-height: 1.12; text-shadow: 0 8px 40px rgba(10, 0, 50, 0.9); }
+    #s6-h span { display: block; font-size: 82px; }
+    #s6-tagw { z-index: 8; position: absolute; left: 0; width: 1080px; top: 1690px; display: flex; justify-content: center; }
+    #s6-white { background: #fff; z-index: 9; }
+  </style>
+  <!-- Shot 6 (29.6-35.6 s), option A chosen by PK: three upright columns scrolling in opposite directions, then the camera
+       pulls back to seven columns while real game names pop out one after another. Voice: "ทั้งปี… ไม่ต้องซื้อระบบใหม่สักครั้ง" 0.4 to 3.6. -->
+  <div id="root" class="purple" data-composition-id="s6" data-width="1080" data-height="1920">
+    <div id="s6-rig" data-layout-ignore></div>
+    <div id="s6-labels" data-layout-ignore></div>
+    <div class="full" id="s6-fade" data-layout-ignore></div>
+    <div id="s6-band"><h2 id="s6-h">สร้างสรรค์เกม<span>ได้<i class="grad" style="font-style: normal">หลากหลาย</i> ดั่งใจนึก</span></h2></div>
+    <div id="s6-tagw"><div class="wpill" id="s6-tag">ระบบเดียว · เกมไม่ซ้ำ</div></div>
+    <div class="full" id="s6-white" data-layout-ignore></div>
+  </div>
+  <script>
+    (function () {
+      const g = "assets/games/";
+      const screens = ["09-halloween-chest/screen-2-grid", "22-wheel-blue/screen", "13-valentine-heart/screen-2-grid", "01-underwater-chest/screen-1-cover", "25-wheel-temple-fair/screen", "11-cny-pouch/screen-2-grid",
+        "04-krathong/screen-2-grid", "06-cupcake-houses/screen-1-cover", "23-wheel-pink/screen", "07-santa-chest/screen-2-grid", "03-planets/screen-1-cover", "05-songkran-bowl/screen-2-grid",
+        "24-wheel-fruit-soda/screen", "10-candy-jars/screen-1-cover", "20-gold-boxes/screen-2-grid", "26-wheel-sunflower/screen", "12-fruit-basket/screen-1-cover", "16-balloons/screen-1-cover",
+        "02-claw-machine/screen-1-cover", "27-wheel-halloween/screen", "17-red-envelopes/screen-1-cover", "19-gold-cards/screen-2-grid", "15-gold-eggs/screen-1-cover", "21-wheel-gold/screen",
+        "18-steam-train/screen-1-cover", "08-boxing/screen-1-cover", "14-fireworks/screen-1-cover"];
+      // Real titles from each game's play screen (ASSETS-NEEDED.md). "col,row" -> [screen, name, pop time].
+      // Rows 3, 4, 7 and 8 stay clear of the headline band. The first labels use the middle columns (in frame before the pull-back ends); the outer columns come last.
+      const named = {
+        "3,4": ["05-songkran-bowl/screen-2-grid", "สาดน้ำรับทรัพย์", 2.2], "2,3": ["04-krathong/screen-2-grid", "กระทงเสี่ยงทาย", 2.5],
+        "4,7": ["13-valentine-heart/screen-2-grid", "ดวงใจลุ้นโชค", 2.8], "2,8": ["11-cny-pouch/screen-2-grid", "ถุงทองเงินล้าน", 3.1],
+        "4,4": ["19-gold-cards/screen-2-grid", "ไพ่ปริศนาลุ้นล้าน", 3.4], "3,7": ["14-fireworks/screen-1-cover", "ดอกไม้ไฟนำโชค", 3.7],
+        "1,3": ["09-halloween-chest/screen-2-grid", "หีบสมบัติผีให้โชค", 4.0], "5,3": ["21-wheel-gold/screen", "วงล้อนำโชค", 4.3],
+        "1,7": ["07-santa-chest/screen-2-grid", "ของขวัญจากซานต้า", 4.6], "5,7": ["01-underwater-chest/screen-1-cover", "หีบร้อยล้าน", 4.9],
+      };
+      const rig = document.getElementById("s6-rig"), labels = document.getElementById("s6-labels"), tl = gsap.timeline({ paused: true });
+      for (let c = 0; c < 7; c++) {
+        const col = document.createElement("div"), lcol = document.createElement("div");
+        col.className = "s6-col"; col.id = "s6-col" + c;
+        lcol.className = "s6-col"; lcol.id = "s6-lcol" + c;
+        for (let r = 0; r < 12; r++) {
+          const n = named[c + "," + r], d = document.createElement("div"), id = "s6-k" + c + "-" + r;
+          d.className = "card s6-card"; d.id = id;
+          d.style.backgroundImage = `url(${g}${n ? n[0] : screens[(c * 4 + r * 3) % screens.length]}.png)`;
+          col.appendChild(d);
+          // the matching empty slot in the label rig carries this card's ring and name
+          const slot = document.createElement("div");
+          slot.className = "s6-slot"; slot.id = id + "-s";
+          if (n) slot.innerHTML = `<div class="s6-ring" id="${id}-r"></div><div class="s6-pillw"><div class="s6-pill" id="${id}-p">${n[1]}</div></div>`;
+          lcol.appendChild(slot);
+        }
+        rig.appendChild(col); labels.appendChild(lcol);
+        // neighbours scroll in opposite directions, at slightly different speeds
+        const travel = 300 + (c % 3) * 60, dir = c % 2 ? 1 : -1;
+        tl.fromTo(["#s6-col" + c, "#s6-lcol" + c], { y: -dir * travel }, { y: dir * travel, duration: 6, ease: "none" }, 0);
+      }
+      // in from the white-out of shot 5, close on three columns; then pull back to all seven
+      tl.fromTo("#s6-white", { opacity: 1 }, { opacity: 0, duration: 0.35, ease: "power2.out" }, 0);
+      tl.fromTo(["#s6-rig", "#s6-labels"], { scale: 1.25 }, { scale: 1, duration: 0.9, ease: "power3.out" }, 0);
+      tl.to(["#s6-rig", "#s6-labels"], { scale: 0.44, duration: 3.0, ease: "power2.inOut" }, 1.0);
+      tl.fromTo("#s6-band", { scaleY: 0, opacity: 0 }, { scaleY: 1, opacity: 1, duration: 0.4, ease: "power3.out" }, 0.9);
+      tl.fromTo("#s6-h", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 1.05);
+      // name labels: each pops, holds, and leaves, never all together
+      Object.entries(named).forEach(([key, n]) => {
+        const id = "#s6-k" + key.replace(",", "-"), t = n[2];
+        gsap.set([id + "-p", id + "-r"], { opacity: 0 }); tl.set([id + "-p", id + "-r"], { opacity: 0 }, 0);
+        tl.fromTo(id + "-p", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(2.4)" }, t);
+        tl.fromTo(id + "-r", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power2.out" }, t);
+        tl.fromTo([id, id + "-s"], { scale: 1 }, { scale: 1.12, duration: 0.28, ease: "back.out(2)" }, t);
+        if (t + 1.3 < 5.6) {
+          tl.to([id + "-p", id + "-r"], { opacity: 0, scale: 0.8, duration: 0.2, ease: "power2.in" }, t + 1.1);
+          tl.to([id, id + "-s"], { scale: 1, duration: 0.25, ease: "power2.out" }, t + 1.1);
+        }
+      });
+      tl.fromTo("#s6-tag", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, 4.2);
+      tl.to(["#s6-rig", "#s6-labels", "#s6-band", "#s6-tag"], { opacity: 0, duration: 0.22, ease: "power2.in" }, 5.76);
+      window.__timelines["s6"] = tl;
+    })();
+  </script>
+</template>

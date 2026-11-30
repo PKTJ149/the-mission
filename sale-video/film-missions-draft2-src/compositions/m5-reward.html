@@ -1,0 +1,63 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #m5-raysw { position: absolute; left: 0; top: 1100px; width: 1080px; height: 0; }
+    #m5-raysw .rays { top: -1400px; }
+    #m5-orbw { position: absolute; left: 540px; top: 1090px; width: 0; height: 0; }
+    #m5-orb { position: absolute; left: -260px; top: -260px; width: 520px; height: 520px; border-radius: 50%; background: radial-gradient(closest-side, #fff 0%, #ffe066 28%, rgba(255, 146, 43, 0.75) 55%, transparent 100%); }
+    #m5-chestw { position: absolute; left: 90px; top: 640px; width: 900px; height: 900px; }
+    #m5-chest { width: 900px; filter: drop-shadow(0 60px 60px rgba(0, 0, 0, 0.6)); }
+    #m5-flash { position: absolute; inset: 0; background: #fff6dc; }
+    #m5-week { top: 1640px; }
+  </style>
+  <!-- Scene 5 (27.6-34 s): day 7, every mission done, the big reward. Still: shot-04. -->
+  <div id="root" data-composition-id="m5" data-width="1080" data-height="1920">
+    <div class="scene-bg" data-layout-ignore></div>
+    <div id="m5-raysw" data-layout-ignore><div class="rays" id="m5-rays"></div></div>
+    <p class="kicker" id="m5-k">วันที่ 7</p>
+    <h2 class="h2" style="top: 270px" id="m5-h"><span id="m5-h1">ครบทุกภารกิจ</span><br /><span id="m5-h2"><em>รับรางวัลใหญ่</em></span></h2>
+    <div id="m5-orbw" data-layout-ignore><div id="m5-orb"></div></div>
+    <div id="m5-chestw" data-layout-allow-overlap><img id="m5-chest" src="assets/games/stack/giftbox-open.png" alt="" /></div>
+    <div id="m5-coins" data-layout-ignore></div>
+    <div class="week" id="m5-week" data-layout-allow-overlap></div>
+    <div id="m5-flash" data-layout-ignore></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // seven day chips; "lit" = already done when the scene starts
+      function week(id, lit) { let h = ""; for (let d = 1; d <= 7; d++) h += `<div class="dayw" id="${id}-w${d}" data-layout-allow-overlap><div class="day">วัน<b>${d}</b></div><div class="day on${d <= lit ? " lit" : ""}" id="${id}-on${d}">วัน<b>${d}</b></div><div class="daynow" id="${id}-now${d}"></div></div>`; document.getElementById(id).innerHTML = h; }
+      const light = (id, d, t) => { tl.fromTo(`#${id}-on${d}`, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(3)" }, t); tl.to(`#${id}-now${d}`, { opacity: 0, duration: 0.2 }, t); };
+      const hide = (sel) => { gsap.set(sel, { opacity: 0 }); tl.set(sel, { opacity: 0 }, 0); };
+      // voice (starts 0.4): "พอทำครบ" 0.5, "ของชิ้นใหญ่ที่รออยู่" 1.4, "ก็เป็นของลูกค้าทันที" about 2.9
+      week("m5-week", 6);
+      hide(["#m5-h1", "#m5-h2", "#m5-rays", "#m5-orb", "#m5-chestw", "#m5-flash"]);
+      gsap.set("#m5-week-now7", { opacity: 1 }); tl.set("#m5-week-now7", { opacity: 1 }, 0);
+      tl.fromTo("#m5-k", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.5)" }, 0.1);
+      // the seventh chip: the whole week is done
+      light("m5-week", 7, 0.5);
+      const all = [1, 2, 3, 4, 5, 6, 7].map((d) => "#m5-week-w" + d);
+      tl.to(all, { y: -34, duration: 0.2, ease: "power2.out", yoyo: true, repeat: 1, stagger: 0.06 }, 0.75);
+      // the week's light gathers into one glowing ball...
+      tl.fromTo("#m5-orb", { opacity: 0, scale: 0.1, y: 560 }, { opacity: 1, scale: 0.5, y: 0, duration: 0.8, ease: "power3.out" }, 1.3);
+      tl.to("#m5-orb", { scale: 0.62, duration: 0.14, ease: "sine.inOut", yoyo: true, repeat: 2 }, 2.1);
+      // ...and bursts into the big reward
+      tl.fromTo("#m5-flash", { opacity: 0.9 }, { opacity: 0, duration: 0.5, ease: "power2.out" }, 2.6);
+      tl.to("#m5-orb", { scale: 2.4, opacity: 0, duration: 0.5, ease: "power2.out" }, 2.6);
+      tl.fromTo("#m5-rays", { opacity: 0, scale: 0.4, rotation: -20 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.6, ease: "power3.out" }, 2.6);
+      tl.to("#m5-rays", { rotation: 26, duration: 3.2, ease: "none" }, 3.2);
+      tl.fromTo("#m5-chestw", { opacity: 0, scale: 0.3, y: 120 }, { opacity: 1, scale: 1, y: 0, duration: 0.55, ease: "back.out(1.8)" }, 2.6);
+      tl.to("#m5-chestw", { y: -22, duration: 1.0, ease: "sine.inOut", yoyo: true, repeat: 2 }, 3.2);
+      tl.fromTo("#m5-h1", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power4.out" }, 2.75);
+      tl.fromTo("#m5-h2", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power4.out" }, 3.0);
+      // coins thrown out of the box (fixed positions), then they bob
+      const box = document.getElementById("m5-coins");
+      [[150, 760, 1], [860, 700, 1.2], [80, 1100, 0.8], [930, 1050, 0.9], [300, 620, 0.7], [720, 610, 0.8], [40, 1380, 0.9], [60, 900, 0.6], [980, 880, 0.7], [900, 1400, 1], [210, 1480, 0.7], [800, 1500, 0.6]].forEach(([x, y, s], i) => {
+        const e = document.createElement("div"); e.className = "coin"; e.id = "m5-c" + i; e.textContent = "฿"; box.appendChild(e);
+        tl.fromTo("#m5-c" + i, { x: 485, y: 1040, scale: 0.2, opacity: 0, rotation: -120 }, { x: x - 55, y: y, scale: s, opacity: 1, rotation: 0, duration: 0.6, ease: "back.out(1.4)" }, 2.65 + i * 0.03);
+        tl.to("#m5-c" + i, { y: y + (i % 2 ? 26 : -26), duration: 0.9 + (i % 3) * 0.15, ease: "sine.inOut", yoyo: true, repeat: 2 }, 3.35);
+      });
+      window.__timelines["m5"] = tl;
+    })();
+  </script>
+</template>

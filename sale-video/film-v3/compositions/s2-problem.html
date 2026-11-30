@@ -1,0 +1,246 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #050403; }
+    .s2-bg { position: absolute; inset: 0; }
+    #s2-bg1 { background: radial-gradient(70% 45% at 50% 62%, #6b4a12 0%, #2c1d08 40%, #0d0a06 75%, #050403 100%); }
+    #s2-bg2 { background: radial-gradient(70% 45% at 50% 58%, #1b2a8c 0%, #0c1048 40%, #05061c 75%, #020208 100%); }
+    #s2-bg3 { background: radial-gradient(70% 45% at 50% 62%, #3b1d9a 0%, #170a52 40%, #07041f 75%, #020108 100%); }
+    #s2-bg4 { background: radial-gradient(60% 40% at 50% 50%, #33343d 0%, #15161b 55%, #07070a 100%); }
+    .s2-word { position: absolute; left: 0; width: 1080px; top: 190px; text-align: center; font-size: 240px; font-weight: 700; letter-spacing: -4px; line-height: 1.1; z-index: 30; }
+    #s2-w1 { color: #ffe9a8; text-shadow: 0 0 80px rgba(255, 190, 60, 0.8), 0 8px 30px rgba(0, 0, 0, 0.9); }
+    #s2-w2 { color: #dfe6ff; text-shadow: 0 0 80px rgba(110, 140, 255, 0.9), 0 8px 30px rgba(0, 0, 0, 0.9); }
+    #s2-w3 { color: #e6dcff; text-shadow: 0 0 80px rgba(160, 110, 255, 0.9), 0 8px 30px rgba(0, 0, 0, 0.9); font-size: 280px; }
+
+    /* ---- beat 1: PK's photoreal box. The picture's own 2000 x 2000 space, shown at 0.95 ---- */
+    #s2-boxw { position: absolute; left: -381px; top: 420px; width: 2000px; height: 2000px; transform-origin: 0 0; transform: scale(0.95); }
+    #s2-box, #s2-box > *, #s2-open > *, #s2-lid > * { position: absolute; left: 0; top: 0; width: 2000px; height: 2000px; }
+    .s2-boximg { background: url(assets/hero/box-black-gold.webp) 0 0 / 2000px 2000px no-repeat; }
+    /* fade the picture's edges into the scene so no seam shows */
+    #s2-base { -webkit-mask: linear-gradient(180deg, transparent 12%, #000 30%, #000 86%, transparent 98%); mask: linear-gradient(180deg, transparent 12%, #000 30%, #000 86%, transparent 98%); }
+    .s2-lidclip { clip-path: polygon(445px 909px, 673px 642px, 869px 559px, 1346px 693px, 1496px 818px, 1478px 1002px, 1056px 1346px, 474px 1089px); }
+    #s2-erase { background: #0a0705; filter: blur(6px); }
+    #s2-hole { clip-path: polygon(478px 1085px, 1054px 1337px, 1470px 996px, 894px 743px);
+      background: radial-gradient(ellipse 430px 240px at 975px 1060px, #fff 0%, #fff0b8 28%, #f5b63a 55%, #9a620c 78%, #2a1903 100%); }
+    #s2-glow { background: radial-gradient(ellipse 760px 420px at 975px 1040px, rgba(255, 214, 110, 0.75), transparent 70%); }
+    #s2-beam { clip-path: polygon(560px 1090px, 1400px 1010px, 1900px -200px, 100px -200px); background: linear-gradient(0deg, rgba(255, 228, 150, 0.9), rgba(255, 200, 80, 0.3) 45%, transparent 90%); filter: blur(14px); }
+    .s2-loot { position: absolute; left: 975px; top: 1040px; width: 0; height: 0; }
+    .s2-coin { position: absolute; width: 150px; height: 150px; margin: -75px; border-radius: 50%; border: 7px solid #ffe38a; display: grid; place-items: center; font-size: 78px; font-weight: 700; color: #8a5a0c;
+      background: radial-gradient(circle at 35% 30%, #fff3b0, #ffc93c 45%, #c98700 100%); box-shadow: 0 0 50px rgba(255, 201, 60, 0.9); }
+    .s2-bar { position: absolute; width: 250px; height: 110px; margin: -55px -125px; border-radius: 12px; border: 5px solid #fff3c4;
+      background: linear-gradient(100deg, #b97a12, #ffe08a 35%, #fff7d6 48%, #e3a52a 70%, #8a5a0c); box-shadow: 0 0 50px rgba(255, 201, 60, 0.8), inset 0 -14px 0 rgba(120, 70, 0, 0.35); }
+    .s2-ticket { position: absolute; width: 300px; height: 140px; margin: -70px -150px; border-radius: 20px; border: 5px solid #fff3c4; display: grid; place-items: center; font-size: 64px; font-weight: 700; color: #2a1a00;
+      background: linear-gradient(100deg, #f6d77a, #fff3c4 40%, #d9a530); box-shadow: 0 0 50px rgba(255, 201, 60, 0.8); white-space: nowrap; }
+    .s2-gem { position: absolute; width: 150px; height: 150px; margin: -75px; }
+
+    /* ---- beat 2: PK's Lucky Cards image, flipped in real 3D ---- */
+    #s2-cardstage { position: absolute; inset: 0; perspective: 2600px; perspective-origin: 50% 55%; }
+    #s2-card { position: absolute; left: 204px; top: 590px; width: 673px; height: 1119px; transform-style: preserve-3d; }
+    .s2-side { position: absolute; inset: 0; border-radius: 24px; backface-visibility: hidden; overflow: hidden;
+      background: url(assets/hero/card-lucky.webp) -253px -301px / 1178px 1766px no-repeat;
+      box-shadow: 0 0 60px 10px rgba(90, 120, 255, 0.8), 0 0 160px 40px rgba(120, 90, 255, 0.5), 0 70px 120px rgba(0, 0, 0, 0.7); }
+    #s2-front { transform: rotateY(180deg); }
+    #s2-panel { position: absolute; inset: 78px 62px; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+      background: radial-gradient(circle at 50% 45%, #ffffff 0%, #dfe8ff 26%, #8ea6ff 58%, #2a2f9c 100%); box-shadow: inset 0 0 60px rgba(20, 20, 90, 0.6); }
+    #s2-panel small { font-size: 64px; font-weight: 700; color: #1a1f6e; }
+    #s2-panel b { font-size: 200px; font-weight: 700; line-height: 1; letter-spacing: -4px; background: linear-gradient(175deg, #fff3c4, #e3a52a 55%, #8a5a0c); -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(0 6px 0 rgba(40, 20, 0, 0.55)) drop-shadow(0 0 30px rgba(255, 220, 130, 0.9)); }
+    #s2-panel span { font-size: 80px; font-weight: 700; color: #1a1f6e; }
+    .s2-rays { position: absolute; left: 50%; width: 2600px; height: 2600px; margin: 0 -1300px; border-radius: 50%;
+      -webkit-mask: radial-gradient(circle, #000 10%, transparent 55%); mask: radial-gradient(circle, #000 10%, transparent 55%); }
+    #s2-rays2 { top: -150px; background: repeating-conic-gradient(from 6deg, rgba(160, 190, 255, 0.3) 0deg 3deg, transparent 3deg 14deg); }
+
+    /* ---- beat 3: PK's neon wheel ---- */
+    .s2-wheel { position: absolute; left: -210px; top: 560px; width: 1500px; height: 1500px; border-radius: 50%; background: url(assets/hero/wheel-neon.webp) center / 100% 100% no-repeat;
+      -webkit-mask: radial-gradient(circle closest-side, #000 91%, transparent 93%); mask: radial-gradient(circle closest-side, #000 91%, transparent 93%); }
+    #s2-pinw { position: absolute; left: 480px; top: 520px; width: 120px; height: 150px; }
+    #s2-pin { width: 100%; height: 100%; background: linear-gradient(180deg, #fff3c4, #f0a52a); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+
+    /* ---- beat 4: copied a hundred times; the colour drains out ---- */
+    #s2-clones { position: absolute; inset: 0; }
+    .s2-clone { position: absolute; background-repeat: no-repeat; }
+    .s2-cbox { background-image: url(assets/hero/box-black-gold.webp); background-size: 190% 190%; background-position: 46% 56%;
+      clip-path: polygon(3% 20%, 22% 5%, 38% 1%, 80% 8%, 97% 16%, 96% 27%, 95% 62%, 56% 97%, 6% 68%, 4% 37%); }
+    .s2-ccard { background-image: url(assets/hero/card-lucky.webp); background-size: 175% auto; background-position: 50% 48%; border-radius: 8%; }
+    .s2-cwheel { background-image: url(assets/hero/wheel-neon.webp); background-size: 100% 100%; border-radius: 50%;
+      -webkit-mask: radial-gradient(circle closest-side, #000 91%, transparent 93%); mask: radial-gradient(circle closest-side, #000 91%, transparent 93%); }
+    #s2-plate { position: absolute; left: 0; right: 0; top: 760px; padding: 50px 0 60px; background: rgba(8, 8, 10, 0.8); border-block: 3px solid rgba(255, 255, 255, 0.25); text-align: center; z-index: 60; }
+    #s2-plate small { display: block; font-size: 60px; font-weight: 600; color: #b9bcc7; }
+    #s2-plate b { display: block; font-size: 220px; font-weight: 700; line-height: 1.05; letter-spacing: -4px; color: #f1f2f6; }
+    .s2-site { position: absolute; padding: 6px 20px; border-radius: 10px; background: rgba(0, 0, 0, 0.75); border: 2px solid rgba(255, 255, 255, 0.3); font-size: 34px; font-weight: 600; color: #d9dbe3; z-index: 50; }
+
+    /* ---- beat 5: every new game is another system to buy ---- */
+    #s2-h { top: 190px; font-size: 130px; font-weight: 700; line-height: 1.1; letter-spacing: -2px; z-index: 70; }
+    #s2-hem { display: block; color: #ff6b6b; text-shadow: 0 0 60px rgba(255, 70, 70, 0.5); }
+    #s2-tower { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 540px 1800px; }
+    .s2-cratew { position: absolute; left: 290px; width: 500px; height: 250px; }
+    .s2-crate { width: 100%; height: 100%; border-radius: 26px; border: 4px solid rgba(255, 255, 255, 0.3); background: linear-gradient(160deg, #5a5d6b, #2a2c36);
+      box-shadow: 0 30px 50px rgba(0, 0, 0, 0.6), inset 0 3px 0 rgba(255, 255, 255, 0.25); display: flex; align-items: center; gap: 24px; padding: 0 34px; }
+    .s2-crate i { flex: none; width: 170px; height: 170px; filter: grayscale(1) brightness(1.25); }
+    .s2-crate b { font-size: 62px; font-weight: 700; color: #e9eaf0; white-space: nowrap; }
+    .s2-pricew { position: absolute; }
+    .s2-price { padding: 12px 30px; border-radius: 16px; background: #ff5a5f; font-size: 50px; font-weight: 700; white-space: nowrap; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), 0 0 50px rgba(255, 70, 70, 0.6); }
+  </style>
+  <!-- Shot 2 (3-12.2 s), option A (PK, 22-11-2026): each game is a hero for one word, using PK's own pictures
+       (box, Lucky Cards, neon wheel); then they are copied until the colour is gone; then the tower of systems.
+       Voice (scene time, the real recorded words): "กล่องสุ่ม" 0.05 | "เปิดไพ่" 1.6 | "วงล้อ" 2.9 | "เว็บไหนก็มี" 4.3 | "อยากจะเปลี่ยนก็ต้องซื้อเพิ่ม" 5.75 | "น่าเบื่อใช่ไหมล่ะ" 7.4.
+       The 1,500 เครดิต prize matches the wheel's top segment. The loot and the crate labels are illustrations. -->
+  <div id="root" data-composition-id="s2" data-width="1080" data-height="1920">
+    <div class="s2-bg" id="s2-bg1" data-layout-ignore></div>
+    <div class="s2-bg" id="s2-bg2" data-layout-ignore></div>
+    <div class="s2-bg" id="s2-bg3" data-layout-ignore></div>
+    <div class="s2-bg" id="s2-bg4" data-layout-ignore></div>
+
+    <!-- beat 1: box -->
+    <div id="s2-boxw" data-layout-ignore><div id="s2-box">
+      <div class="s2-boximg" id="s2-base"></div>
+      <div id="s2-open">
+        <div id="s2-erase" class="s2-lidclip"></div>
+        <div id="s2-hole"></div>
+        <div id="s2-glow"></div>
+        <div id="s2-beam"></div>
+        <div id="s2-loot"></div>
+      </div>
+      <div id="s2-lid"><div class="s2-boximg s2-lidclip"></div></div>
+    </div></div>
+
+    <!-- beat 2: card -->
+    <div class="s2-rays" id="s2-rays2" data-layout-ignore></div>
+    <div id="s2-cardstage" data-layout-ignore><div id="s2-card">
+      <div class="s2-side" id="s2-back"></div>
+      <div class="s2-side" id="s2-front"><div id="s2-panel"><small>คุณได้รับ</small><b>1,500</b><span>เครดิต</span></div></div>
+    </div></div>
+
+    <!-- beat 3: wheel -->
+    <div id="s2-wheelw" class="full" data-layout-ignore>
+      <div class="s2-wheel" id="s2-wg2"></div><div class="s2-wheel" id="s2-wg1"></div>
+      <div class="s2-wheel" id="s2-wheel"></div>
+      <div id="s2-pinw"><div id="s2-pin"></div></div>
+    </div>
+
+    <p class="s2-word" id="s2-w1">กล่องสุ่ม</p>
+    <p class="s2-word" id="s2-w2" data-layout-allow-overlap>เปิดไพ่</p>
+    <p class="s2-word" id="s2-w3" data-layout-allow-overlap>วงล้อ</p>
+
+    <!-- beat 4: copies -->
+    <div id="s2-clones" data-layout-ignore></div>
+    <span class="s2-site" id="s2-site0" style="left: 120px; top: 520px">เว็บ A</span><span class="s2-site" id="s2-site1" style="left: 760px; top: 420px">เว็บ B</span>
+    <span class="s2-site" id="s2-site2" style="left: 90px; top: 1330px">เว็บ C</span><span class="s2-site" id="s2-site3" style="left: 800px; top: 1480px">เว็บ D</span>
+    <span class="s2-site" id="s2-site4" style="left: 470px; top: 300px">เว็บ E</span><span class="s2-site" id="s2-site5" style="left: 480px; top: 1640px">เว็บ F</span>
+    <div id="s2-plate" data-layout-allow-overlap><small>กล่องสุ่ม · เปิดไพ่ · วงล้อ</small><b>เว็บไหนก็มี</b></div>
+
+    <!-- beat 5: tower -->
+    <h2 class="center" id="s2-h" data-layout-allow-overlap><span id="s2-h1">อยากได้เกมใหม่?</span><span id="s2-hem">ต้องซื้ออีกระบบ</span></h2>
+    <div id="s2-tower" data-layout-ignore></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const T = { box: 0, card: 1.6, wheel: 2.9, all: 4.3, want: 5.75, buy: 6.5 };   // buy moved from 7.35: it now lands on the spoken "ต้องซื้อเพิ่ม"
+      const hide = (sel) => { gsap.set(sel, { opacity: 0 }); tl.set(sel, { opacity: 0 }, 0); };
+      hide(["#s2-bg2", "#s2-bg3", "#s2-bg4", "#s2-w2", "#s2-w3", "#s2-cardstage", "#s2-rays2", "#s2-wheelw", "#s2-plate", "#s2-h1", "#s2-hem", "#s2-open", "#s2-glow", "#s2-beam", ".s2-site"]);
+
+      /* ---------- beat 1: the box lands, the lid flies off, loot pours out ---------- */
+      tl.fromTo("#s2-box", { y: -1900 }, { y: 0, duration: 0.3, ease: "power2.in" }, 0);
+      tl.fromTo("#s2-box", { scaleY: 0.9, transformOrigin: "975px 1560px" }, { scaleY: 1, duration: 0.3, ease: "elastic.out(1, 0.5)" }, 0.3);
+      tl.fromTo("#s2-w1", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power4.out" }, 0.05);
+      tl.set("#s2-open", { opacity: 1 }, 0.42);
+      tl.fromTo("#s2-lid", { x: 0, y: 0, rotation: 0, transformOrigin: "700px 800px" }, { x: -420, y: -1900, rotation: -38, duration: 0.7, ease: "power3.out" }, 0.42);
+      tl.to("#s2-glow", { opacity: 1, duration: 0.3, ease: "power2.out" }, 0.42);
+      tl.to("#s2-beam", { opacity: 1, duration: 0.35, ease: "power2.out" }, 0.5);
+      // 56 pieces in a fountain, on fixed pseudo-random paths (seeded, so every render is the same)
+      let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+      const gems = ["#5fe1ff", "#ff6fd8", "#b08cff", "#6dffa8", "#ff5a5f"], kinds = ["coin", "coin", "gem", "coin", "bar", "coin", "gem", "coin", "ticket", "coin"];
+      const gem = (c) => `<svg viewBox="0 0 100 100" width="100%" height="100%" style="filter:drop-shadow(0 0 22px ${c})"><polygon points="50,3 97,36 50,97 3,36" fill="${c}"/>
+        <polygon points="50,3 70,36 50,97 30,36" fill="rgba(255,255,255,.38)"/><polygon points="3,36 97,36 70,36 50,3 30,36" fill="rgba(255,255,255,.3)"/><polygon points="50,97 97,36 70,36" fill="rgba(0,0,0,.22)"/></svg>`;
+      const lootBox = document.getElementById("s2-loot");
+      for (let k = 0; k < 56; k++) {
+        const kind = kinds[k % kinds.length], side = k % 2 ? 1 : -1;
+        // thrown up and out to the sides; the middle column above the box stays clearer for the word
+        const ang = (side * (6 + rnd() * 78) * Math.PI) / 180, dist = 300 + rnd() * 950, near = k % 8 === 0, sc = near ? 1.8 : 0.55 + rnd() * 0.7;
+        const e = document.createElement("div");
+        e.className = "s2-loot"; e.style.zIndex = near ? 9 : 1;
+        const inner = kind === "coin" ? "฿" : kind === "ticket" ? (k % 20 === 8 ? "สิทธิ์ +1" : "เครดิต") : kind === "gem" ? gem(gems[k % 5]) : "";
+        e.innerHTML = `<div class="s2-${kind}" id="s2-l${k}" style="${near ? "filter:blur(6px)" : ""}">${inner}</div>`;
+        lootBox.appendChild(e);
+        const x = Math.sin(ang) * dist, y = -Math.cos(ang) * dist, start = 0.5 + (k / 56) * 0.55, spin = rnd() * 90 - 45;
+        tl.fromTo("#s2-l" + k, { x: 0, y: 0, scale: 0.1, rotation: 0, opacity: 0 }, { x: x, y: y, scale: sc, rotation: spin, opacity: 1, duration: 0.6, ease: "power3.out" }, start);
+        tl.to("#s2-l" + k, { y: y + 160, rotation: spin * 1.4, duration: 0.6, ease: "power1.in" }, start + 0.6);   // starts to fall
+      }
+      // out: the box and its loot drop away, the card takes over
+      tl.to("#s2-box", { y: 1500, scale: 0.8, opacity: 0, duration: 0.3, ease: "power2.in" }, T.card - 0.22);
+      tl.to("#s2-w1", { opacity: 0, y: -80, duration: 0.2, ease: "power2.in" }, T.card - 0.18);
+
+      /* ---------- beat 2: the card flies in, flips, shows the prize ---------- */
+      tl.to("#s2-bg2", { opacity: 1, duration: 0.3, ease: "power2.out" }, T.card - 0.15);
+      tl.set("#s2-cardstage", { opacity: 1 }, T.card - 0.05);
+      tl.fromTo("#s2-card", { y: 1500, rotationZ: 24, rotationX: 20, rotationY: -30, scale: 0.7 }, { y: 0, rotationZ: -5, rotationX: 6, rotationY: 0, scale: 1, duration: 0.4, ease: "power4.out" }, T.card - 0.05);
+      tl.fromTo("#s2-w2", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power4.out" }, T.card);
+      tl.to("#s2-card", { rotationY: 180, rotationZ: 0, duration: 0.6, ease: "power2.inOut" }, T.card + 0.42);
+      tl.to("#s2-card", { y: -110, scale: 1.08, duration: 0.3, ease: "power2.out" }, T.card + 0.42);
+      tl.to("#s2-card", { y: 0, scale: 1, duration: 0.3, ease: "power2.in" }, T.card + 0.72);
+      tl.to("#s2-rays2", { opacity: 1, duration: 0.3, ease: "power2.out" }, T.card + 0.75);
+      tl.fromTo("#s2-rays2", { rotation: 0 }, { rotation: 20, duration: 1.2, ease: "none" }, T.card + 0.75);
+      tl.fromTo("#s2-panel", { scale: 0.9 }, { scale: 1, duration: 0.35, ease: "back.out(2.4)" }, T.card + 0.85);
+      tl.to(["#s2-cardstage", "#s2-rays2", "#s2-w2"], { opacity: 0, duration: 0.2, ease: "power2.in" }, T.wheel - 0.18);
+      tl.to("#s2-card", { scale: 0.6, y: 300, duration: 0.2, ease: "power2.in" }, T.wheel - 0.18);
+
+      /* ---------- beat 3: the wheel spins in and stops on 1500 ---------- */
+      tl.to("#s2-bg3", { opacity: 1, duration: 0.3, ease: "power2.out" }, T.wheel - 0.15);
+      tl.set("#s2-wheelw", { opacity: 1 }, T.wheel - 0.05);
+      tl.fromTo("#s2-wheelw", { y: 1700 }, { y: 0, duration: 0.45, ease: "power4.out" }, T.wheel - 0.05);
+      tl.fromTo("#s2-wheel", { rotation: -900 }, { rotation: 0, duration: 1.25, ease: "power3.out" }, T.wheel - 0.05);
+      // two fainter copies trail behind while it is fast: a cheap motion blur
+      tl.fromTo("#s2-wg1", { rotation: -880, opacity: 0.35 }, { rotation: 0, opacity: 0, duration: 1.0, ease: "power3.out" }, T.wheel - 0.05);
+      tl.fromTo("#s2-wg2", { rotation: -860, opacity: 0.25 }, { rotation: 0, opacity: 0, duration: 0.9, ease: "power3.out" }, T.wheel - 0.05);
+      tl.fromTo("#s2-w3", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power4.out" }, T.wheel);
+      tl.fromTo("#s2-pin", { rotation: -18, transformOrigin: "50% 0%" }, { rotation: 0, duration: 0.5, ease: "elastic.out(1, 0.4)" }, T.wheel + 1.0);
+      tl.to("#s2-wheelw", { scale: 0.2, y: 0, opacity: 0, transformOrigin: "540px 960px", duration: 0.28, ease: "power3.in" }, T.all - 0.22);
+      tl.to("#s2-w3", { opacity: 0, duration: 0.18 }, T.all - 0.2);
+
+      /* ---------- beat 4: copied in rings out from the centre, then the colour drains ---------- */
+      tl.to("#s2-bg4", { opacity: 1, duration: 0.5, ease: "power2.out" }, T.all - 0.1);
+      const clones = document.getElementById("s2-clones"), types = ["s2-cbox", "s2-ccard", "s2-cwheel"];
+      let n = 0;
+      for (let ring = 0; ring < 7; ring++) {
+        const count = ring === 0 ? 3 : 6 + ring * 4, r = ring === 0 ? 150 : 170 + ring * 160, size = 330 - ring * 28;
+        for (let i = 0; i < count; i++) {
+          const a = (i / count) * Math.PI * 2 + ring * 0.5, x = 540 + Math.cos(a) * r * 0.82, y = 960 + Math.sin(a) * r * 1.25, type = types[n % 3], id = "s2-cl" + n++;
+          const e = document.createElement("div");
+          e.className = "s2-clone " + type; e.id = id;
+          e.style.cssText = `left:${x - size / 2}px;top:${y - (type === "s2-ccard" ? size * 0.8 : size / 2)}px;width:${type === "s2-ccard" ? size * 0.62 : size}px;height:${type === "s2-ccard" ? size * 1.0 : size}px;z-index:${20 - ring}`;
+          clones.appendChild(e);
+          // each ring arrives a beat after the one inside it, thrown out from the centre
+          tl.fromTo("#" + id, { x: 540 - x, y: 960 - y, scale: 0.2, opacity: 0, rotation: (i % 5) * 30 - 60 },
+            { x: 0, y: 0, scale: 1, opacity: 1 - ring * 0.07, rotation: (i % 5) * 9 - 18, duration: 0.45, ease: "power3.out" }, T.all + ring * 0.09);
+        }
+      }
+      tl.fromTo("#s2-clones", { filter: "grayscale(0) brightness(1)" }, { filter: "grayscale(1) brightness(0.8)", duration: 0.8, ease: "power2.inOut" }, T.all + 0.45);
+      tl.fromTo("#s2-plate", { opacity: 0, scaleY: 0 }, { opacity: 1, scaleY: 1, duration: 0.3, ease: "power3.out" }, T.all + 0.1);
+      tl.fromTo(".s2-site", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2.2)", stagger: 0.08 }, T.all + 0.5);
+      tl.to(["#s2-plate", ".s2-site"], { opacity: 0, duration: 0.2, ease: "power2.in" }, T.want - 0.2);
+      tl.to("#s2-clones", { scale: 0.5, opacity: 0, duration: 0.3, ease: "power2.in" }, T.want - 0.25);
+
+      /* ---------- beat 5: the tower of systems ---------- */
+      tl.fromTo("#s2-h1", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, T.want);
+      tl.fromTo("#s2-hem", { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power4.out" }, T.buy);
+      const tower = document.getElementById("s2-tower"), icon = ["s2-cwheel", "s2-cbox", "s2-ccard", "s2-cwheel"];
+      [[0, 0], [-3, 18], [4, -10], [-7, 34]].forEach(([rot, dx], i) => {
+        const top = 1530 - i * 262, land = T.want + 0.25 + i * 0.5;
+        tower.insertAdjacentHTML("beforeend",
+          `<div class="s2-cratew" style="top:${top}px"><div class="s2-crate" id="s2-cr${i}"><i class="${icon[i]}"></i><b>ระบบ ${i + 1}</b></div></div>
+           <div class="s2-pricew" style="left:${i % 2 ? 60 : 760}px;top:${top + 70}px"><div class="s2-price" id="s2-pr${i}">+ ซื้อเพิ่ม</div></div>`);
+        // each crate drops, lands a little crooked, and gets its price tag
+        tl.fromTo("#s2-cr" + i, { y: -1900, x: dx, rotation: rot * 3, opacity: 1 }, { y: 0, x: dx, rotation: rot, duration: 0.3, ease: "power2.in" }, land - 0.3);
+        tl.fromTo("#s2-cr" + i, { scaleY: 0.86, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.3, ease: "elastic.out(1, 0.5)" }, land);
+        tl.fromTo("#s2-pr" + i, { opacity: 0, scale: 0.3, rotation: i % 2 ? -8 : 7 }, { opacity: 1, scale: 1, rotation: i % 2 ? -8 : 7, duration: 0.28, ease: "back.out(2.4)" }, land + 0.12);
+        gsap.set(["#s2-cr" + i, "#s2-pr" + i], { opacity: 0 });
+        tl.set("#s2-cr" + i, { opacity: 1 }, land - 0.3);
+      });
+      // the tower leans further with every crate, then goes over as the next scene's logo hits
+      tl.fromTo("#s2-tower", { rotation: 0 }, { rotation: 5, duration: 2.2, ease: "power1.in" }, T.want + 0.5);
+      tl.to("#s2-tower", { rotation: 34, y: 300, opacity: 0, duration: 0.4, ease: "power2.in" }, 8.8);
+      tl.to("#s2-h", { opacity: 0, duration: 0.25, ease: "power2.in" }, 8.9);
+      window.__timelines["s2"] = tl;
+    })();
+  </script>
+</template>

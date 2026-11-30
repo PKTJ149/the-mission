@@ -19,7 +19,7 @@ type Box = { cx: number; cy: number; w: number; h: number };
 
 type PickConfig = {
   kind: "pick";
-  asset: "boxes" | "cards";
+  asset: "boxes" | "cards" | "pouch";
   cols: number[]; // tile centre x
   rows: number[]; // tile centre y
   tile: { w: number; h: number };
@@ -27,7 +27,7 @@ type PickConfig = {
   confirm: Box; // "ยืนยันรับของรางวัล" button on the result screen
 };
 
-export const PICK_GAMES: Record<"box" | "cards", PickConfig> = {
+export const PICK_GAMES: Record<"box" | "cards" | "pouch", PickConfig> = {
   box: {
     kind: "pick",
     asset: "boxes",
@@ -45,6 +45,16 @@ export const PICK_GAMES: Record<"box" | "cards", PickConfig> = {
     tile: { w: 250, h: 270 },
     pickAt: { cx: 450, cy: 625, scale: 1.9 },
     confirm: { cx: 538, cy: 1460, w: 420, h: 90 },
+  },
+  // ถุงทองเงินล้าน (Chinese New Year theme): all three screens are PK's Figma exports (22-11-2026)
+  pouch: {
+    kind: "pick",
+    asset: "pouch",
+    cols: [222, 534, 846],
+    rows: [724, 1032, 1340],
+    tile: { w: 250, h: 250 },
+    pickAt: { cx: 527, cy: 645, scale: 2.5 },
+    confirm: { cx: 530, cy: 1577, w: 420, h: 90 },
   },
 };
 

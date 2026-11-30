@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>Prototype: PK's Lucky Cards image, flipped in real 3D to show the prize</title>
+<!-- PK's card image (22-11-2026) is the back. The prize side reuses the same ornate frame, with the middle replaced
+     by a light panel and the prize. ?p=0…1 (how far the flip has gone). 1080x1920. -->
+<style>
+  @font-face { font-family: "Plex Thai"; font-weight: 700; src: url("../../film/assets/fonts/IBMPlexSansThai-Bold.ttf"); }
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1080px; height: 1920px; overflow: hidden; font-family: "Plex Thai", sans-serif; color: #fff;
+    background: radial-gradient(70% 45% at 50% 58%, #1b2a8c 0%, #0c1048 40%, #05061c 75%, #020208 100%); }
+  .word { position: absolute; left: 0; right: 0; top: 210px; text-align: center; font-size: 250px; font-weight: 700; letter-spacing: -4px; color: #dfe6ff; text-shadow: 0 0 80px rgba(110,140,255,.9); }
+  #rays { position: absolute; left: 50%; top: 1150px; width: 2600px; height: 2600px; margin: -1300px; border-radius: 50%;
+    background: repeating-conic-gradient(from 6deg, rgba(160,190,255,.3) 0deg 3deg, transparent 3deg 14deg); -webkit-mask: radial-gradient(circle, #000 10%, transparent 55%); }
+  .stage { position: absolute; inset: 0; perspective: 2600px; perspective-origin: 50% 55%; }
+  /* the card is cropped out of the 1024 x 1536 picture (card area 220-805 x 262-1235), shown at 1.15x */
+  .card { position: absolute; left: 204px; top: 590px; width: 673px; height: 1119px; transform-style: preserve-3d; }
+  .side { position: absolute; inset: 0; border-radius: 24px; backface-visibility: hidden; overflow: hidden;
+    background: url("../../film/assets/hero/card-lucky.webp") -253px -301px / 1178px 1766px no-repeat;
+    box-shadow: 0 0 60px 10px rgba(90,120,255,.8), 0 0 160px 40px rgba(120,90,255,.5), 0 70px 120px rgba(0,0,0,.7); }
+  .front { transform: rotateY(180deg); }
+  /* prize panel sits inside the ornate frame */
+  .panel { position: absolute; inset: 78px 62px; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+    background: radial-gradient(circle at 50% 45%, #ffffff 0%, #dfe8ff 26%, #8ea6ff 58%, #2a2f9c 100%); box-shadow: inset 0 0 60px rgba(20,20,90,.6); }
+  .panel small { font-size: 64px; font-weight: 700; color: #1a1f6e; }
+  .panel b { font-size: 200px; font-weight: 700; line-height: 1; letter-spacing: -4px; background: linear-gradient(175deg, #fff3c4, #e3a52a 55%, #8a5a0c); -webkit-background-clip: text; color: transparent;
+    filter: drop-shadow(0 6px 0 rgba(40,20,0,.55)) drop-shadow(0 0 30px rgba(255,220,130,.9)); }
+  .panel span { font-size: 80px; font-weight: 700; color: #1a1f6e; }
+  .sheen { position: absolute; top: -10%; left: 0; width: 180px; height: 120%; background: rgba(255,255,255,.55); filter: blur(24px); transform: skewX(-18deg); }
+  .star { position: absolute; background: #fff; clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); filter: drop-shadow(0 0 18px #9fb4ff); }
+</style>
+</head>
+<body>
+  <div id="rays"></div>
+  <p class="word">เปิดไพ่</p>
+  <div class="stage"><div class="card" id="card">
+    <div class="side back"><div class="sheen" id="sheen"></div></div>
+    <div class="side front"><div class="panel"><small>คุณได้รับ</small><b>1,500</b><span>เครดิต</span></div></div>
+  </div></div>
+  <div id="stars"></div>
+<script>
+  const p = Math.max(0, Math.min(1, +(new URLSearchParams(location.search).get("p") ?? 1)));
+  const ease = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2, turn = ease(p) * 180, lift = Math.sin(p * Math.PI);
+  document.getElementById("card").style.transform = `translateY(${-lift * 110}px) rotateX(${6 + lift * 12}deg) rotateY(${turn}deg) rotateZ(${-5 + p * 5}deg) scale(${1 + lift * 0.08})`;
+  document.getElementById("sheen").style.left = (-200 + p * 2200) + "px";
+  const reveal = Math.max(0, (p - 0.55) / 0.45);
+  document.getElementById("rays").style.opacity = reveal;
+  // sparkles thrown out as the prize side comes round
+  document.getElementById("stars").innerHTML = [[150, 700, 70], [930, 640, 90], [90, 1300, 60], [990, 1380, 80], [240, 1760, 50], [860, 1790, 70], [540, 520, 56], [60, 980, 44], [1010, 1010, 50]]
+    .map(([x, y, s]) => `<div class="star" style="left:${540 + (x - 540) * (0.4 + reveal * 0.6) - s / 2}px;top:${1150 + (y - 1150) * (0.4 + reveal * 0.6) - s / 2}px;width:${s}px;height:${s}px;opacity:${reveal};transform:scale(${reveal})"></div>`).join("");
+</script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>Prototype: PK's photoreal box, opened by cutting the lid out of the picture</title>
+<!-- PK's reference image (22-11-2026) used as the real asset. The lid (with its bow) is a second copy of the same
+     picture, clipped to the lid's outline, so it can lift off; the opening underneath is drawn. ?p=0…1. 1080x1920. -->
+<style>
+  @font-face { font-family: "Plex Thai"; font-weight: 700; src: url("../../film/assets/fonts/IBMPlexSansThai-Bold.ttf"); }
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1080px; height: 1920px; overflow: hidden; background: #050403; font-family: "Plex Thai", sans-serif; color: #fff; }
+  .word { position: absolute; left: 0; right: 0; top: 210px; text-align: center; font-size: 230px; font-weight: 700; letter-spacing: -4px; color: #ffe9a8; text-shadow: 0 0 80px rgba(255,190,60,.7); }
+  /* the picture's own 2000 x 2000 pixel space, scaled so the box is about 980 px wide in frame */
+  #pic { position: absolute; left: -381px; top: 420px; width: 2000px; height: 2000px; transform-origin: 0 0; transform: scale(.95); }
+  #pic > *, #open > * { position: absolute; left: 0; top: 0; width: 2000px; height: 2000px; }
+  .img { background: url("../../film/assets/hero/box-black-gold.webp") 0 0 / 2000px 2000px no-repeat; }
+  /* lid outline (lid + bow), in picture pixels */
+  .lidclip { clip-path: polygon(445px 909px, 673px 642px, 869px 559px, 1346px 693px, 1496px 818px, 1478px 1002px, 1056px 1346px, 474px 1089px); }
+  #erase { background: #060504; filter: blur(6px); }
+  /* the open top of the base: rim corners left, front, right, back */
+  #hole { clip-path: polygon(478px 1085px, 1054px 1337px, 1470px 996px, 894px 743px);
+    background: radial-gradient(ellipse 430px 240px at 975px 1060px, #fff 0%, #fff0b8 28%, #f5b63a 55%, #9a620c 78%, #2a1903 100%); box-shadow: inset 0 0 0 6px #caa243; }
+  #wallL { clip-path: polygon(478px 1085px, 894px 743px, 894px 900px, 640px 1156px); background: linear-gradient(180deg, #3a2606, #c98d1e); opacity: .85; }
+  #wallR { clip-path: polygon(894px 743px, 1470px 996px, 1300px 1136px, 894px 900px); background: linear-gradient(180deg, #2a1b04, #e0a52c); opacity: .85; }
+  #beam { clip-path: polygon(560px 1090px, 1400px 1010px, 1900px -200px, 100px -200px); background: linear-gradient(0deg, rgba(255,228,150,.9), rgba(255,200,80,.3) 45%, transparent 90%); filter: blur(14px); }
+  #glow { background: radial-gradient(ellipse 760px 420px at 975px 1040px, rgba(255,214,110,.75), transparent 70%); }
+  #lid { transform-origin: 700px 800px; filter: drop-shadow(0 60px 50px rgba(0,0,0,.7)); }
+  .loot { position: absolute; left: 975px; top: 1040px; }
+  .coin { position: absolute; width: 150px; height: 150px; margin: -75px; border-radius: 50%; border: 7px solid #ffe38a; display: grid; place-items: center; font-size: 78px; font-weight: 700; color: #8a5a0c;
+    background: radial-gradient(circle at 35% 30%, #fff3b0, #ffc93c 45%, #c98700 100%); box-shadow: 0 0 60px rgba(255,201,60,.9); }
+  .star { position: absolute; width: 90px; height: 90px; margin: -45px; background: #fff3c4; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); filter: drop-shadow(0 0 20px #ffd76a); }
+  .gem { position: absolute; width: 130px; height: 130px; margin: -65px; clip-path: polygon(50% 0, 100% 34%, 50% 100%, 0 34%); }
+  .gem i { position: absolute; inset: 0; background: linear-gradient(120deg, rgba(255,255,255,.9) 0%, transparent 34%), linear-gradient(240deg, rgba(0,0,0,.35) 0%, transparent 45%); }
+  .bar { position: absolute; width: 250px; height: 110px; margin: -55px -125px; border-radius: 12px; border: 5px solid #fff3c4; background: linear-gradient(100deg, #b97a12, #ffe08a 35%, #fff7d6 48%, #e3a52a 70%, #8a5a0c); box-shadow: 0 0 50px rgba(255,201,60,.8), inset 0 -14px 0 rgba(120,70,0,.35); }
+  .near { filter: blur(7px); }
+  .ticket { position: absolute; width: 300px; height: 140px; margin: -70px -150px; border-radius: 20px; border: 5px solid #fff3c4; display: grid; place-items: center; font-size: 64px; font-weight: 700; color: #2a1a00;
+    background: linear-gradient(100deg, #f6d77a, #fff3c4 40%, #d9a530); box-shadow: 0 0 50px rgba(255,201,60,.8); }
+</style>
+</head>
+<body>
+  <p class="word">กล่องสุ่ม</p>
+  <div id="pic">
+    <div class="img"></div>
+    <div id="open">
+      <div id="erase" class="lidclip"></div>
+      <div id="wallL"></div><div id="wallR"></div>
+      <div id="hole"></div>
+      <div id="glow"></div>
+      <div id="beam"></div>
+      <div id="loot"></div>
+    </div>
+    <div id="lid"><div class="img lidclip" style="position:absolute;inset:0"></div></div>
+  </div>
+<script>
+  const p = Math.max(0, Math.min(1, +(new URLSearchParams(location.search).get("p") ?? 1)));
+  const ease = (x) => 1 - Math.pow(1 - x, 3), open = ease(p), fly = ease(Math.max(0, (p - 0.2) / 0.8));
+  document.getElementById("open").style.opacity = p > 0 ? 1 : 0;
+  document.getElementById("glow").style.opacity = open;
+  document.getElementById("beam").style.opacity = fly;
+  // the lid lifts up and back, tipping away from the camera
+  document.getElementById("lid").style.transform = `translate(${-150 * open}px, ${-640 * open}px) rotate(${-24 * open}deg) scale(${1 - open * 0.08})`;
+  // Loot overflowing out of the box (PK, 22-11-2026): 64 pieces thrown in a fountain. Positions come from a small
+  // seeded generator, so every render is identical. Later pieces start later, so the stream keeps pouring.
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const gems = ["#5fe1ff", "#ff6fd8", "#b08cff", "#6dffa8", "#ff5a5f"], kinds = ["coin", "coin", "coin", "coin", "gem", "gem", "bar", "coin", "ticket", "coin"];
+  let html = "";
+  for (let k = 0; k < 64; k++) {
+    const kind = kinds[k % kinds.length], ang = (rnd() * 150 - 75) * Math.PI / 180, dist = 380 + rnd() * 1350, late = (k / 64) * 0.35;
+    const f = ease(Math.max(0, (p - 0.15 - late) / (0.85 - late))), near = k % 9 === 0, sc = (near ? 1.9 : 0.55 + rnd() * 0.75);
+    const x = Math.sin(ang) * dist * f, y = -Math.cos(ang) * dist * f + f * f * 220 * Math.abs(Math.sin(ang));   // slight arc: side pieces start to fall
+    const inner = kind === "coin" ? "฿" : kind === "ticket" ? (k % 20 === 8 ? "สิทธิ์ +1" : "เครดิต") : kind === "gem" ? "<i></i>" : "";
+    const extra = kind === "gem" ? `background:${gems[k % 5]};filter:drop-shadow(0 0 26px ${gems[k % 5]})${near ? " blur(7px)" : ""};` : "";
+    html += `<div class="loot" style="z-index:${near ? 9 : 1}"><div class="${kind}${near && kind !== "gem" ? " near" : ""}" style="${extra}transform: translate(${x}px, ${y}px) rotate(${(rnd() * 80 - 40) * f}deg) scale(${(0.15 + f * 0.85) * sc}); opacity:${Math.min(1, f * 4)}">${inner}</div></div>`;
+  }
+  document.getElementById("loot").innerHTML = html;
+</script>
+</body>
+</html>

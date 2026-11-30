@@ -1,0 +1,98 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .pill { display: flex; align-items: center; justify-content: center; border-radius: 9999px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45); }
+    .pill b { font-weight: 700; color: #fff; white-space: nowrap; line-height: normal; }
+    .dbox { display: flex; align-items: center; justify-content: center; }
+    .dk { flex: none; position: relative; overflow: hidden; }
+    .dk img { position: absolute; left: 0; top: 0; display: block; }
+    .m7b-h { position: absolute; left: 0; width: 1080px; text-align: center; font-size: 82px; font-weight: 700; line-height: 1.12; white-space: nowrap; }
+    .m7b-h em { font-style: normal; color: #ff7044; }
+    #m7b-foot { position: absolute; left: 0; width: 1080px; top: 1690px; text-align: center; font-size: 84px; font-weight: 700; }
+    #m7b-foot em { font-style: normal; color: #ff7044; text-shadow: 0 0 40px rgba(255, 112, 68, 0.5); }
+    .m7b-g { position: absolute; inset: 0; }
+  </style>
+  <!-- Scene 7b (46.6-56.4 s): storyboard frames 17-21 (Frame 1618877060, 63, 64, 65, 66): PK's four theme pages in a phone, each with its own decorations, then all four together. Order as in Figma: Chinese New Year, Christmas, Songkran, Halloween. The headline and the closing line were screenshots of draft 2 in the storyboard; here they are live text. Voice (PK's file, scene time, starts 0.15): "ปรับธีมภารกิจได้ตามใจ" 0.2 | "ไม่ว่าเทศกาลไหนก็ไม่พลาด" about 2.15 | "ต่อยอดโอกาสทางธุรกิจ" 4.75 | "ให้สมาชิกตื่นตาตื่นใจทุกครั้งที่เข้ามาเล่น" 6.4 to 9.45 -->
+  <div id="root" data-composition-id="m7b" data-width="1080" data-height="1920">
+    <div class="scene-bg" data-layout-ignore></div>
+    <div class="m7b-g" id="m7b-cny" data-layout-ignore>
+    <div class="fg dbox" id="m7b-lanL" style="--x:-25;--y:208;--w:240;--h:313;" data-layout-ignore><div class="dk" style="width:540.0px;height:704.25px;transform:scaleX(-1)"><img src="assets/missions-v3/raw/themes/h-a380.png" alt="" style="width:100%;height:100%" /></div></div>
+    <div class="fg" id="m7b-p-cny" style="--x:67;--y:268;--w:295.915;--h:617;" data-layout-allow-overlap><img class="fill" src="assets/missions-v3/raw/themes/h-384b.png" alt="" style="border-radius:115.99425px;" /></div>
+    <div class="fg dbox" id="m7b-lanR" style="--x:227;--y:148;--w:240;--h:313;" data-layout-ignore><div class="dk" style="width:540.0px;height:704.25px;transform:"><img src="assets/missions-v3/raw/themes/h-a380.png" alt="" style="width:100%;height:100%" /></div></div>
+    </div>
+    <div class="m7b-g" id="m7b-xmas" data-layout-ignore>
+    <div class="fg dbox" id="m7b-tree" style="--x:232;--y:489;--w:341;--h:392;" data-layout-ignore><div class="dk" style="width:767.25px;height:882.0px;transform:"><img src="assets/missions-v3/raw/themes/h-23fc.png" alt="" style="width:100%;height:100%" /></div></div>
+    <div class="fg" id="m7b-p-xmas" style="--x:66;--y:268;--w:297.665;--h:619.28;" data-layout-allow-overlap><img class="fill" src="assets/missions-v3/raw/themes/h-c3bd.png" alt="" style="border-radius:126.25200000000001px;" /></div>
+    <div class="fg dbox" id="m7b-sleigh" style="--x:9;--y:233;--w:222.415;--h:108.448;" data-layout-ignore><div class="dk" style="width:482.37975px;height:192.90375px;transform:rotate(-6.22deg)"><img src="assets/missions-v3/raw/themes/h-f5c3.png" alt="" style="width:100%;height:100%" /></div></div>
+    <div class="fg dbox" id="m7b-snow" style="--x:-9;--y:685;--w:195.953;--h:210.864;" data-layout-ignore><div class="dk" style="width:440.89425px;height:474.444px;transform:"><img src="assets/missions-v3/raw/themes/h-8ff4.png" alt="" style="width:100%;height:100%" /></div></div>
+    </div>
+    <div class="m7b-g" id="m7b-songkran" data-layout-ignore>
+    <div class="fg" id="m7b-p-songkran" style="--x:67;--y:268;--w:296.296;--h:619.28;" data-layout-allow-overlap><img class="fill" src="assets/missions-v3/raw/themes/h-7bdd.png" alt="" style="border-radius:121.63274999999999px;left:-0.92%;width:101.85%" /></div>
+    <div class="fg dbox" id="m7b-splA" style="--x:187;--y:150;--w:352.093;--h:352.791;" data-layout-ignore><div class="dk" style="width:630.4005px;height:491.10075px;transform:rotate(134.54deg) scaleY(-1)"><img src="assets/missions-v3/raw/themes/h-f070.png" alt="" style="width:100%;height:100%" /></div></div>
+    <div class="fg dbox" id="m7b-splB" style="--x:-89;--y:597;--w:352.093;--h:352.791;" data-layout-ignore><div class="dk" style="width:630.4005px;height:491.10075px;transform:rotate(45.46deg)"><img src="assets/missions-v3/raw/themes/h-f070.png" alt="" style="width:100%;height:100%" /></div></div>
+    </div>
+    <div class="m7b-g" id="m7b-halloween" data-layout-ignore>
+    <div class="fg" id="m7b-moon" style="--x:242;--y:219;--w:162;--h:162;" data-layout-ignore><img src="assets/missions-v3/raw/themes/moon-a.svg" alt="" style="position:absolute;left:-5.22%;top:-5.22%;width:110.44%;height:110.44%" /></div>
+    <div class="fg" id="m7b-moonglow" style="--x:159;--y:226;--w:271.44;--h:237.12;" data-layout-ignore><img src="assets/missions-v3/raw/themes/moon-b.svg" alt="" style="position:absolute;left:-21.95%;top:-25.13%;width:143.9%;height:150.26%" /></div>
+    <div class="fg dbox" id="m7b-house" style="--x:-160;--y:386.594;--w:431;--h:504.657;" data-layout-ignore><div class="dk" style="width:973.57275px;height:1049.2785px;transform:rotate(-5.08deg) skewX(-5.08deg)"><img src="assets/missions-v3/raw/themes/h-8733.png" alt="" style="position:absolute;height:100.48%;left:-10.12%;top:-0.24%;width:110.12%" /></div></div>
+    <div class="fg" id="m7b-p-halloween" style="--x:65;--y:268;--w:299.033;--h:618.595;" data-layout-allow-overlap><img class="fill" src="assets/missions-v3/raw/themes/h-6e33.png" alt="" style="border-radius:123.17175px;" /></div>
+    <div class="fg dbox" id="m7b-pump" style="--x:222;--y:735;--w:235.358;--h:206.07;" data-layout-ignore><div class="dk" style="width:472.12199999999996px;height:392.17724999999996px;transform:rotate(9.35deg)"><img src="assets/missions-v3/raw/themes/h-3245.png" alt="" style="width:100%;height:100%" /></div></div>
+    <div class="fg dbox" id="m7b-bat1" style="--x:258;--y:212;--w:119.225;--h:56.16;" data-layout-ignore><div class="dk" style="width:268.25624999999997px;height:126.35999999999999px;transform:"><img src="assets/missions-v3/raw/themes/bat-1039.png" alt="" style="position:absolute;height:690.16%;left:-69.11%;top:-236.89%;width:229.73%" /></div></div>
+    <div class="fg dbox" id="m7b-bat2" style="--x:360;--y:315;--w:51;--h:24;" data-layout-ignore><div class="dk" style="width:114.75px;height:54.0px;transform:"><img src="assets/missions-v3/raw/themes/bat-1039.png" alt="" style="position:absolute;height:690.16%;left:-69.11%;top:-236.89%;width:229.73%" /></div></div>
+    <div class="fg dbox" id="m7b-bat3" style="--x:353;--y:256;--w:51;--h:24;" data-layout-ignore><div class="dk" style="width:114.75px;height:54.0px;transform:"><img src="assets/missions-v3/raw/themes/bat-1039.png" alt="" style="position:absolute;height:690.16%;left:-69.11%;top:-236.89%;width:229.73%" /></div></div>
+    </div>
+    <p class="m7b-h" id="m7b-h1" style="top:150px">ธีมภารกิจ</p>
+    <p class="m7b-h" id="m7b-h2" style="top:252px"><em>เปลี่ยนได้ทุกเทศกาล</em></p>
+    <div class="fg pill" id="m7b-n-cny" style="--x:89;--y:194;--w:251;--h:50;background:#5d0003;font-size:59.21325px" data-layout-allow-overlap><b>ตรุษจีน</b></div>
+    <div class="fg pill" id="m7b-n-xmas" style="--x:89;--y:194;--w:251;--h:50;background:#012c6c;font-size:59.21325px" data-layout-allow-overlap><b>คริสต์มาส</b></div>
+    <div class="fg pill" id="m7b-n-songkran" style="--x:89;--y:194;--w:251;--h:50;background:#00858b;font-size:59.21325px" data-layout-allow-overlap><b>สงกรานต์</b></div>
+    <div class="fg pill" id="m7b-n-halloween" style="--x:89;--y:194;--w:251;--h:50;background:#7f3b13;font-size:59.21325px" data-layout-allow-overlap><b>ฮาโลวีน</b></div>
+    <div class="fg" id="m7b-s-halloween" style="--x:259;--y:205.627;--w:139.48;--h:288.535;" data-layout-allow-overlap><img class="fill" src="assets/missions-v3/raw/themes/h-6e33.png" alt="" style="border-radius:57.451499999999996px;" /></div>
+    <div class="fg" id="m7b-s-xmas" style="--x:26;--y:202.295;--w:142;--h:295.425;" data-layout-allow-overlap><img class="fill" src="assets/missions-v3/raw/themes/h-c3bd.png" alt="" style="border-radius:60.228px;" /></div>
+    <div class="fg" id="m7b-s-cny" style="--x:216.754;--y:378.464;--w:144.138;--h:300.536;" data-layout-allow-overlap><img class="fill" src="assets/missions-v3/raw/themes/h-384b.png" alt="" style="border-radius:56.49975px;" /></div>
+    <div class="fg" id="m7b-s-songkran" style="--x:61.55;--y:377;--w:144.324;--h:301.646;" data-layout-allow-overlap><img class="fill" src="assets/missions-v3/raw/themes/h-7bdd.png" alt="" style="border-radius:59.247px;left:-0.92%;width:101.85%" /></div>
+    <div class="fg pill" id="m7b-l-halloween" style="--x:202.643;--y:193;--w:145.357;--h:37;background:#7f3b13;font-size:43.245px" data-layout-allow-overlap><b>ฮาโลวีน</b></div>
+    <div class="fg pill" id="m7b-l-xmas" style="--x:134;--y:268;--w:158.889;--h:39;background:#012c6c;font-size:47.270250000000004px" data-layout-allow-overlap><b>คริสต์มาส</b></div>
+    <div class="fg pill" id="m7b-l-cny" style="--x:222;--y:694;--w:141.019;--h:34.906;background:#5d0003;font-size:41.337px" data-layout-allow-overlap><b>ตรุษจีน</b></div>
+    <div class="fg pill" id="m7b-l-songkran" style="--x:62;--y:694;--w:139.623;--h:34.906;background:#00858b;font-size:41.337px" data-layout-allow-overlap><b>สงกรานต์</b></div>
+    <p id="m7b-foot">เว็บคุณ <em>สดใหม่ตลอดปี</em></p>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const hide = (sel) => { gsap.set(sel, { opacity: 0 }); tl.set(sel, { opacity: 0 }, 0); };
+      // a day chip turns into the orange tick
+      const tick = (p, d, t) => tl.fromTo(`#${p}-k${d}`, { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(3)" }, t);
+      // today's chip is drawn bigger in the storyboard (55 px instead of 43)
+      const big = (p, d, t, s) => tl.to(`#${p}-d${d}`, { scale: s, duration: 0.35, ease: "back.out(2)" }, t);
+      const KEYS = ["cny", "xmas", "songkran", "halloween"], AT = [0.2, 1.9, 2.9, 3.8];
+      const smalls = ["#m7b-s-halloween", "#m7b-s-xmas", "#m7b-s-cny", "#m7b-s-songkran"];
+      const labels = ["#m7b-l-halloween", "#m7b-l-xmas", "#m7b-l-cny", "#m7b-l-songkran"];
+      hide([...KEYS.map((k) => "#m7b-" + k), ...KEYS.map((k) => "#m7b-n-" + k), ...smalls, ...labels, "#m7b-h2", "#m7b-foot"]);
+      tl.fromTo("#m7b-h1", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.05);
+      tl.fromTo("#m7b-h2", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.8)" }, 0.9);
+      // one festival after another: its phone rises, its decorations pop, its name changes the pill
+      KEYS.forEach((k, i) => {
+        const t = AT[i], g = "#m7b-" + k;
+        tl.set(g, { opacity: 1 }, t);
+        tl.fromTo("#m7b-p-" + k, { opacity: 0, y: 160 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, t);
+        tl.fromTo(`${g} .dbox, ${g} #m7b-moon, ${g} #m7b-moonglow`, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.8)", stagger: 0.06 }, t + 0.15);
+        tl.fromTo("#m7b-n-" + k, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.5)" }, t + 0.1);
+        if (i > 0) { const p = KEYS[i - 1]; tl.to(["#m7b-" + p, "#m7b-n-" + p], { opacity: 0, duration: 0.2 }, t); }
+      });
+      // a little life in the decorations
+      tl.fromTo(["#m7b-lanL", "#m7b-lanR"], { rotation: -5 }, { rotation: 5, duration: 0.45, ease: "sine.inOut", yoyo: true, repeat: 2, transformOrigin: "50% 0%" }, 0.5);
+      tl.fromTo("#m7b-sleigh", { x: -140 }, { x: 40, duration: 1.0, ease: "power1.out" }, 1.95);
+      tl.fromTo(["#m7b-splA", "#m7b-splB"], { y: 30 }, { y: -20, duration: 0.8, ease: "sine.inOut" }, 3.0);
+      tl.fromTo(["#m7b-bat1", "#m7b-bat2", "#m7b-bat3"], { x: 40, y: 20 }, { x: -30, y: -20, duration: 1.0, ease: "sine.inOut", stagger: 0.08 }, 3.85);
+      // "ต่อยอดโอกาสทางธุรกิจ": every festival at once (frame 21)
+      tl.to(["#m7b-halloween", "#m7b-n-halloween"], { opacity: 0, scale: 0.92, duration: 0.3, ease: "power2.in" }, 4.7);
+      smalls.forEach((s, i) => tl.fromTo(s, { opacity: 0, scale: 0.5, y: 120, rotation: (i % 2 ? 6 : -6) }, { opacity: 1, scale: 1, y: 0, rotation: 0, duration: 0.5, ease: "back.out(1.5)" }, 4.8 + i * 0.1));
+      labels.forEach((l, i) => tl.fromTo(l, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.5)" }, 5.2 + i * 0.12));
+      // "ให้สมาชิกตื่นตาตื่นใจ...": the line lands, the phones hop one after another
+      tl.fromTo("#m7b-foot", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 6.45);
+      smalls.forEach((s, i) => tl.to(s, { y: -36, duration: 0.2, ease: "power2.out", yoyo: true, repeat: 1 }, 7.0 + i * 0.15));
+      window.__timelines["m7b"] = tl;
+    })();
+  </script>
+</template>

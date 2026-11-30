@@ -126,6 +126,24 @@ Save them in `sale-video/voice/` with the names below.
 
 Line 6 has no tag on purpose: a calm, sure line between two lively ones, and fewer strong tags keeps the voice sounding less artificial (voice test 2).
 
+## New line for the v3 film: results (added 22-11-2026)
+The v3 storyboard adds a results shot (still: `storyboard/v3/stills/shot-07b.png`) between "also" (VO 7) and the closing claim (VO 8). PK chose to make the film longer and record one more line.
+Same voice and settings as the other lines. Save as `voice/vo-07b-results-a.mp3` (and `-b` for the second take). Estimated length about 5.5 s.
+
+Option A (recommended): the numbers stay on screen, the voice tells the cause and effect. This follows the rule that on-screen text never repeats a spoken sentence.
+
+`vo-07b-results.mp3`
+```text
+[excited] แล้วผลที่ได้... ลูกค้ากลับมาเล่นซ้ำ... ฝากบ่อยขึ้น... [happily] ยอดฝากของเว็บ ก็โตตาม
+```
+
+Option B: the voice says the headline number too. Stronger, but the number is then heard and read at the same time.
+```text
+[excited] แล้วผลที่ได้... ลูกค้ากลับมาเล่นซ้ำ... ฝากบ่อยขึ้น... [happily] ยอดฝากเพิ่มขึ้นถึงแปดสิบเจ็ดเปอร์เซ็นต์
+```
+
+Numbers on screen (from PK, 22-11-2026, measured as % increase): repeat play +82%, deposit frequency +65%, deposits +87%. PK also gave daily visits +94% and returning old customers +52%; these two are not in the shot.
+
 ## Why the lines are split this way
 - PK's example line ("แต่มินิเกมของเรา... ระบบเดียว... เปลี่ยนเป็นเกมไหนก็ได้ ทุกเทศกาล!") is split in two. The first half is the reveal (VO 2), and the transform picture follows it straight away. The second half is the closing claim (VO 8), so the film ends on PK's own words and "ระบบเดียว" opens and closes the pitch.
 - The festival lines (VO 4, 5) leave gaps on purpose. The calendar run is mostly picture and music, with a pop on each theme change.
@@ -143,6 +161,16 @@ Also check that no tag is read aloud as a word.
 - "เปลี่ยนเป็นเกมไหนก็ได้" is true for the look of the game. The picture shows only pick-and-reveal games and the wheel, never slot machines or scratch cards.
 - "ฝากปุ๊บ ได้สิทธิ์ปั๊บ" and "งบไม่บานปลาย" come from the selling points (MG-1 automatic rights from deposits, MG-2 budget caps).
 
+- The results numbers (+82%, +65%, +87%) are PK's measured figures (22-11-2026). Not yet recorded: which sites, how many, and over what period. The still's footnote says only "เทียบกับช่วงก่อนใช้งาน" until PK confirms the wording.
+
 ## Still open
 - Festival stops and the game count: settled 20-11-2026. 43 games (27 in Figma + 16 from PK's extra folder), PK changed the wall headline to "สร้างสรรค์เกม ได้หลากหลาย ดั่งใจนึก" (20-11-2026), so no number is shown on screen. Festival stops in `ASSETS-NEEDED.md`.
 - Who "ทีมงาน" is (sales team, account manager, a LINE OA): the end card may need a real contact. Not asked yet.
+
+## Film v3 draft 5 (22-11-2026)
+Render: `film-v3/renders/smartgame-v3-draft-5.mp4`, 60 s (was 59 s). PK's seven notes on draft 4:
+- The hook is 1 s longer (0 to 3 s) and the voice starts at 1.0 s; every scene, voice line and sound effect after it is 1 s later. Music: the 59 s file slowed 1.7% to 60 s (`bgm-003-60s.m4a`).
+- Re-skin scene and festival scene use PK's Figma frames (file PK-secondbrain, "Section 6" and "Section 7"), saved in `film-v3/assets/fest/`. Each page is split into a plate (page without its nine items) and one item image, so the items can move.
+- Festivals: each one opens on the whole page, then zooms into the items, which rock from side to side. Order stays by calendar (the Figma section lists them in another order).
+- Fixed: the round check mark in the missions feature, the result lines now run up from the start point, the three phones at the end keep changing game until the last frame.
+- Not changed: the hook (scene 1) still uses the older festival screenshots.

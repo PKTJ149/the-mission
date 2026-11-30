@@ -1,0 +1,151 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    .s5-panel { position: absolute; inset: 0; overflow: hidden; }
+    /* the whole game page, 430 x 932 in Figma, drawn 1080 wide: it starts fitted to the frame width and then zooms into the nine items */
+    .s5-world { position: absolute; left: 0; top: 0; width: 1080px; height: 2341px; transform-origin: 540px 1040px; }
+    .s5-world .s5-plate { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+    .s5-world .s5-it { position: absolute; display: block; transform-origin: 50% 85%; }
+    .s5-name { position: absolute; left: 60px; top: 190px; }
+    .s5-name small { display: block; font-size: 50px; font-weight: 600; }
+    .s5-name b { display: block; font-size: 200px; font-weight: 700; line-height: 1.05; letter-spacing: -3px; text-shadow: 0 8px 40px rgba(0, 0, 0, 0.8); }
+    .s5-year { position: absolute; left: 40px; right: 40px; bottom: 70px; display: flex; justify-content: space-between; align-items: center; }
+    .s5-year span { font-size: 36px; font-weight: 600; color: rgba(255, 255, 255, 0.6); }
+    .s5-year .on { padding: 8px 28px; border-radius: 999px; background: #fff; font-size: 42px; font-weight: 700; }
+    .s5-d { position: absolute; }
+    .s5-near { filter: blur(9px); }
+    .s5-snow { border-radius: 50%; background: #fff; box-shadow: 0 0 14px rgba(255, 255, 255, 0.9); }
+    .s5-moon { border-radius: 50%; background: radial-gradient(circle at 40% 38%, #fffbe0, #ffe27a 55%, #e0a93a 100%); box-shadow: 0 0 120px 40px rgba(255, 220, 120, 0.55); }
+    .s5-edgew { position: absolute; left: 0; top: -5%; width: 12px; height: 110%; }
+    .s5-edge { width: 100%; height: 100%; background: #fff; }
+    #s5-white { background: #fff; z-index: 50; }
+  </style>
+  <!-- Shot 5 (19.6-30.6 s): inside the festival world. Six festivals, 1.83 s each; each new one wipes in behind a glowing edge.
+       Draft 5 (PK, 22-11-2026): every festival first shows its whole game page, fitted to the frame, then zooms into the nine
+       items, which rock from side to side. The pages are PK's Figma frames (PK-secondbrain, "Section 7"), split by
+       tools outside the repo into assets/fest/<key>-plate.jpg (the page without items) and <key>-item.png; RECTS holds each item's
+       place on the 430 x 932 page. The name, the tint and the decorations come in with the zoom.
+       Voice: "ถึงหน้าเทศกาลเมื่อไหร่…" 0.3, "ลูกค้าได้เล่นของใหม่…" 4.8. -->
+  <div id="root" data-composition-id="s5" data-width="1080" data-height="1920">
+    <div id="s5-stage" class="full" data-layout-ignore></div>
+    <div class="full" id="s5-white" data-layout-ignore></div>
+  </div>
+  <script>
+    (function () {
+      const g = "assets/fest/", deco = "assets/deco/", STEP = 1.83, K = 1080 / 430, stage = document.getElementById("s5-stage");
+      const RECTS = {"cny":[[38,237,104.67,104.67],[162.67,237,104.67,104.67],[287.33,237,104.67,104.67],[38,361.67,104.67,104.67],[162.67,361.67,104.67,104.67],[287.33,361.67,104.67,104.67],[38,486.33,104.67,104.67],[162.67,486.33,104.67,104.67],[287.33,486.33,104.67,104.67]],"valentine":[[38,237,104.67,104.67],[162.67,237,104.67,104.67],[287.33,237,104.67,104.67],[38,361.67,104.67,104.67],[162.67,361.67,104.67,104.67],[287.33,361.67,104.67,104.67],[38,486.33,104.67,104.67],[162.67,486.33,104.67,104.67],[287.33,486.33,104.67,104.67]],"krathong":[[48,247,98,98],[166,247,98,98],[284,247,98,98],[48,365,98,98],[166,365,98,98],[284,365,98,98],[48,483,98,98],[166,483,98,98],[284,483,98,98]],"songkran":[[48,247,98,98],[166,247,98,98],[284,247,98,98],[48,365,98,98],[166,365,98,98],[284,365,98,98],[48,483,98,98],[166,483,98,98],[284,483,98,98]],"halloween":[[32,250,123,92],[150,250,123,92],[268,250,123,92],[32,368,123,92],[150,368,123,92],[268,368,123,92],[32,486,123,92],[150,486,123,92],[268,486,123,92]],"christmas":[[38,237,101,97],[165,237,100,97],[291,237,101,97],[38,364,101,96],[165,364,100,96],[291,364,101,96],[38,490,101,97],[165,490,100,97],[291,490,101,97]]};
+      const F = [
+        { key: "cny",       title: "ตรุษจีน",   month: "มกราคม – กุมภาพันธ์",  tint: "60,0,0",  light: "#ffd9a0", ink: "#5a0d0d", glow: "255,80,60" },
+        { key: "valentine", title: "วาเลนไทน์", month: "กุมภาพันธ์",           tint: "60,0,30", light: "#ffc6e0", ink: "#6b0f3a", glow: "255,90,160" },
+        { key: "songkran",  title: "สงกรานต์",  month: "เมษายน",               tint: "0,20,30", light: "#b9f3ff", ink: "#06323d", glow: "120,230,255" },
+        { key: "halloween", title: "ฮาโลวีน",   month: "ตุลาคม",               tint: "20,0,40", light: "#ffc48a", ink: "#2a0d45", glow: "255,150,40" },
+        { key: "krathong",  title: "ลอยกระทง",  month: "พฤศจิกายน",            tint: "0,10,40", light: "#bfe0ff", ink: "#0a1f4d", glow: "255,215,110" },
+        { key: "christmas", title: "คริสต์มาส", month: "ธันวาคม",              tint: "30,5,0",  light: "#ffe1c2", ink: "#5a1414", glow: "255,255,255" },
+      ];
+      const names = F.map((f) => f.title);
+      const tl = gsap.timeline({ paused: true });
+      let uid = 0;
+
+      const heart = (c1, c2, id) => `<svg viewBox="0 0 100 92" width="100%" height="100%" style="filter:drop-shadow(0 0 22px ${c1})">
+        <defs><radialGradient id="${id}" cx="35%" cy="28%"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient></defs>
+        <path fill="url(#${id})" d="M50 90C20 66 2 48 2 28 2 12 14 2 27 2c10 0 18 6 23 15C55 8 63 2 73 2c13 0 25 10 25 26 0 20-18 38-48 62z"/></svg>`;
+      const firework = (color) => {
+        let p = "";
+        for (let i = 0; i < 22; i++) { const a = (i * 2 * Math.PI) / 22, r1 = 26 + (i % 2) * 10, r2 = 92 - (i % 3) * 14;
+          p += `<line x1="${100 + Math.cos(a) * r1}" y1="${100 + Math.sin(a) * r1}" x2="${100 + Math.cos(a) * r2}" y2="${100 + Math.sin(a) * r2}"/><circle cx="${100 + Math.cos(a) * (r2 + 5)}" cy="${100 + Math.sin(a) * (r2 + 5)}" r="2.6" fill="#fff" stroke="none"/>`; }
+        return `<svg viewBox="0 0 200 200" width="100%" height="100%" style="filter:drop-shadow(0 0 16px ${color})"><g stroke="${color}" stroke-width="2.6" stroke-linecap="round">${p}</g><circle cx="100" cy="100" r="9" fill="#fff"/></svg>`;
+      };
+
+      F.forEach((f, i) => {
+        const t0 = i * STEP, panel = document.createElement("div");
+        panel.className = "s5-panel"; panel.id = "s5-p" + i; panel.style.zIndex = i + 1;
+        const its = RECTS[f.key].map(([x, y, w, h], k) =>
+          `<img class="s5-it" id="s5-i${i}-${k}" src="${g}${f.key}-item.png" alt="" style="left:${(x * K).toFixed(1)}px;top:${(y * K).toFixed(1)}px;width:${(w * K).toFixed(1)}px;height:${(h * K).toFixed(1)}px">`).join("");
+        panel.innerHTML = `<div class="s5-world" id="s5-w${i}"><img class="s5-plate" src="${g}${f.key}-plate.jpg" alt="">${its}</div>
+          <div class="full" style="background:linear-gradient(180deg, transparent 78%, rgba(${f.tint},.92) 100%)"></div>
+          <div class="full" id="s5-tint${i}" style="background:linear-gradient(180deg, rgba(${f.tint},.96) 0%, rgba(${f.tint},.8) 16%, rgba(${f.tint},.2) 28%, transparent 40%)"></div>
+          <div class="full" id="s5-deco${i}"></div>
+          <div class="s5-name" id="s5-n${i}"><small style="color:${f.light}">${f.month}</small><b>${f.title}</b></div>
+          <div class="s5-year">${names.map((n) => (n === f.title ? `<span class="on" style="color:${f.ink}">${n}</span>` : `<span>${n}</span>`)).join("")}</div>`;
+        stage.appendChild(panel);
+        const box = panel.querySelector("#s5-deco" + i);
+
+        // one decoration: where it sits, and how it moves during this festival's 1.83 s (+ the wipe overlap)
+        const add = (inner, x, y, w, h, cls, from, to, ease = "none", at = 0, dur = STEP + 0.5) => {
+          const e = document.createElement("div");
+          e.className = "s5-d " + (cls || ""); e.id = "s5-x" + uid++; e.innerHTML = inner;
+          e.style.cssText += `left:${x}px;top:${y}px;width:${w}px;height:${h}px`;
+          box.appendChild(e);
+          tl.fromTo("#" + e.id, from, { ...to, duration: dur, ease }, t0 - 0.2 + at);
+        };
+        const pic = (file) => `<img src="${deco}${file}" style="width:100%;display:block" alt="">`;
+
+        if (f.key === "cny") {          // lanterns swing, plum blossom drifts
+          add(pic("lantern.png"), -70, -120, 430, 690, "s5-near", { rotation: 20, transformOrigin: "50% 0%" }, { rotation: 6 }, "sine.inOut");
+          add(pic("lantern.png"), 760, -60, 300, 482, "", { rotation: -14, transformOrigin: "50% 0%" }, { rotation: -2 }, "sine.inOut");
+          add(pic("lantern.png"), 520, -40, 170, 273, "", { rotation: 10, transformOrigin: "50% 0%" }, { rotation: 0 }, "sine.inOut");
+          add(pic("plum.png"), -120, 1240, 700, 580, "", { x: -120, rotation: -14 }, { x: 0, rotation: -8 }, "power2.out");
+          [[240, 720, 30], [820, 1010, 22], [430, 1400, 26], [930, 1500, 34], [130, 980, 20], [640, 1640, 24]].forEach(([x, y, s], k) =>
+            add(`<div style="width:100%;height:80%;border-radius:60% 40% 60% 40%;background:#ffb7c9;box-shadow:0 0 14px #ff8fb0"></div>`, x, y, s, s, "", { y: -160, x: 40, rotation: k * 40 }, { y: 180, x: -40, rotation: k * 40 + 160 }));
+        }
+        if (f.key === "valentine") {    // hearts float up at different speeds
+          [[-90, 1250, 520, -14, "s5-near", 520], [760, 380, 400, 16, "s5-near", 460], [640, 1180, 230, 10, "", 300], [180, 860, 150, -8, "", 240], [860, 900, 120, 14, "", 200],
+           [420, 1480, 180, -4, "", 280], [80, 560, 100, 12, "", 170], [900, 1560, 150, -12, "", 250], [520, 640, 80, 6, "", 150], [300, 1250, 70, -10, "", 140]]
+            .forEach(([x, y, w, r, c, rise], k) => add(heart(k % 2 ? "#ff6fa5" : "#ff3d7f", k % 2 ? "#c2185b" : "#8e0038", "s5h" + k), x, y, w, w * 0.92, c, { y: rise * 0.6, rotation: r }, { y: -rise * 0.6, rotation: -r * 0.5 }));
+        }
+        if (f.key === "songkran") {     // water splashes in from the corners, frangipani spins down
+          add(pic("splash.png"), -150, 420, 620, 478, "", { x: -400, scale: 0.5, rotation: 18 }, { x: 0, scale: 1.1, rotation: 18 }, "power3.out", 0, 0.9);
+          add(pic("splash.png"), 120, 1190, 760, 586, "", { y: 400, scale: 0.5, rotation: -8 }, { y: 0, scale: 1.1, rotation: -8 }, "power3.out", 0.15, 0.9);
+          add(pic("frangipani.png"), 30, 1230, 260, 360, "", { y: -500, rotation: -90 }, { y: 0, rotation: -14 }, "power2.out", 0, 1.4);
+          add(pic("frangipani.png"), 800, 560, 180, 250, "s5-near", { y: -400, rotation: 60 }, { y: 120, rotation: 150 });
+          [[200, 600], [700, 800], [450, 1100], [880, 1300], [120, 1500], [600, 1500]].forEach(([x, y], k) =>
+            add(`<div style="width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#7ee6ff 50%,#1c9fc4);box-shadow:0 0 20px #7ee6ff"></div>`, x, y, 26 + k * 6, 26 + k * 6, "", { y: 260, scale: 0.4 }, { y: -200, scale: 1 }, "power1.out"));
+        }
+        if (f.key === "halloween") {    // moon rises, bats cross the frame, pumpkins sit in the corners
+          add("", 700, 430, 300, 300, "s5-moon", { y: 300 }, { y: 0 }, "power2.out", 0, 1.6);
+          add(pic("bats.png"), -260, 520, 1150, 1160, "", { x: -700, y: 200, rotation: 8 }, { x: 260, y: -160, rotation: 8 });
+          add(pic("bats.png"), 420, 1150, 900, 908, "s5-near", { x: 600, y: 100, rotation: -16 }, { x: -500, y: -200, rotation: -16 });
+          add(pic("pumpkins.png"), -40, 1380, 560, 440, "", { y: 300 }, { y: 0 }, "back.out(1.4)", 0.1, 0.6);
+          add(pic("pumpkins.png"), 720, 1560, 360, 283, "", { y: 300 }, { y: 0 }, "back.out(1.4)", 0.2, 0.6);
+        }
+        if (f.key === "krathong") {     // fireworks burst one after another in the sky
+          [[-120, 330, 620, "#ffd76a"], [520, 260, 700, "#ff7ad1"], [240, 700, 420, "#7df3ff"], [700, 860, 480, "#ffb14a"], [-60, 1080, 380, "#b9a2ff"], [560, 1300, 320, "#ffd76a"]]
+            .forEach(([x, y, w, c], k) => add(firework(c), x, y, w, w, "", { scale: 0.05, opacity: 0 }, { scale: 1, opacity: 1 }, "power3.out", 0.1 + k * 0.22, 0.6));
+          add(`<div style="width:100%;height:100%;background:radial-gradient(60% 100% at 50% 100%, rgba(255,200,110,.5), transparent)"></div>`, 0, 1500, 1080, 420, "", { opacity: 0.3 }, { opacity: 1 }, "sine.inOut");
+        }
+        if (f.key === "christmas") {    // snow in three layers: far falls slowly, near falls fast
+          for (let k = 0; k < 70; k++) { const x = (k * 397) % 1080, y = ((k * 613) % 2300) - 380, layer = k % 7 === 0 ? 2 : k % 3 === 0 ? 1 : 0, s = [10, 22, 64][layer];
+            add("", x, y, s, s, "s5-snow" + (layer === 2 ? " s5-near" : ""), { y: 0, x: 0 }, { y: [160, 300, 560][layer], x: (k % 5) * 12 - 24 }); }
+        }
+
+        // whole page first, then the camera zooms into the nine items; the first festival waits for the dive-in to finish
+        const tin = Math.max(0, t0 - 0.2), zs = t0 + (i === 0 ? 0.9 : 0.55);
+        tl.fromTo("#s5-w" + i, { scale: 1, y: 0 }, { scale: 1.03, y: 0, duration: zs - tin, ease: "none" }, tin);
+        tl.to("#s5-w" + i, { scale: 1.6, y: 60, duration: 0.6, ease: "power3.inOut" }, zs);
+        tl.to("#s5-w" + i, { scale: 1.68, duration: t0 + STEP + 0.25 - (zs + 0.6), ease: "none" }, zs + 0.6);
+        // the items rock from side to side, each a little out of step with its neighbours
+        RECTS[f.key].forEach((r, k) =>
+          tl.fromTo("#s5-i" + i + "-" + k, { rotation: -8 }, { rotation: 8, duration: 0.2, ease: "sine.inOut", yoyo: true, repeat: 11 }, tin + (k % 3) * 0.06 + Math.floor(k / 3) * 0.03));
+        // name, tint and decorations arrive with the zoom, so the full page is seen clean first
+        tl.fromTo(["#s5-tint" + i, "#s5-deco" + i], { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, zs + 0.05);
+        tl.fromTo("#s5-n" + i, { x: 120, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, zs + 0.38);   // after the tint, so it never sits on the page's own title
+        if (i > 0) {
+          // diagonal wipe from the right, behind a glowing edge in the festival's own colour
+          tl.fromTo("#s5-p" + i, { clipPath: "polygon(120% 0%, 140% 0%, 140% 100%, 100% 100%)" }, { clipPath: "polygon(-20% 0%, 140% 0%, 140% 100%, -40% 100%)", duration: 0.42, ease: "power2.inOut" }, t0 - 0.2);
+          const ew = document.createElement("div");
+          ew.className = "s5-edgew"; ew.style.zIndex = 20; ew.style.transform = "rotate(5.9deg)";
+          ew.innerHTML = `<div class="s5-edge" id="s5-e${i}" style="box-shadow:0 0 30px 8px #fff, 0 0 120px 40px rgba(${f.glow},.85)"></div>`;
+          stage.appendChild(ew);
+          tl.fromTo("#s5-e" + i, { x: 1190, opacity: 1 }, { x: -320, opacity: 1, duration: 0.42, ease: "power2.inOut" }, t0 - 0.2);
+          tl.set("#s5-e" + i, { opacity: 0 }, t0 + 0.23);
+          gsap.set("#s5-e" + i, { opacity: 0 }); tl.set("#s5-e" + i, { opacity: 0 }, 0);
+        }
+      });
+      // in: arriving through the phone screen of shot 4. Out: the snow whites out into the conveyor.
+      tl.fromTo("#s5-p0", { scale: 1.5 }, { scale: 1, duration: 0.5, ease: "power3.out" }, 0);
+      tl.fromTo("#s5-white", { opacity: 0.7 }, { opacity: 0, duration: 0.35, ease: "power2.out" }, 0);
+      tl.to("#s5-white", { opacity: 1, duration: 0.3, ease: "power2.in" }, 10.68);
+      window.__timelines["s5"] = tl;
+    })();
+  </script>
+</template>

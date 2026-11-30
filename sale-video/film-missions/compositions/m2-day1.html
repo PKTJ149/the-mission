@@ -1,0 +1,46 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+
+  </style>
+  <!-- Scene 2 (8-13.6 s): storyboard frames 4-5 (Frame 1618877045-46). Voice (scene time): "แต่ถ้าเว็บคุณมีภารกิจ" 0.5 | "แค่เปิดเข้ามา ก็มีอะไรให้ทำ" 2.15 | "มีของให้รับ" about 4.0 -->
+  <div id="root" data-composition-id="m2" data-width="1080" data-height="1920">
+    <div class="scene-bg" data-layout-ignore></div>
+    <p class="ttl" id="m2-t" style="--y:80;--fs:65.5;">วันที่ 1</p>
+    <div class="fg" id="m2-ph" style="--x:75.919;--y:231;--w:278.955;--h:579;" data-layout-allow-overlap><img class="fill" src="assets/missions-v3/phone-home.png" alt="" style="" /></div>
+    <div class="fg" id="m2-card" style="--x:13;--y:389;--w:403;--h:100;" data-layout-allow-overlap><img class="fill" src="assets/missions-v3/card-day1.png" alt="" style="" /></div>
+    <div class="fg" id="m2-done" style="--x:13;--y:390;--w:403;--h:100;" data-layout-allow-overlap><img class="fill" src="assets/missions-v3/card-day1-done.png" alt="" style="" /></div>
+    <div class="cal" id="m2-w-d1" style="--x:37;--y:775" data-layout-allow-overlap><div class="c0"><img src="assets/missions-v3/calendar.svg" alt="" /><b>วันที่</b><i>1</i></div><div class="c1" id="m2-w-k1"><img src="assets/missions-v3/check.svg" alt="" /></div></div>
+    <div class="cal" id="m2-w-d2" style="--x:89;--y:775" data-layout-allow-overlap><div class="c0"><img src="assets/missions-v3/calendar.svg" alt="" /><b>วันที่</b><i>2</i></div><div class="c1" id="m2-w-k2"><img src="assets/missions-v3/check.svg" alt="" /></div></div>
+    <div class="cal" id="m2-w-d3" style="--x:141;--y:775" data-layout-allow-overlap><div class="c0"><img src="assets/missions-v3/calendar.svg" alt="" /><b>วันที่</b><i>3</i></div><div class="c1" id="m2-w-k3"><img src="assets/missions-v3/check.svg" alt="" /></div></div>
+    <div class="cal" id="m2-w-d4" style="--x:193;--y:775" data-layout-allow-overlap><div class="c0"><img src="assets/missions-v3/calendar.svg" alt="" /><b>วันที่</b><i>4</i></div><div class="c1" id="m2-w-k4"><img src="assets/missions-v3/check.svg" alt="" /></div></div>
+    <div class="cal" id="m2-w-d5" style="--x:245;--y:775" data-layout-allow-overlap><div class="c0"><img src="assets/missions-v3/calendar.svg" alt="" /><b>วันที่</b><i>5</i></div><div class="c1" id="m2-w-k5"><img src="assets/missions-v3/check.svg" alt="" /></div></div>
+    <div class="cal" id="m2-w-d6" style="--x:297;--y:775" data-layout-allow-overlap><div class="c0"><img src="assets/missions-v3/calendar.svg" alt="" /><b>วันที่</b><i>6</i></div><div class="c1" id="m2-w-k6"><img src="assets/missions-v3/check.svg" alt="" /></div></div>
+    <div class="cal" id="m2-w-d7" style="--x:349;--y:775" data-layout-allow-overlap><div class="c0"><img src="assets/missions-v3/calendar.svg" alt="" /><b>วันที่</b><i>7</i></div><div class="c1" id="m2-w-k7"><img src="assets/missions-v3/check.svg" alt="" /></div></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const hide = (sel) => { gsap.set(sel, { opacity: 0 }); tl.set(sel, { opacity: 0 }, 0); };
+      // a day chip turns into the orange tick
+      const tick = (p, d, t) => tl.fromTo(`#${p}-k${d}`, { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(3)" }, t);
+      // today's chip is drawn bigger in the storyboard (55 px instead of 43)
+      const big = (p, d, t, s) => tl.to(`#${p}-d${d}`, { scale: s, duration: 0.35, ease: "back.out(2)" }, t);
+      hide(["#m2-done", "#m2-card"]);
+      tl.fromTo("#m2-t", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2.2)" }, 0.1);
+      tl.fromTo("#m2-ph", { opacity: 0, y: 500 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 0.05);
+      big("m2-w", 1, 0.6, 1.28);
+      tl.to("#m2-w-d1", { y: -10, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: 3 }, 1.0);
+      // today's mission slides over the phone
+      tl.fromTo("#m2-card", { opacity: 1, x: 1000, rotation: 8 }, { opacity: 1, x: 0, rotation: 0, duration: 0.6, ease: "back.out(1.3)" }, 2.15);
+      tl.to("#m2-card", { scale: 0.96, duration: 0.1, ease: "power2.out", yoyo: true, repeat: 1 }, 3.6);
+      // done: the stamp lands
+      tl.fromTo("#m2-done", { opacity: 0, scale: 1.12 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power3.in" }, 3.95);
+      tl.to("#m2-card", { opacity: 0, duration: 0.1 }, 4.25);
+      tl.to("#m2-done", { x: 8, duration: 0.05, ease: "none", yoyo: true, repeat: 3 }, 4.25);
+      tick("m2-w", 1, 4.4);
+      big("m2-w", 1, 4.6, 1);
+      window.__timelines["m2"] = tl;
+    })();
+  </script>
+</template>

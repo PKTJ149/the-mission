@@ -1,0 +1,40 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #m9-week { top: 330px; }
+    #m9-ctaw { position: absolute; left: 140px; right: 140px; top: 1390px; height: 160px; }
+    #m9-cta { position: relative; overflow: hidden; height: 160px; border-radius: 999px; display: grid; place-items: center; font-size: 74px; font-weight: 700;
+      background: linear-gradient(90deg, #f76707, #ffa94d); box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.45), 0 30px 80px rgba(247, 103, 7, 0.7); }
+    #m9-shine { position: absolute; top: -20%; left: 0; width: 120px; height: 140%; background: rgba(255, 255, 255, 0.5); filter: blur(14px); }
+    #m9-sub { position: absolute; left: 0; right: 0; top: 1600px; text-align: center; font-size: 50px; font-weight: 600; color: #ffd8a8; }
+  </style>
+  <!-- Scene 9 (54-61 s): the ending. Laid over the SmartPLAY logo animation. Still: shot-07. -->
+  <div id="root" data-composition-id="m9" data-width="1080" data-height="1920">
+    <div class="week" id="m9-week"></div>
+    <div id="m9-ctaw"><div id="m9-cta">ติดต่อเปิดใช้งาน<div id="m9-shine" data-layout-ignore></div></div></div>
+    <p id="m9-sub">สนใจ ทักทีมงานได้เลย</p>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // seven day chips; "lit" = already done when the scene starts
+      function week(id, lit) { let h = ""; for (let d = 1; d <= 7; d++) h += `<div class="dayw" id="${id}-w${d}" data-layout-allow-overlap><div class="day">วัน<b>${d}</b></div><div class="day on${d <= lit ? " lit" : ""}" id="${id}-on${d}">วัน<b>${d}</b></div><div class="daynow" id="${id}-now${d}"></div></div>`; document.getElementById(id).innerHTML = h; }
+      const light = (id, d, t) => { tl.fromTo(`#${id}-on${d}`, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(3)" }, t); tl.to(`#${id}-now${d}`, { opacity: 0, duration: 0.2 }, t); };
+      const hide = (sel) => { gsap.set(sel, { opacity: 0 }); tl.set(sel, { opacity: 0 }, 0); };
+      // The logo animation (compositions/logo.html) plays underneath: logo built by 1.6, its line at 2.0.
+      // voice (starts 3.6): "สนใจ ทักทีมงานได้เลย"
+      week("m9-week", 7);
+      const days = [1, 2, 3, 4, 5, 6, 7].map((d) => "#m9-week-w" + d);
+      hide([...days, "#m9-ctaw", "#m9-sub", "#m9-shine"]);
+      // the week from the story, all seven days lit, becomes the sign-off
+      tl.fromTo(days, { opacity: 0, y: -80, scale: 0.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(2)", stagger: 0.07 }, 2.3);
+      tl.fromTo("#m9-ctaw", { opacity: 0, scale: 0.5, y: 60 }, { opacity: 1, scale: 1, y: 0, duration: 0.5, ease: "back.out(1.8)" }, 3.0);
+      tl.fromTo("#m9-sub", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 3.5);
+      tl.set("#m9-shine", { opacity: 1 }, 3.7);
+      tl.fromTo("#m9-shine", { x: -200, skewX: -22 }, { x: 900, skewX: -22, duration: 0.8, ease: "power2.inOut", repeat: 1, repeatDelay: 1.0 }, 3.7);
+      tl.to("#m9-ctaw", { scale: 1.05, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 3 }, 4.2);
+      tl.to(days, { y: -22, duration: 0.2, ease: "power2.out", yoyo: true, repeat: 1, stagger: 0.06 }, 4.6);
+      window.__timelines["m9"] = tl;
+    })();
+  </script>
+</template>

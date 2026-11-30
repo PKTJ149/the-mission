@@ -1,0 +1,85 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #000; overflow: hidden; }
+    .s1-band { position: absolute; inset: 0; }
+    .s1-bg { position: absolute; inset: 0; background-repeat: no-repeat; background-size: 1620px auto; }
+    #s1-b1 { clip-path: polygon(0 0, 100% 0, 100% 470px, 0 650px); }
+    #s1-b2 { clip-path: polygon(0 662px, 100% 482px, 100% 1330px, 0 1510px); }
+    #s1-b3 { clip-path: polygon(0 1522px, 100% 1342px, 100% 100%, 0 100%); }
+    #s1-b1 .s1-bg { background-position: -270px -1100px; }
+    #s1-b2 .s1-bg { background-position: -270px -560px; }
+    #s1-b3 .s1-bg { background-position: -270px 190px; }
+    #s1-shade { background: radial-gradient(90% 60% at 50% 50%, transparent 40%, rgba(0, 0, 0, 0.55) 100%), linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, transparent 22%, transparent 78%, rgba(0, 0, 0, 0.6) 100%); }
+    .s1-seamw { position: absolute; left: -10%; width: 120%; height: 12px; transform: rotate(-9.46deg); }
+    .s1-seam { width: 100%; height: 100%; background: #fff; box-shadow: 0 0 30px 6px rgba(255, 255, 255, 0.9), 0 0 120px 30px rgba(190, 140, 255, 0.7); }
+    #s1-hookw { position: absolute; left: 0; right: 0; top: 742px; text-align: center; transform: rotate(-9.46deg); }
+    #s1-plate { position: absolute; inset: -40px -200px -50px; background: radial-gradient(60% 70% at 50% 55%, rgba(8, 4, 24, 0.86) 0%, rgba(8, 4, 24, 0.6) 55%, transparent 100%); filter: blur(20px); }
+    #s1-small { position: relative; display: inline-block; padding: 10px 30px; border-radius: 999px; background: #fff; color: #17092e; font-size: 44px; font-weight: 700; }
+    #s1-big { position: relative; margin-top: 18px; font-size: 168px; font-weight: 700; line-height: 1.05; letter-spacing: -2px;
+      text-shadow: 0 6px 0 rgba(0, 0, 0, 0.35), 0 0 60px rgba(0, 0, 0, 0.9), 0 0 140px rgba(0, 0, 0, 0.8); }
+    #s1-big i { font-style: normal; color: #ffe066; }
+  </style>
+  <!-- Shot 1 (0-3 s; 1 s longer since draft 5 so the voice can start at 1.0): opens straight on game art. Three diagonal bands, each cutting through three themes;
+       in the last quarter second the colour drains, which hands over to the grey problem scene. -->
+  <div id="root" data-composition-id="s1" data-width="1080" data-height="1920">
+    <div class="full" id="s1-zoom">
+      <div class="s1-band" id="s1-b1"><div class="full" id="s1-m1">
+        <div class="s1-bg" id="s1-b1a" style="background-image: url(assets/games/11-cny-pouch/screen-2-grid.png)"></div>
+        <div class="s1-bg" id="s1-b1b" style="background-image: url(assets/games/13-valentine-heart/screen-2-grid.png)"></div>
+        <div class="s1-bg" id="s1-b1c" style="background-image: url(assets/games/07-santa-chest/screen-2-grid.png)"></div>
+      </div></div>
+      <div class="s1-band" id="s1-b2"><div class="full" id="s1-m2">
+        <div class="s1-bg" id="s1-b2a" style="background-image: url(assets/games/04-krathong/screen-2-grid.png)"></div>
+        <div class="s1-bg" id="s1-b2b" style="background-image: url(assets/games/05-songkran-bowl/screen-2-grid.png)"></div>
+        <div class="s1-bg" id="s1-b2c" style="background-image: url(assets/games/11-cny-pouch/screen-2-grid.png)"></div>
+      </div></div>
+      <div class="s1-band" id="s1-b3"><div class="full" id="s1-m3">
+        <div class="s1-bg" id="s1-b3a" style="background-image: url(assets/games/09-halloween-chest/screen-2-grid.png)"></div>
+        <div class="s1-bg" id="s1-b3b" style="background-image: url(assets/games/19-gold-cards/screen-2-grid.png)"></div>
+        <div class="s1-bg" id="s1-b3c" style="background-image: url(assets/games/04-krathong/screen-2-grid.png)"></div>
+      </div></div>
+      <div class="full" id="s1-shade"></div>
+      <div class="s1-seamw" style="top: 560px"><div class="s1-seam" id="s1-sa"></div></div>
+      <div class="s1-seamw" style="top: 1420px"><div class="s1-seam" id="s1-sb"></div></div>
+    </div>
+    <div id="s1-hookw" data-layout-allow-overflow>
+      <div id="s1-hook">
+        <div id="s1-plate"></div>
+        <div id="s1-small" data-layout-allow-overlap>มินิเกมบนเว็บคุณ</div>
+        <div id="s1-big">เปลี่ยนได้<br /><i>ขนาดนี้ไหม?</i></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // all three bands are on screen at frame 0 (the thumbnail) and settle from a slight overscale
+      tl.fromTo("#s1-m1", { x: 0, scale: 1.25 }, { x: 0, scale: 1, duration: 0.4, ease: "power4.out" }, 0);
+      tl.fromTo("#s1-m3", { x: 0, scale: 1.25 }, { x: 0, scale: 1, duration: 0.4, ease: "power4.out" }, 0);
+      tl.fromTo("#s1-m2", { scale: 1.25 }, { scale: 1, duration: 0.4, ease: "power3.out" }, 0);
+      tl.fromTo(["#s1-sa", "#s1-sb"], { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.3, ease: "power3.out", stagger: 0.06 }, 0.1);
+      // slow push the whole time
+      tl.fromTo("#s1-zoom", { scale: 1 }, { scale: 1.09, duration: 3, ease: "none" }, 0);
+      // speed cuts: each band jumps to its next theme with a small punch, the three bands out of step
+      const cut = (band, from, to, t) => {
+        tl.set(to, { opacity: 1 }, t).set(from, { opacity: 0 }, t);
+        tl.fromTo(band, { scale: 1.1 }, { scale: 1, duration: 0.28, ease: "power3.out" }, t);
+      };
+      gsap.set(["#s1-b1b", "#s1-b1c", "#s1-b2b", "#s1-b2c", "#s1-b3b", "#s1-b3c"], { opacity: 0 }); tl.set(["#s1-b1b", "#s1-b1c", "#s1-b2b", "#s1-b2c", "#s1-b3b", "#s1-b3c"], { opacity: 0 }, 0);
+      cut("#s1-m2", "#s1-b2a", "#s1-b2b", 1.0);
+      cut("#s1-m1", "#s1-b1a", "#s1-b1b", 1.12);
+      cut("#s1-m3", "#s1-b3a", "#s1-b3b", 1.24);
+      cut("#s1-m2", "#s1-b2b", "#s1-b2c", 1.9);
+      cut("#s1-m1", "#s1-b1b", "#s1-b1c", 2.02);
+      cut("#s1-m3", "#s1-b3b", "#s1-b3c", 2.14);
+      // the question
+      // the question is on screen from frame 0 (the thumbnail), and punches in
+      tl.fromTo("#s1-hook", { scale: 0.82, opacity: 1 }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.8)" }, 0);
+      tl.fromTo("#s1-big", { y: 30 }, { y: 0, duration: 0.45, ease: "power3.out" }, 0);
+      // colour drains out: hand-over to the grey scene
+      tl.fromTo("#s1-zoom", { filter: "grayscale(0) brightness(1)" }, { filter: "grayscale(1) brightness(0.35)", duration: 0.3, ease: "power2.in" }, 2.68);
+      tl.to("#s1-hook", { opacity: 0, scale: 0.92, duration: 0.2, ease: "power2.in" }, 2.78);
+      window.__timelines["s1"] = tl;
+    })();
+  </script>
+</template>

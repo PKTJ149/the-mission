@@ -11,6 +11,8 @@ export type MenuLink = {
   action?: boolean;
   // Our own addition: shown with the animated Minigames icon, its own row colour and a NEW badge
   featured?: boolean;
+  // Which featured look to use; the default is the Minigames one
+  featuredKind?: "missions";
 };
 
 // Second-level collapsible group inside "จัดการการเงิน" and "รายงาน"
@@ -113,6 +115,9 @@ export const MENU: MenuEntry[] = [
   // CHANGED (PK, 21-11-2026): now opens the new sale page with the video (/minigames-preview).
   // The older promo page still lives at /minigames.
   { ...link("Minigames", "/minigames-preview", "pi-cog"), featured: true },
+  // ADDED (PK, 22-11-2026): our own "ภารกิจ" item right under Minigames, highlighted in orange and white.
+  // It opens the missions sale page (/missions-preview). Not in the original LSM-SYSTEM menu.
+  { ...link("ภารกิจ", "/missions-preview", "pi-list"), featured: true, featuredKind: "missions" },
   {
     kind: "group",
     key: "affiliate",

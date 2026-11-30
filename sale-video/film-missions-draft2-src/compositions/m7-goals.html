@@ -1,0 +1,49 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .m7-pair { position: absolute; left: 60px; right: 60px; height: 250px; display: grid; grid-template-columns: 0.82fr 80px 1fr; align-items: center; }
+    .m7-goal { height: 100%; display: flex; flex-direction: column; justify-content: center; padding: 0 34px; border-radius: 36px; border: 3px solid rgba(255, 255, 255, 0.35); background: rgba(255, 255, 255, 0.1); }
+    .m7-goal small { font-size: 32px; font-weight: 600; color: #ffd8a8; }
+    .m7-goal b { font-size: 52px; font-weight: 700; line-height: 1.2; }
+    .m7-arrow { text-align: center; font-size: 64px; font-weight: 700; color: #ff8a3d; }
+    .m7-misw { height: 100%; }
+    .m7-mis { height: 100%; display: flex; align-items: center; gap: 24px; padding: 0 30px; border-radius: 36px; background: linear-gradient(150deg, #fff, #ffecd6); color: #3a1502; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5); }
+    .m7-mis i { flex: none; display: grid; place-items: center; width: 110px; height: 110px; border-radius: 28px; font-style: normal; font-size: 60px; font-weight: 700; color: #fff; }
+    .m7-mis span { font-size: 30px; font-weight: 600; color: #8a4a1f; }
+    .m7-mis span b { display: block; font-size: 48px; font-weight: 700; color: #3a1502; line-height: 1.2; }
+    #m7-foot { position: absolute; left: 0; right: 0; top: 1690px; text-align: center; font-size: 60px; font-weight: 700; }
+  </style>
+  <!-- Scene 7 (39-46.6 s): missions set for each marketing goal. Still: shot-05b. -->
+  <div id="root" data-composition-id="m7" data-width="1080" data-height="1920">
+    <div class="scene-bg" data-layout-ignore></div>
+    <h2 class="h2" style="top: 190px; font-size: 108px"><span id="m7-h1">ตั้งภารกิจได้</span><br /><span id="m7-h2"><em>ตามเป้าหมายของคุณ</em></span></h2>
+    <div class="m7-pair" style="top: 560px"><div class="m7-goal" id="m7-g1"><small>อยากให้</small><b>ลูกค้าฝากเพิ่ม</b></div><div class="m7-arrow" id="m7-a1">→</div><div class="m7-misw" id="m7-m1"><div class="m7-mis"><i style="background: linear-gradient(160deg,#ffd43b,#f59f00)">฿</i><span>ภารกิจ<b>ฝากสะสมครบยอด</b></span></div></div></div>
+    <div class="m7-pair" style="top: 840px"><div class="m7-goal" id="m7-g2"><small>อยากดัน</small><b>ค่ายเกมที่เลือก</b></div><div class="m7-arrow" id="m7-a2">→</div><div class="m7-misw" id="m7-m2"><div class="m7-mis"><i style="background: linear-gradient(160deg,#74c0fc,#1c7ed6)">▶</i><span>ภารกิจ<b>เล่นค่ายนี้ให้ครบเทิร์น</b></span></div></div></div>
+    <div class="m7-pair" style="top: 1120px"><div class="m7-goal" id="m7-g3"><small>อยากได้</small><b>ลูกค้าใหม่</b></div><div class="m7-arrow" id="m7-a3">→</div><div class="m7-misw" id="m7-m3"><div class="m7-mis"><i style="background: linear-gradient(160deg,#ff8787,#e03131)">♥</i><span>ภารกิจ<b>ชวนเพื่อนที่ฝากจริง</b></span></div></div></div>
+    <div class="m7-pair" style="top: 1400px"><div class="m7-goal" id="m7-g4"><small>อยากดึง</small><b>ลูกค้าเก่ากลับมา</b></div><div class="m7-arrow" id="m7-a4">→</div><div class="m7-misw" id="m7-m4"><div class="m7-mis"><i style="background: linear-gradient(160deg,#63e6be,#0ca678)">↺</i><span>ภารกิจ<b>ต้อนรับกลับ เฉพาะกลุ่ม</b></span></div></div></div>
+    <p id="m7-foot">ระบบเดียว <span class="hl">ตั้งได้ทุกแบบ</span></p>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // seven day chips; "lit" = already done when the scene starts
+      function week(id, lit) { let h = ""; for (let d = 1; d <= 7; d++) h += `<div class="dayw" id="${id}-w${d}" data-layout-allow-overlap><div class="day">วัน<b>${d}</b></div><div class="day on${d <= lit ? " lit" : ""}" id="${id}-on${d}">วัน<b>${d}</b></div><div class="daynow" id="${id}-now${d}"></div></div>`; document.getElementById(id).innerHTML = h; }
+      const light = (id, d, t) => { tl.fromTo(`#${id}-on${d}`, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(3)" }, t); tl.to(`#${id}-now${d}`, { opacity: 0, duration: 0.2 }, t); };
+      const hide = (sel) => { gsap.set(sel, { opacity: 0 }); tl.set(sel, { opacity: 0 }, 0); };
+      // voice (starts 0.4): "อยากให้ฝากเพิ่ม" 0.5, "อยากดันเกมไหน" 1.75, "หรืออยากได้ลูกค้าใหม่" 2.9, "เลือกภารกิจให้ตรงใจได้เลย" 4.3
+      // Outcomes only: a goal on the left, the mission that serves it on the right. No settings screen (manager's rule).
+      const all = [1, 2, 3, 4].flatMap((n) => ["#m7-g" + n, "#m7-a" + n, "#m7-m" + n]);
+      hide([...all, "#m7-h2", "#m7-foot"]);
+      tl.fromTo("#m7-h1", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.05);
+      tl.fromTo("#m7-h2", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.8)" }, 0.25);
+      [0.5, 1.75, 2.95, 3.95].forEach((t, i) => { const n = i + 1;
+        tl.fromTo("#m7-g" + n, { opacity: 0, x: -400 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, t);
+        tl.fromTo("#m7-a" + n, { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.25, ease: "power2.out" }, t + 0.25);
+        tl.fromTo("#m7-m" + n, { opacity: 0, x: 500, rotation: 6 }, { opacity: 1, x: 0, rotation: 0, duration: 0.45, ease: "back.out(1.5)" }, t + 0.35); });
+      // "pick the mission that fits": the four missions answer one after another
+      tl.to([1, 2, 3, 4].map((n) => "#m7-m" + n), { scale: 1.06, duration: 0.18, ease: "power2.out", yoyo: true, repeat: 1, stagger: 0.14 }, 5.0);
+      tl.fromTo("#m7-foot", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 5.1);
+      window.__timelines["m7"] = tl;
+    })();
+  </script>
+</template>

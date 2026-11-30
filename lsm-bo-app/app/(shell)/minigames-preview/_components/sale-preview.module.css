@@ -1,259 +1,477 @@
-/* One-screen sale page: everything must fit the content area of the LSM shell, no page scroll.
-   --shell-offset = space the shell takes above and below the content (top bar + paddings). */
+/* Minigames sale page, light liquid-glass version (PK, 23-11-2026). Same content and Figma layout:
+   soft pastel colour fields behind glass panels, one violet accent, no glow. The cards and the contact
+   button are real refracting glass from liquid-glass-js; labels, chips and play buttons are CSS glass.
+   Fluid layout (PK, 23-11-2026: fit every desktop screen). The board fills the space the shell leaves.
+   Layout B (PK's choice, 23-11-2026): heading and the eight cards on the left, the phone on the far right.
+   Sizes are Figma px times a unit: --h for the heading (from the left column) and for the phone's margin
+   (from the board), --s for the cards (from the space left under the heading, so they never overflow it). */
 .page {
-  --plum: #24123f;
-  --plum-2: #2f1a52;
-  --gold: #f5b83d;
-  --ink: #ffffff;
-  --muted: rgba(255, 255, 255, 0.68);
   /* Measured: top bar 72 px + bottom margin/padding 24 px, plus a little air */
   --shell-offset: 100px;
-  --pad-y: clamp(20px, 3.2vh, 40px);
-  --page-h: max(540px, min(calc(100dvh - var(--shell-offset)), 880px));
-  /* The phone screen takes the full page height minus padding and its caption */
-  --screen-h: calc(var(--page-h) - 2 * var(--pad-y) - 26px);
-
-  font-family: var(--mg-font), sans-serif;
-  color: var(--ink);
-  background: var(--plum);
-  border-radius: 20px;
+  /* the whole screen height under the shell (PK, 23-11-2026: grow with the screen); on very short
+     screens it stops at 420 px and the page scrolls */
+  --page-h: max(420px, calc(100dvh - var(--shell-offset)));
+  --ink: #18152a;
+  --muted: #5b5672;
+  --line: #ebe8f2;
+  --violet: #6d28d9;
+  --violet-dark: #5b21b6;
+  font-family: var(--sale-font), var(--mg-font), sans-serif;
   height: var(--page-h);
-  padding: var(--pad-y) clamp(24px, 3vw, 48px);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: clamp(24px, 3vw, 56px);
-  overflow: hidden;
+  place-items: start center;
 }
 
-/* Left column: copy */
-.copy {
-  min-width: 0;
+.board {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  /* heading and cards on the left, the phone on the far right */
+  grid-template-columns: minmax(0, 1fr) auto;
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  background: #f7f6fb;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: size;
+  /* one Figma px for the heading: the Figma board was 1175 x 816 */
+  --h: min(100cqw / 1175, 100cqh / 816);
+  /* the glass recipe, used by every panel on the page */
+  --glass-bg: linear-gradient(150deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.38));
+  --glass-blur: blur(18px) saturate(170%);
+  --glass-edge: rgba(255, 255, 255, 0.85);
+  --glass-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.35),
+    0 10px 30px rgba(40, 24, 90, 0.1),
+    0 1px 2px rgba(40, 24, 90, 0.06);
+}
+
+/* Pastel colour fields behind the glass, as plain radial gradients: liquid-glass-js takes its snapshot
+   with html2canvas, which cannot draw CSS blur filters but does draw gradients. They stay still because
+   the glass bends a still snapshot of the page. */
+.aurora {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(42% 60% at 12% 8%, rgba(196, 170, 255, 0.85), rgba(196, 170, 255, 0) 70%),
+    radial-gradient(38% 55% at 92% 6%, rgba(165, 230, 244, 0.85), rgba(165, 230, 244, 0) 70%),
+    radial-gradient(45% 55% at 48% 104%, rgba(255, 196, 222, 0.8), rgba(255, 196, 222, 0) 70%),
+    radial-gradient(30% 45% at 88% 96%, rgba(255, 220, 178, 0.8), rgba(255, 220, 178, 0) 70%),
+    radial-gradient(30% 40% at 6% 92%, rgba(186, 230, 210, 0.7), rgba(186, 230, 210, 0) 70%);
+}
+
+/* ---- heading: text, with the contact button under it (the left column is too narrow to put it beside) ---- */
+.head {
+  position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: clamp(12px, 2vh, 24px);
-}
-
-.logoPill {
-  display: inline-flex;
-  padding: 8px 16px;
-  border-radius: 999px;
-  background: #fff;
-  margin-bottom: clamp(10px, 1.8vh, 20px);
+  align-items: flex-start;
+  gap: calc(var(--h) * 16);
+  padding: calc(var(--h) * 30) calc(var(--h) * 32) 0 calc(var(--h) * 30);
+  color: var(--ink);
 }
 
 .logo {
   display: block;
-  height: clamp(22px, 3.4vh, 30px);
+  height: calc(var(--h) * 34);
   width: auto;
+  /* PK, 24-11-2026: the eyebrow and the text sit a little lower, under the logo */
+  margin-bottom: calc(var(--h) * 40);
+}
+
+/* the eyebrow badge over the title: white liquid glass - a frosted white pill that blurs the colour fields behind
+   it, a bright rim and top edge, and a soft shadow (PK, 24-11-2026) */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--h) * 8);
+  margin-bottom: calc(var(--h) * 14);
+  padding: calc(var(--h) * 6) calc(var(--h) * 16) calc(var(--h) * 6) calc(var(--h) * 10);
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.5) 100%);
+  -webkit-backdrop-filter: blur(calc(var(--h) * 12)) saturate(170%);
+  backdrop-filter: blur(calc(var(--h) * 12)) saturate(170%);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 -1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 calc(var(--h) * -6) calc(var(--h) * 12) calc(var(--h) * -6) rgba(167, 139, 250, 0.25),
+    0 calc(var(--h) * 4) calc(var(--h) * 14) rgba(76, 29, 149, 0.12);
+  color: #4c1d95;
+  font-size: calc(var(--h) * 15);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.eyebrowIcon {
+  flex: none;
+  width: calc(var(--h) * 22);
+  height: calc(var(--h) * 22);
+  filter: drop-shadow(0 1px 1px rgba(76, 29, 149, 0.3));
 }
 
 .title {
   margin: 0;
-  font-size: clamp(28px, 4.6vh, 48px);
-  line-height: 1.2;
+  font-size: calc(var(--h) * 47.65);
+  line-height: 1.25;
   font-weight: 700;
+  letter-spacing: -0.005em;
 }
 
-.gold {
-  color: var(--gold);
+.subtitle {
+  margin: calc(var(--h) * 2) 0 0;
+  font-size: calc(var(--h) * 37.17);
+  line-height: 1.3;
+  font-weight: 700;
+  /* the Figma pink-to-cyan, deepened so it reads on white */
+  background: linear-gradient(90deg, #c026d3 33%, #0891b2 68%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .lead {
-  margin: clamp(6px, 1.2vh, 14px) 0 0;
-  font-size: clamp(14px, 2vh, 18px);
+  margin: calc(var(--h) * 8) 0 0;
+  font-size: calc(var(--h) * 19.73);
+  line-height: 1.4;
+  font-weight: 500;
   color: var(--muted);
 }
 
-.sectionTitle {
-  margin: 0 0 10px;
-  font-size: clamp(15px, 2vh, 18px);
-  font-weight: 600;
+/* the support icon in the contact badge */
+.contactIcon {
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
 }
 
-/* Heading row of "ระบบทำอะไรได้" with the มินิเกม | ภารกิจ switch */
-.capHead {
+/* the liquid-glass-js canvas sits here, behind the panel's content */
+.glassLayer {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* ---- stage: the eight cards under the heading ----
+   Natural size (Figma px): four 191-wide columns with 18 between them, two label + card rows = 818 x 506. */
+.stage {
+  min-height: 0;
+  padding: calc(var(--h) * 14) calc(var(--h) * 24) calc(var(--h) * 22);
+  container-type: size;
+  --s: min(100cqh / 506, 100cqw / 818);
+}
+
+.stageRow {
+  height: 100%;
   display: flex;
   align-items: center;
-  gap: 14px;
-  margin-bottom: 10px;
+  justify-content: space-evenly;
 }
 
-.capHead .sectionTitle {
-  margin: 0;
-}
-
-.tabs {
-  display: inline-flex;
-  padding: 3px;
-  border-radius: 999px;
-  background: var(--plum-2);
-}
-
-.tab,
-.tabActive {
-  padding: 4px 14px;
-  border: 0;
-  border-radius: 999px;
-  font: inherit;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 160ms ease, color 160ms ease;
-}
-
-.tab {
-  background: transparent;
-  color: var(--muted);
-}
-
-.tab:hover {
-  color: var(--ink);
-}
-
-.tabActive {
-  background: var(--gold);
-  color: var(--plum);
-}
-
-.tab:focus-visible,
-.tabActive:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 2px;
-}
-
-/* "ระบบทำอะไรได้": three goals, one line each, no boxes so the page breathes */
-.goals {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+/* 4 x 2: label + card in each cell; a label with two cards spans two columns */
+.group {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(16px, 2vw, 28px);
+  grid-template-columns: repeat(4, calc(var(--s) * 191));
+  column-gap: calc(var(--s) * 18);
+  row-gap: calc(var(--s) * 26);
 }
 
-.goal {
+.slot {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding-left: 14px;
-  border-left: 2px solid rgba(245, 184, 61, 0.35);
+  gap: calc(var(--s) * 12);
 }
 
-.goal strong {
-  margin-top: 6px;
-  font-size: clamp(15px, 2vh, 18px);
-  font-weight: 600;
+.slotWide {
+  grid-column: span 2;
 }
 
-.goal small {
-  font-size: 13px;
-  line-height: 1.45;
-  color: var(--muted);
+.slotCards {
+  display: flex;
+  gap: calc(var(--s) * 18);
 }
 
-.icon {
-  flex: none;
+/* ---- left column: heading on top, the cards under it ---- */
+.leftCol {
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  container-type: size;
+  /* the heading's unit follows this column, which is narrower than the board */
+  --h: min(100cqw / 920, 100cqh / 760);
+}
+
+.phoneCol {
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  color: var(--gold);
-  background: rgba(245, 184, 61, 0.12);
+  padding: calc(var(--h) * 18) calc(var(--h) * 22) calc(var(--h) * 18) 0;
 }
 
-/* "ลองเล่นเอง": three playable demo cards */
-.tryTitle {
-  margin: 0 0 10px;
-  font-size: clamp(15px, 2vh, 18px);
-  font-weight: 600;
-}
-
-.tryTitle span {
-  margin-left: 6px;
-  font-size: 13px;
-  font-weight: 400;
-  color: var(--muted);
-}
-
-.tryRow {
+.label {
+  height: calc(var(--s) * 28);
+  padding: 0 calc(var(--s) * 12);
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
+  place-items: center;
+  border-radius: 999px;
+  border: 1px solid var(--glass-edge);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+  color: #3b1a7a;
+  font-size: calc(var(--s) * 16.92);
+  /* PK, 24-11-2026: medium */
+  font-weight: 500;
+  white-space: nowrap;
 }
 
-/* Picture cards: the cover fills the card, name and play chip sit on top of it */
-.tryCard {
+/* ---- cards ---- */
+/* a glass card; the art sits inside it on its soft tint, like a picture behind glass */
+.card {
   position: relative;
-  display: block;
-  height: clamp(96px, 17vh, 160px);
+  flex: none;
+  width: calc(var(--s) * 191);
+  height: calc(var(--s) * 202);
   padding: 0;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 14px;
-  background: var(--plum-2);
-  color: var(--ink);
+  isolation: isolate;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: calc(var(--s) * 28);
+  background: rgba(255, 255, 255, 0.12);
+  /* PK, 24-11-2026: lifted off the page - a tight contact shadow, a soft middle one and a long faint one */
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.35),
+    0 1px 2px rgba(40, 24, 90, 0.12),
+    0 calc(var(--s) * 6) calc(var(--s) * 12) rgba(40, 24, 90, 0.12),
+    0 calc(var(--s) * 20) calc(var(--s) * 36) calc(var(--s) * -8) rgba(60, 30, 130, 0.3);
   font: inherit;
-  text-align: left;
+  color: inherit;
+}
+
+.art {
+  position: absolute;
+  inset: calc(var(--s) * 8);
+  width: calc(100% - var(--s) * 16);
+  height: calc(100% - var(--s) * 16);
+  display: block;
+  border-radius: calc(var(--s) * 22);
+  background: var(--tint);
+}
+
+/* ---- the spotlight glow (PK, 24-11-2026) ----
+   sale-preview.tsx tells each card where the pointer is, in the card's own px (--x, --y), and the stage how far
+   across the cards it is (--xp, 0 - 1), which sets the colour. Far from the pointer, nothing. */
+.stage {
+  --xp: 0.5;
+}
+
+.card {
+  /* PK, 24-11-2026: green on the left, red in the middle, sky blue on the right. The hue runs 130 (green) down
+     through yellow and orange to 0 (red) over the left half, then on down through pink and purple to -160, which
+     is 200 (sky blue), by 90 % of the way across (the last cards end before the stage edge). */
+  --hue: calc(130 - 260 * min(var(--xp), 0.5) - 400 * min(max(var(--xp) - 0.5, 0), 0.4));
+  --spot-at: calc(var(--x, -9999) * 1px) calc(var(--y, -9999) * 1px);
+  /* a faint wash of that colour inside the glass, under the art */
+  background-image: radial-gradient(calc(var(--s) * 220) circle at var(--spot-at), hsl(var(--hue) 100% 70% / 0.16), transparent 70%);
+}
+
+/* the lit border: two soft spots (the colour, and white at the middle) shown only in a 2 px ring */
+.spot {
+  position: absolute;
+  inset: -1px;
+  z-index: 2;
+  padding: 2px;
+  border-radius: inherit;
+  background:
+    radial-gradient(calc(var(--s) * 95) circle at var(--spot-at), hsl(0 0% 100% / 0.95), transparent 100%),
+    radial-gradient(calc(var(--s) * 150) circle at var(--spot-at), hsl(var(--hue) 100% 62%), transparent 100%);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+/* the soft glow that spills outside the card near the pointer */
+.spotGlow {
+  position: absolute;
+  inset: -2px;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(calc(var(--s) * 130) circle at var(--spot-at), hsl(var(--hue) 100% 64% / 0.55), transparent 100%);
+  filter: blur(calc(var(--s) * 12));
+  pointer-events: none;
+}
+
+/* light sheen across the top of the glass, over the art */
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(170deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 32%);
+  pointer-events: none;
+}
+
+/* game name, a small white chip at the top of the card (where the Figma card has its title) */
+.name {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--s) * 10);
+  translate: -50% 0;
+  max-width: 88%;
+  padding: calc(var(--s) * 3) calc(var(--s) * 12);
+  z-index: 1;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(calc(var(--s) * 10)) saturate(160%);
+  color: var(--ink);
+  font-size: calc(var(--s) * 13.5);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 4px rgba(24, 21, 42, 0.12);
+}
+
+/* the three wheel cards open a game */
+.playable {
   cursor: pointer;
-  transition: border-color 160ms ease, transform 160ms ease;
+  transition: transform 200ms ease, box-shadow 200ms ease;
 }
 
-.tryCard:hover {
-  border-color: var(--gold);
-  transform: translateY(-2px);
+.playable:hover {
+  transform: translateY(calc(var(--s) * -5));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.35),
+    0 1px 2px rgba(40, 24, 90, 0.1),
+    0 calc(var(--s) * 10) calc(var(--s) * 18) rgba(40, 24, 90, 0.14),
+    0 calc(var(--s) * 30) calc(var(--s) * 46) calc(var(--s) * -10) rgba(60, 30, 130, 0.36);
 }
 
-.tryCard:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 2px;
+.play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -42%;
+  width: calc(var(--s) * 46);
+  height: calc(var(--s) * 46);
+  display: grid;
+  place-items: center;
+  z-index: 1;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  /* more opaque than the other glass so the play icon stays clear on busy art */
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(calc(var(--s) * 10)) saturate(170%);
+  color: var(--violet);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 calc(var(--s) * 4) calc(var(--s) * 12) rgba(24, 21, 42, 0.22);
+  transition: background 200ms ease, color 200ms ease;
 }
 
-.tryCover {
+.play svg {
+  width: 46%;
+  height: 46%;
+  margin-left: 8%;
+}
+
+.playable:hover .play {
+  background: var(--violet);
+  color: #fff;
+}
+
+.playable:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .playable,
+  .playable:hover {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* ---- the film in an iPhone, Figma "Device 14PM", 263 x 539 ----
+   Screen 240.3 x 522.1 at 11.3, 8 inside the device; Dynamic Island 70.2 x 21.1 at 96.6, 17.6. */
+/* The phone is always as tall as the page, minus a little margin (PK, 23-11-2026: layout B).
+   100cqh is the board's height; --h here is the board's heading unit. */
+.phone {
+  position: relative;
+  flex: none;
+  --phone-h: calc(100cqh - var(--h) * 36);
+  height: var(--phone-h);
+  width: calc(var(--phone-h) * 263.35 / 539);
+  /* one Figma px of the phone; the film's controls and edge bands are sized in it */
+  --px: calc(var(--phone-h) / 539);
+  border-radius: calc(var(--px) * 42);
+  background: #0e0e12;
+  box-shadow:
+    inset 0 0 0 calc(var(--px) * 1.2) #8d8a84,
+    inset 0 0 0 calc(var(--px) * 3) #c9c6bf,
+    inset 0 0 0 calc(var(--px) * 3.6) #2b2a28,
+    0 calc(var(--px) * 18) calc(var(--px) * 40) rgba(24, 21, 42, 0.22),
+    0 calc(var(--px) * 4) calc(var(--px) * 10) rgba(24, 21, 42, 0.12);
+}
+
+.screen {
+  position: absolute;
+  left: calc(11.34 / 263.35 * 100%);
+  top: calc(7.96 / 539 * 100%);
+  width: calc(240.29 / 263.35 * 100%);
+  height: calc(522.09 / 539 * 100%);
+  overflow: hidden;
+  border-radius: calc(var(--px) * 31);
+  background: #000;
+}
+
+.island {
+  position: absolute;
+  z-index: 2;
+  left: calc(96.56 / 263.35 * 100%);
+  top: calc(17.56 / 539 * 100%);
+  width: calc(70.23 / 263.35 * 100%);
+  height: calc(21.07 / 539 * 100%);
+  border-radius: 999px;
+  background: #000;
+}
+
+/* The film is 9:16 and this screen is taller (about 9:19.5). Nothing may be cut off (PK, 22-11-2026), so the whole film is shown
+   and the band left above and below it is painted with the film's own edge colours (see SaleVideo). */
+.edge {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  /* band height = (screen height - film height) / 2, plus a little tucked under the film so no gap shows */
+  height: calc((100% - var(--px) * 240.29 * 16 / 9) / 2 + 1px);
+}
+
+.edgeTop {
+  top: 0;
+}
+
+.edgeBottom {
+  bottom: 0;
+}
+
+.still {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center 62%;
-}
-
-.tryLabel {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  padding: 22px 10px 8px;
-  background: linear-gradient(transparent, rgba(12, 6, 28, 0.92) 60%);
-}
-
-.tryLabel strong {
-  display: block;
-  font-size: clamp(13px, 1.8vh, 16px);
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.tryPlay {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  padding: 2px 10px;
-  border-radius: 999px;
-  background: var(--gold);
-  color: var(--plum);
-  font-size: 12px;
-  font-weight: 700;
-}
-
-/* Missions card has no game art: a drawn cover in the mission colour instead */
-.tryCoverMission {
-  display: grid;
-  place-items: center;
-  padding-bottom: 22px;
-  background: linear-gradient(160deg, #3a6fd8, #1d2f7a);
-  color: #fff;
+  object-fit: contain;
 }
 
 /* The live missions page inside the phone pop-up */
@@ -265,249 +483,76 @@
   background: #fff;
 }
 
-.tryLabel strong {
-  display: block;
-  font-size: clamp(14px, 1.9vh, 17px);
-  font-weight: 600;
-}
-
-.tryPlay {
-  display: inline-block;
-  margin-top: 6px;
-  padding: 3px 12px;
-  border-radius: 999px;
-  background: rgba(245, 184, 61, 0.14);
-  color: var(--gold);
-  font-size: 13px;
-  font-weight: 600;
-}
-
-/* Game pop-up */
-.dialogBackdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 2000;
-  display: grid;
-  place-items: center;
-  padding: 16px;
-  background: rgba(8, 5, 30, 0.72);
-}
-
-.playWrap {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-}
-
-.playHead {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-  color: #fff;
-}
-
-/* Pop-up heading: "ทดลองเล่น" with the game name underneath */
-.playTitle {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.playTitle strong {
-  font-size: 20px;
-  font-weight: 700;
-  color: var(--gold);
-}
-
-.playTitle span {
-  font-size: 12px;
-  color: rgba(255, 255, 255, 0.72);
-}
-
-/* Phone: as tall as the window allows, never taller than 760 px */
-.playPhone {
-  --phone-h: min(760px, calc(100dvh - 90px));
-  position: relative;
-  height: var(--phone-h);
-  width: calc(var(--phone-h) * 1075 / 2180);
-  border-radius: 34px;
-  border: 8px solid #0d0718;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16), 0 30px 60px rgba(0, 0, 0, 0.55);
-  overflow: hidden;
-  background: #000;
-}
-
-.dialogClose {
-  margin-left: auto;
-  width: 36px;
-  height: 36px;
-  border: 0;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--ink);
-  font-size: 15px;
-  cursor: pointer;
-}
-
-.dialogClose:hover {
-  background: rgba(255, 255, 255, 0.16);
-}
-
-
-
+/* The game pop-up's styles are in game-dialog.module.css */
 /* Call to action */
-.ctaRow {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-}
-
-.cta {
+/* Pause / sound buttons over the video, bottom right of the screen */
+/* "สนใจติดต่อฝ่ายบริการลูกค้า": a plain badge on the film, bottom left, on the same line and at the same height
+   as the video buttons, in their dark glass (PK, 24-11-2026) */
+.videoBadge {
+  position: absolute;
+  z-index: 3;
+  left: calc(var(--px) * 10);
+  bottom: calc(var(--px) * 12);
+  height: max(26px, calc(var(--px) * 30));
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 0 28px;
-  height: clamp(46px, 6.4vh, 56px);
+  gap: 0.3em;
+  padding: 0 0.75em 0 0.6em;
   border-radius: 999px;
-  background: var(--gold);
-  color: #24123f;
-  font-size: clamp(16px, 2.2vh, 19px);
-  font-weight: 700;
-  text-decoration: none;
-  transition: transform 160ms ease, background 160ms ease;
-}
-
-.cta:hover {
-  background: #ffc857;
-  transform: translateY(-1px);
-}
-
-.qr {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.qr strong {
-  display: block;
-  font-size: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(10, 6, 24, 0.55);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  font-size: max(9px, calc(var(--px) * 9.3));
   font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  isolation: isolate;
 }
 
-.qr small {
-  display: block;
-  font-size: 12px;
-  color: var(--muted);
-}
-
-.qrCode {
-  width: clamp(56px, 8.4vh, 76px);
-  height: clamp(56px, 8.4vh, 76px);
-  border-radius: 8px;
-}
-
-/* Right column: vertical video in a phone frame, as tall as the page allows */
-.phone {
-  margin: 0;
-  height: 100%;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-}
-
-/* Phone mockup. The device is as tall as the page allows; the screen inside stays 9:16. */
-.device {
-  --bezel: 11px;
-  position: relative;
-  flex: none;
-  height: var(--screen-h);
-  width: calc((var(--screen-h) - 2 * var(--bezel)) * 9 / 16 + 2 * var(--bezel));
-  padding: var(--bezel);
-  border-radius: 48px;
-  background: #0b0712;
-  /* metal rim, then a soft drop shadow */
-  box-shadow:
-    0 0 0 2px #4a3d5e,
-    0 0 0 3px #1a1224,
-    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
-    0 28px 56px rgba(0, 0, 0, 0.5);
-}
-
-/* Side buttons: volume on the left, power on the right */
-.device::before,
-.device::after {
+/* a band of light that sweeps across the badge every few seconds (PK, 24-11-2026) */
+.videoBadge::after {
   content: "";
   position: absolute;
-  width: 4px;
-  border-radius: 2px;
-  background: #3a2f4b;
+  top: 0;
+  bottom: 0;
+  left: -60%;
+  width: 45%;
+  background: linear-gradient(105deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.5) 50%, rgba(255, 255, 255, 0) 100%);
+  transform: translateX(0) skewX(-18deg);
+  pointer-events: none;
+  animation: badge-shine 3.5s cubic-bezier(0.65, 0, 0.35, 1) infinite;
 }
 
-.device::before {
-  left: -6px;
-  top: 18%;
-  height: 12%;
-  box-shadow: 0 calc(var(--screen-h) * 0.15) 0 #3a2f4b;
+@keyframes badge-shine {
+  0% {
+    transform: translateX(0) skewX(-18deg);
+  }
+  24%,
+  100% {
+    transform: translateX(380%) skewX(-18deg);
+  }
 }
 
-.device::after {
-  right: -6px;
-  top: 24%;
-  height: 16%;
+@media (prefers-reduced-motion: reduce) {
+  .videoBadge::after {
+    animation: none;
+    opacity: 0;
+  }
 }
 
-.island {
-  position: absolute;
-  z-index: 2;
-  top: calc(var(--bezel) + 10px);
-  left: 50%;
-  translate: -50% 0;
-  width: 30%;
-  height: 24px;
-  border-radius: 999px;
-  background: #000;
-}
-
-.screen {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  border-radius: 38px;
-  overflow: hidden;
-  background: #000;
-}
-
-.still {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: opacity 400ms ease;
-}
-
-.note {
-  font-size: 12px;
-  color: var(--muted);
-}
-
-/* Pause / sound buttons over the video, bottom right of the screen */
 .videoControls {
   position: absolute;
   z-index: 3;
-  right: 14px;
-  bottom: 16px;
+  right: calc(var(--px) * 10);
+  bottom: calc(var(--px) * 12);
   display: flex;
-  gap: 8px;
+  gap: calc(var(--px) * 6);
 }
 
 .videoBtn {
-  width: 40px;
-  height: 40px;
+  width: max(26px, calc(var(--px) * 30));
+  height: max(26px, calc(var(--px) * 30));
   display: grid;
   place-items: center;
   padding: 0;
@@ -530,6 +575,6 @@
 }
 
 .videoBtn svg {
-  width: 18px;
-  height: 18px;
+  width: 55%;
+  height: 55%;
 }

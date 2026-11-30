@@ -9,6 +9,8 @@ import { useMounted } from "@/lib/use-mounted";
 import { MENU, openGroupFor, type MenuGroup, type MenuLink, type MenuSubGroup } from "@/lib/menu";
 import { toggleStyleClass } from "@/lib/primevue/dom";
 import { featuredActiveClass, featuredRowClass, MinigamesBadge, MinigamesIcon } from "./minigames-icon";
+import { missionsActiveClass, missionsRowClass, MissionsBadge, MissionsIcon } from "./missions-icon";
+import { FeaturedCard } from "./featured-card";
 
 // layouts/Sidebar (data-v-6494a8d6) + layouts/MenuItem (data-v-193bc688).
 const S = { "data-v-6494a8d6": "" };
@@ -54,14 +56,31 @@ type ItemProps = {
   passIsActive?: boolean;
 };
 
+// Puts the featured links that sit next to each other in the menu into one list, so they can share a card
+function groupFeatured(menu: typeof MENU) {
+  const out: (MenuLink[] | (typeof MENU)[number])[] = [];
+  for (const entry of menu) {
+    const last = out[out.length - 1];
+    if (entry.kind !== "group" && entry.featured) {
+      if (Array.isArray(last)) last.push(entry);
+      else out.push([entry]);
+    } else out.push(entry);
+  }
+  return out;
+}
+
 function MenuItem({ item, pathname, collapsed, passIsActive }: ItemProps) {
   // MenuItem.active: the current path starts with the item's route (so parents of sub-pages light up too)
   const active = trimSlash(pathname).startsWith(trimSlash(item.route));
   const exact = trimSlash(pathname) === trimSlash(item.route);
   const router = useRouter();
   // nuxt-link adds its router classes between the static and the active classes
+  // Our two featured rows: Minigames (purple) and ภารกิจ (orange and white)
+  const missions = item.featuredKind === "missions";
+  const rowClass = missions ? missionsRowClass : featuredRowClass;
+  const rowActiveClass = missions ? missionsActiveClass : featuredActiveClass;
   const linkClass = item.featured
-    ? `${FEATURED_CLASS} ${featuredRowClass}${active ? ` ${featuredActiveClass}` : ""}`
+    ? `${FEATURED_CLASS} ${rowClass}${active ? ` ${rowActiveClass}` : ""}`
     : active
       ? `${ITEM_CLASS}${exact ? " nuxt-link-exact-active" : ""} nuxt-link-active ${ITEM_ACTIVE_CLASS}`
       : ITEM_CLASS;
@@ -71,11 +90,11 @@ function MenuItem({ item, pathname, collapsed, passIsActive }: ItemProps) {
 
   const content = item.featured ? (
     <>
-      <MinigamesIcon />
+      {missions ? <MissionsIcon /> : <MinigamesIcon />}
       <span {...M} className="font-medium">
         {item.title}
       </span>
-      <MinigamesBadge />
+      {missions ? <MissionsBadge /> : <MinigamesBadge />}
     </>
   ) : (
     <>
@@ -86,7 +105,7 @@ function MenuItem({ item, pathname, collapsed, passIsActive }: ItemProps) {
     </>
   );
   // The featured row has its own background, so it skips the green hover/active classes
-  const actionClass = item.featured ? `${FEATURED_CLASS} ${featuredRowClass}` : active ? `${ITEM_CLASS} ${ITEM_ACTIVE_CLASS}` : ITEM_CLASS;
+  const actionClass = item.featured ? `${FEATURED_CLASS} ${rowClass}` : active ? `${ITEM_CLASS} ${ITEM_ACTIVE_CLASS}` : ITEM_CLASS;
 
   return (
     <li {...M} {...S} {...(passIsActive && collapsed ? { isactive: "true" } : {})}>
@@ -217,8 +236,15 @@ export function Sidebar({ merchantName, collapsed }: SidebarProps) {
                 {/* The original nests <li> directly in <li>. HTML parsing would "fix" that in
                     server-rendered markup, so the menu is rendered in the browser only. */}
                 {mounted &&
-                  MENU.map((entry) =>
-                    entry.kind === "group" ? (
+                  groupFeatured(MENU).map((entry) =>
+                    Array.isArray(entry) ? (
+                      // our featured rows (Minigames, ภารกิจ) sit together on one chrome-and-glass card
+                      <FeaturedCard {...S} key="featured">
+                        {entry.map((item) => (
+                          <MenuItem key={item.route} item={item} pathname={pathname} collapsed={collapsed} />
+                        ))}
+                      </FeaturedCard>
+                    ) : entry.kind === "group" ? (
                       <Group
                         key={entry.key}
                         group={entry}

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>Prototype: PK's neon wheel, spinning</title>
+<!-- PK's wheel image (22-11-2026). Its black background is dropped with a circular mask; ?p=0…1 is how far the spin has gone. -->
+<style>
+  @font-face { font-family: "Plex Thai"; font-weight: 700; src: url("../../film/assets/fonts/IBMPlexSansThai-Bold.ttf"); }
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1080px; height: 1920px; overflow: hidden; font-family: "Plex Thai", sans-serif; color: #fff;
+    background: radial-gradient(70% 45% at 50% 62%, #3b1d9a 0%, #170a52 40%, #07041f 75%, #020108 100%); }
+  .word { position: absolute; left: 0; right: 0; top: 210px; text-align: center; font-size: 290px; font-weight: 700; letter-spacing: -4px; color: #e6dcff; text-shadow: 0 0 80px rgba(160,110,255,.9); }
+  .wheel { position: absolute; left: -210px; top: 560px; width: 1500px; height: 1500px; border-radius: 50%;
+    background: url("../../film/assets/hero/wheel-neon.webp") center / 100% 100% no-repeat;
+    -webkit-mask: radial-gradient(circle closest-side, #000 91%, transparent 93%); mask: radial-gradient(circle closest-side, #000 91%, transparent 93%); }
+  .halo { position: absolute; left: -330px; top: 440px; width: 1740px; height: 1740px; border-radius: 50%; background: radial-gradient(closest-side, transparent 72%, rgba(150,110,255,.55) 80%, transparent 100%); filter: blur(20px); }
+  .pin { position: absolute; left: 480px; top: 520px; width: 120px; height: 150px; background: linear-gradient(180deg, #fff3c4, #f0a52a); clip-path: polygon(0 0, 100% 0, 50% 100%); filter: drop-shadow(0 0 30px #ffb42e); }
+  .spark { position: absolute; width: 16px; height: 70px; border-radius: 10px; background: #ffd76a; box-shadow: 0 0 24px #ffb42e; }
+</style>
+</head>
+<body>
+  <p class="word">วงล้อ</p>
+  <div class="halo"></div>
+  <div id="ghosts"></div>
+  <div class="wheel" id="wheel"></div>
+  <div id="sparks"></div>
+  <div class="pin"></div>
+<script>
+  const p = Math.max(0, Math.min(1, +(new URLSearchParams(location.search).get("p") ?? 0.5)));
+  // fast at the start, easing to a stop on the 1500 segment (which is at the top of the picture at 0 degrees)
+  const ease = (x) => 1 - Math.pow(1 - x, 3), angle = -1080 * (1 - ease(p)), speed = (1 - p) * (1 - p);
+  document.getElementById("wheel").style.transform = `rotate(${angle}deg)`;
+  // motion blur: earlier positions of the wheel, fainter, only while it is moving fast
+  document.getElementById("ghosts").innerHTML = [1, 2, 3].map((k) => `<div class="wheel" style="transform: rotate(${angle + k * 9 * speed * 3}deg); opacity:${0.3 * speed * 2}; filter: blur(${6 * speed * 3}px)"></div>`).join("");
+  // sparks thrown off the rim while spinning
+  document.getElementById("sparks").innerHTML = [20, 65, 110, 160, 205, 250, 300, 340].map((d) => { const a = (d + angle) * Math.PI / 180, r = 760 + speed * 240;
+    return `<div class="spark" style="left:${540 + Math.cos(a) * r - 8}px;top:${1310 + Math.sin(a) * r - 35}px;transform:rotate(${d + angle + 180}deg);opacity:${Math.min(1, speed * 4)}"></div>`; }).join("");
+</script>
+</body>
+</html>

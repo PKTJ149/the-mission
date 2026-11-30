@@ -1,0 +1,49 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #m2-phw { position: absolute; left: 220px; top: 420px; width: 640px; height: 1388px; }
+    #m2-fade { position: absolute; left: 0; right: 0; bottom: 0; height: 520px; background: linear-gradient(180deg, transparent, #140701 55%); }
+    #m2-taskw { top: 1010px; }
+    #m2-week { top: 1640px; z-index: 5; }
+    #m2-coin { z-index: 6; }
+  </style>
+  <!-- Scene 2 (8-13.6 s): day 1, the first mission and the first reward. Still: shot-02. -->
+  <div id="root" data-composition-id="m2" data-width="1080" data-height="1920">
+    <div class="scene-bg" data-layout-ignore></div>
+    <p class="kicker" id="m2-k">วันที่ 1</p>
+    <div id="m2-phw" data-layout-allow-overlap><div class="ph"></div></div>
+    <div id="m2-fade" data-layout-ignore></div>
+    <div class="taskw" id="m2-taskw" data-layout-allow-overlap><div class="task"><i>✓</i><span>ภารกิจวันนี้<b>เช็กอินเข้าเว็บ</b></span><u id="m2-badge">+1 สิทธิ์</u></div></div>
+    <div class="tapring" id="m2-tap" style="left: 250px; top: 1094px" data-layout-ignore></div>
+    <div class="week" id="m2-week" data-layout-allow-overlap></div>
+    <div class="coin" id="m2-coin" data-layout-ignore>฿</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // seven day chips; "lit" = already done when the scene starts
+      function week(id, lit) { let h = ""; for (let d = 1; d <= 7; d++) h += `<div class="dayw" id="${id}-w${d}" data-layout-allow-overlap><div class="day">วัน<b>${d}</b></div><div class="day on${d <= lit ? " lit" : ""}" id="${id}-on${d}">วัน<b>${d}</b></div><div class="daynow" id="${id}-now${d}"></div></div>`; document.getElementById(id).innerHTML = h; }
+      const light = (id, d, t) => { tl.fromTo(`#${id}-on${d}`, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(3)" }, t); tl.to(`#${id}-now${d}`, { opacity: 0, duration: 0.2 }, t); };
+      const hide = (sel) => { gsap.set(sel, { opacity: 0 }); tl.set(sel, { opacity: 0 }, 0); };
+      // voice (starts 0.4): "แต่ถ้าเว็บคุณมีภารกิจ" 0.5, "แค่เปิดเข้ามา ก็มีอะไรให้ทำ" 2.15, "มีของให้รับ" about 4.0
+      week("m2-week", 0);
+      hide(["#m2-k", "#m2-badge", "#m2-coin", "#m2-taskw", "#m2-tap"]);
+      tl.fromTo("#m2-phw", { y: 700, opacity: 0, rotation: 6 }, { y: 0, opacity: 1, rotation: 0, duration: 0.8, ease: "power3.out" }, 0.05);
+      tl.fromTo("#m2-k", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.5)" }, 0.35);
+      tl.fromTo("#m2-week-now1", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.6);
+      tl.fromTo("#m2-week-w1", { scale: 1 }, { scale: 1.1, duration: 0.4, ease: "sine.inOut", yoyo: true, repeat: 7 }, 0.9);
+      // today's mission slides in
+      tl.fromTo("#m2-taskw", { x: 1000, rotation: 9, opacity: 1 }, { x: 0, rotation: -3, opacity: 1, duration: 0.6, ease: "back.out(1.3)" }, 2.15);
+      // the customer taps it
+      tl.fromTo("#m2-tap", { opacity: 0.9, scale: 0.3 }, { opacity: 0, scale: 1.7, duration: 0.5, ease: "power2.out", immediateRender: false }, 3.3);
+      tl.to("#m2-taskw", { scale: 0.95, duration: 0.1, ease: "power2.out", yoyo: true, repeat: 1 }, 3.3);
+      tl.fromTo("#m2-badge", { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(3)" }, 3.6);
+      // the reward flies down and day 1 is done
+      tl.fromTo("#m2-coin", { x: 800, y: 1040, scale: 0.4, opacity: 0 }, { x: 800, y: 960, scale: 1, opacity: 1, duration: 0.25, ease: "back.out(2)" }, 3.85);
+      tl.to("#m2-coin", { x: 59, y: 1665, scale: 0.7, duration: 0.45, ease: "power2.in" }, 4.1);
+      tl.to("#m2-coin", { opacity: 0, duration: 0.1 }, 4.5);
+      light("m2-week", 1, 4.5);
+      window.__timelines["m2"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>SmartGame film v3: shot 5, the other five festivals</title>
+<!-- Each festival's moving decorations, as stills (PK, 22-11-2026). Songkran is shot 5 in shots-4-8.html.
+     Open with ?shot=cny, valentine, halloween, krathong or christmas at 1080x1920. -->
+<style>
+  @font-face { font-family: "Plex Thai"; font-weight: 600; src: url("../../film/assets/fonts/IBMPlexSansThai-SemiBold.ttf"); }
+  @font-face { font-family: "Plex Thai"; font-weight: 700; src: url("../../film/assets/fonts/IBMPlexSansThai-Bold.ttf"); }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #000; font-family: "Plex Thai", sans-serif; color: #fff; }
+  .shot { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  .world { position: absolute; inset: 0; background: -410px -700px / 1900px auto no-repeat; }
+  .scrim { position: absolute; inset: 0; }
+  .name { position: absolute; left: 60px; top: 120px; z-index: 5; }
+  .name small { display: block; font-size: 50px; font-weight: 600; }
+  .name b { display: block; font-size: 200px; font-weight: 700; line-height: 1.05; letter-spacing: -3px; text-shadow: 0 8px 40px rgba(0,0,0,.8); }
+  .year { position: absolute; left: 40px; right: 40px; bottom: 70px; z-index: 5; display: flex; justify-content: space-between; align-items: center; }
+  .year span { font-size: 36px; font-weight: 600; color: rgba(255,255,255,.6); }
+  .year .on { padding: 8px 28px; border-radius: 999px; background: #fff; font-size: 42px; font-weight: 700; }
+  /* decorations: .far = small and sharp, .near = big and blurred (close to the camera) */
+  .d { position: absolute; }
+  .near { filter: blur(9px); opacity: .9; }
+  .snow { border-radius: 50%; background: #fff; box-shadow: 0 0 14px rgba(255,255,255,.9); }
+  .moon { border-radius: 50%; background: radial-gradient(circle at 40% 38%, #fffbe0, #ffe27a 55%, #e0a93a 100%); box-shadow: 0 0 120px 40px rgba(255,220,120,.55); }
+</style>
+</head>
+<body>
+<section class="shot" id="shot">
+  <div class="world" id="world"></div>
+  <div class="scrim" id="scrim"></div>
+  <div id="deco"></div>
+  <div class="name"><small id="month"></small><b id="title"></b></div>
+  <div class="year" id="year"></div>
+</section>
+<script>
+  const g = "../../assets/games/", deco = "../../film/assets/deco/";
+  const F = {
+    cny:       { title: "ตรุษจีน",   month: "มกราคม – กุมภาพันธ์", img: "11-cny-pouch/screen-2-grid",       tint: "60,0,0",   light: "#ffd9a0", ink: "#5a0d0d" },
+    valentine: { title: "วาเลนไทน์", month: "กุมภาพันธ์",          img: "13-valentine-heart/screen-2-grid", tint: "60,0,30",  light: "#ffc6e0", ink: "#6b0f3a" },
+    halloween: { title: "ฮาโลวีน",   month: "ตุลาคม",              img: "09-halloween-chest/screen-2-grid", tint: "20,0,40",  light: "#ffc48a", ink: "#2a0d45" },
+    krathong:  { title: "ลอยกระทง",  month: "พฤศจิกายน",           img: "04-krathong/screen-2-grid",        tint: "0,10,40",  light: "#bfe0ff", ink: "#0a1f4d" },
+    christmas: { title: "คริสต์มาส", month: "ธันวาคม",             img: "07-santa-chest/screen-2-grid",     tint: "30,5,0",   light: "#ffe1c2", ink: "#5a1414" },
+  };
+  const key = new URLSearchParams(location.search).get("shot") || "cny", f = F[key], box = document.getElementById("deco");
+  document.getElementById("world").style.backgroundImage = `url("${g}${f.img}.png")`;
+  document.getElementById("scrim").style.background =
+    `linear-gradient(180deg, rgba(${f.tint},.96) 0%, rgba(${f.tint},.8) 16%, rgba(${f.tint},.2) 28%, transparent 40%, transparent 70%, rgba(${f.tint},.92) 100%)`;
+  document.getElementById("title").textContent = f.title;
+  const m = document.getElementById("month"); m.textContent = f.month; m.style.color = f.light;
+  ["ตรุษจีน", "วาเลนไทน์", "สงกรานต์", "ฮาโลวีน", "ลอยกระทง", "คริสต์มาส"].forEach((n) => {
+    const s = document.createElement("span"); s.textContent = n;
+    if (n === f.title) { s.className = "on"; s.style.color = f.ink; }
+    document.getElementById("year").appendChild(s);
+  });
+
+  // helpers: every position is fixed (no randomness), so each render is identical
+  const img = (file, x, y, w, rot = 0, cls = "") => {
+    const e = document.createElement("img"); e.src = deco + file; e.className = "d " + cls;
+    e.style.cssText = `left:${x}px;top:${y}px;width:${w}px;transform:rotate(${rot}deg)`; box.appendChild(e); return e;
+  };
+  const html = (x, y, w, h, inner, cls = "", rot = 0) => {
+    const e = document.createElement("div"); e.className = "d " + cls; e.innerHTML = inner;
+    e.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${rot}deg)`; box.appendChild(e); return e;
+  };
+  const heart = (c1, c2, id) => `<svg viewBox="0 0 100 92" width="100%" height="100%" style="filter:drop-shadow(0 0 22px ${c1})">
+    <defs><radialGradient id="${id}" cx="35%" cy="28%"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient></defs>
+    <path fill="url(#${id})" d="M50 90C20 66 2 48 2 28 2 12 14 2 27 2c10 0 18 6 23 15C55 8 63 2 73 2c13 0 25 10 25 26 0 20-18 38-48 62z"/></svg>`;
+  const firework = (color, rays = 22) => {
+    let p = ""; for (let i = 0; i < rays; i++) { const a = i * 2 * Math.PI / rays, r1 = 26 + (i % 2) * 10, r2 = 92 - (i % 3) * 14;
+      p += `<line x1="${100 + Math.cos(a) * r1}" y1="${100 + Math.sin(a) * r1}" x2="${100 + Math.cos(a) * r2}" y2="${100 + Math.sin(a) * r2}"/><circle cx="${100 + Math.cos(a) * (r2 + 5)}" cy="${100 + Math.sin(a) * (r2 + 5)}" r="2.6" fill="#fff" stroke="none"/>`; }
+    return `<svg viewBox="0 0 200 200" width="100%" height="100%" style="filter:drop-shadow(0 0 16px ${color})"><g stroke="${color}" stroke-width="2.6" stroke-linecap="round">${p}</g><circle cx="100" cy="100" r="9" fill="#fff"/></svg>`;
+  };
+
+  if (key === "cny") {            // lanterns swing from the top, plum blossom drifts in from the sides
+    img("lantern.png", -70, -120, 430, 14, "near"); img("lantern.png", 760, -60, 300, -8); img("lantern.png", 520, -40, 170, 6);
+    img("plum.png", -120, 1240, 700, -8); img("plum.png", 640, 620, 560, 172, "near");
+    [[240, 720, 30], [820, 1010, 22], [430, 1400, 26], [930, 1500, 34], [130, 980, 20], [640, 1640, 24]].forEach(([x, y, s], i) =>
+      html(x, y, s, s * .8, "", "", i * 40).style.cssText += `;border-radius:60% 40% 60% 40%;background:#ffb7c9;box-shadow:0 0 14px #ff8fb0`);
+  }
+  if (key === "valentine") {      // hearts float up from the bottom at different sizes and speeds
+    [[-90, 1250, 520, -14, "near"], [760, 380, 400, 16, "near"], [640, 1180, 230, 10, ""], [180, 860, 150, -8, ""], [860, 900, 120, 14, ""],
+     [420, 1480, 180, -4, ""], [80, 560, 100, 12, ""], [900, 1560, 150, -12, ""], [520, 640, 80, 6, ""], [300, 1250, 70, -10, ""]]
+      .forEach(([x, y, w, r, c], i) => html(x, y, w, w * .92, heart(i % 2 ? "#ff6fa5" : "#ff3d7f", i % 2 ? "#c2185b" : "#8e0038", "h" + i), c, r));
+  }
+  if (key === "halloween") {      // moon rises, a swarm of bats crosses the frame, pumpkins sit in the corner
+    html(700, 430, 300, 300, "", "moon");
+    img("bats.png", -260, 520, 1150, 8); img("bats.png", 420, 1150, 900, -16, "near");
+    img("pumpkins.png", -40, 1380, 560, -4); img("pumpkins.png", 720, 1560, 360, 8);
+  }
+  if (key === "krathong") {       // fireworks burst over the water, their light falling on the scene
+    [[-120, 380, 620, "#ffd76a"], [520, 300, 700, "#ff7ad1"], [240, 760, 420, "#7df3ff"], [700, 900, 480, "#ffb14a"], [-60, 1150, 380, "#b9a2ff"], [560, 1360, 320, "#ffd76a"]]
+      .forEach(([x, y, w, c]) => html(x, y, w, w, firework(c)));
+    html(0, 1500, 1080, 420, "", "").style.cssText += ";background:radial-gradient(60% 100% at 50% 100%, rgba(255,200,110,.45), transparent)";
+  }
+  if (key === "christmas") {      // snow in three layers: far (small, sharp), middle, near (big, blurred)
+    for (let i = 0; i < 70; i++) { const x = (i * 397) % 1080, y = (i * 613) % 1920, layer = i % 7 === 0 ? 2 : i % 3 === 0 ? 1 : 0, s = [10, 22, 64][layer];
+      html(x, y, s, s, "", "snow" + (layer === 2 ? " near" : "")); }
+    html(0, 1620, 1080, 300, "", "").style.cssText += ";background:linear-gradient(180deg, transparent, rgba(255,255,255,.55))";
+  }
+</script>
+</body>
+</html>

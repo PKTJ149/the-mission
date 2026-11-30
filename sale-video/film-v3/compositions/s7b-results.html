@@ -1,0 +1,112 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(80% 50% at 50% 38%, #4a22b8 0%, #24106a 38%, #100730 70%, #06031a 100%); }
+    .s7b-wash { position: absolute; inset: 0; }
+    #s7b-kicker { position: absolute; left: 80px; top: 190px; padding: 10px 30px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); border: 2px solid rgba(255, 255, 255, 0.3); font-size: 44px; font-weight: 600; color: #e1d6ff; }
+    #s7b-h { position: absolute; left: 80px; top: 300px; font-size: 128px; font-weight: 700; line-height: 1.1; letter-spacing: -2px; }
+    .s7b-hc { position: absolute; left: 0; top: 141px; white-space: nowrap; }
+    #s7b-tabs { position: absolute; left: 80px; width: 920px; top: 650px; display: flex; gap: 20px; }
+    .s7b-tab { position: relative; flex: 1; height: 104px; }
+    .s7b-tab > div { position: absolute; inset: 0; border-radius: 28px; display: grid; place-items: center; font-size: 40px; font-weight: 600; border: 3px solid rgba(255, 255, 255, 0.22); background: rgba(255, 255, 255, 0.08); color: rgba(255, 255, 255, 0.55); }
+    .s7b-tab .on { border-color: #fff; color: #0b0624; font-weight: 700; }
+    .s7b-tab .done { color: #fff; background: #21125c; }
+    .s7b-m { position: absolute; left: 80px; top: 850px; }
+    .s7b-m span { display: block; font-size: 64px; font-weight: 600; color: #e1d6ff; }
+    .s7b-m b { display: block; font-size: 300px; font-weight: 700; line-height: 1; letter-spacing: -6px; }
+    #s7b-chart { position: absolute; left: 0; top: 900px; width: 1080px; height: 860px; }
+    #s7b-startw { position: absolute; left: 318px; top: 1560px; }
+    #s7b-start { padding: 8px 26px; border-radius: 999px; background: #fff; color: #17092e; font-size: 38px; font-weight: 700; white-space: nowrap; }
+    #s7b-note { top: 1790px; font-size: 32px; font-weight: 600; color: rgba(255, 255, 255, 0.55); }
+  </style>
+  <!-- Shot 7b (43.2-51.2 s): results, one metric at a time; the line, the number and the wash change colour with the topic.
+       Numbers are PK's measured uplifts (22-11-2026): repeat play +82%, deposit frequency +65%, deposits +87%.
+       The curve shapes are illustrations, only the percentages are measured.
+       Voice (scene time, starts 0.3): intro 0.3, "ลูกค้ากลับมาเล่นซ้ำ" 1.65, "ฝากบ่อยขึ้น" 3.6, deposits 4.8 to 6.9. Each topic starts on its phrase. -->
+  <div id="root" data-composition-id="s7b" data-width="1080" data-height="1920">
+    <div class="s7b-wash" id="s7b-w0" style="background: radial-gradient(70% 40% at 60% 62%, rgba(95, 225, 255, 0.26), transparent)" data-layout-ignore></div>
+    <div class="s7b-wash" id="s7b-w1" style="background: radial-gradient(70% 40% at 60% 62%, rgba(255, 201, 74, 0.26), transparent)" data-layout-ignore></div>
+    <div class="s7b-wash" id="s7b-w2" style="background: radial-gradient(70% 40% at 60% 62%, rgba(125, 255, 176, 0.26), transparent)" data-layout-ignore></div>
+    <p id="s7b-kicker">หลังเริ่มใช้ SmartGame</p>
+    <h2 id="s7b-h">ผลลัพธ์
+      <span class="s7b-hc" id="s7b-hc0" style="color: #5fe1ff">ที่วัดได้จริง</span>
+      <span class="s7b-hc" id="s7b-hc1" style="color: #ffc94a" data-layout-allow-overlap>ที่วัดได้จริง</span>
+      <span class="s7b-hc" id="s7b-hc2" style="color: #7dffb0" data-layout-allow-overlap>ที่วัดได้จริง</span>
+    </h2>
+    <div id="s7b-tabs">
+      <div class="s7b-tab"><div id="s7b-t0off">เล่นซ้ำ</div><div class="on" id="s7b-t0on" style="background: #5fe1ff">เล่นซ้ำ</div><div class="done" id="s7b-t0dn" style="border-color: #5fe1ff">✓ เล่นซ้ำ</div></div>
+      <div class="s7b-tab"><div id="s7b-t1off">ฝากบ่อยขึ้น</div><div class="on" id="s7b-t1on" style="background: #ffc94a">ฝากบ่อยขึ้น</div><div class="done" id="s7b-t1dn" style="border-color: #ffc94a">✓ ฝากบ่อยขึ้น</div></div>
+      <div class="s7b-tab"><div id="s7b-t2off">ยอดฝาก</div><div class="on" id="s7b-t2on" style="background: #7dffb0">ยอดฝาก</div></div>
+    </div>
+    <svg id="s7b-chart" viewBox="0 0 1080 860" data-layout-ignore>
+      <defs>
+        <linearGradient id="s7b-f0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fe1ff" stop-opacity=".5" /><stop offset="1" stop-color="#5fe1ff" stop-opacity="0" /></linearGradient>
+        <linearGradient id="s7b-f1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc94a" stop-opacity=".5" /><stop offset="1" stop-color="#ffc94a" stop-opacity="0" /></linearGradient>
+        <linearGradient id="s7b-f2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dffb0" stop-opacity=".5" /><stop offset="1" stop-color="#7dffb0" stop-opacity="0" /></linearGradient>
+        <!-- each line is revealed from left to right by widening its clip rectangle (draft 4 used stroke-dashoffset, which did not animate in the render: the lines just appeared) -->
+        <clipPath id="s7b-cf"><rect id="s7b-rf" x="-20" y="-40" width="0" height="940" /></clipPath>
+        <clipPath id="s7b-c0"><rect id="s7b-r0" x="400" y="-40" width="0" height="940" /></clipPath>
+        <clipPath id="s7b-c1"><rect id="s7b-r1" x="400" y="-40" width="0" height="940" /></clipPath>
+        <clipPath id="s7b-c2"><rect id="s7b-r2" x="400" y="-40" width="0" height="940" /></clipPath>
+        <filter id="s7b-glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="14" /></filter>
+      </defs>
+      <g stroke="rgba(255,255,255,.12)" stroke-width="3"><path d="M0 780H1080M0 600H1080M0 420H1080M0 240H1080" /></g>
+      <path d="M430 120V790" stroke="#fff" stroke-width="4" stroke-dasharray="14 14" opacity=".7" />
+      <path id="s7b-flat" clip-path="url(#s7b-cf)" d="M0 700 C120 690 200 712 300 696 S400 690 430 692" fill="none" stroke="#b9a2ff" stroke-width="12" stroke-linecap="round" />
+      <g id="s7b-g0" clip-path="url(#s7b-c0)">
+        <path id="s7b-a0" d="M430 692 C560 680 640 610 760 440 S960 190 1080 110 V860 H430Z" fill="url(#s7b-f0)" />
+        <path id="s7b-b0" d="M430 692 C560 680 640 610 760 440 S960 190 1080 110" fill="none" stroke="#5fe1ff" stroke-width="26" filter="url(#s7b-glow)" opacity=".8" />
+        <path id="s7b-l0" d="M430 692 C560 680 640 610 760 440 S960 190 1080 110" fill="none" stroke="#5fe1ff" stroke-width="14" stroke-linecap="round" />
+      </g>
+      <g id="s7b-g1" clip-path="url(#s7b-c1)">
+        <path id="s7b-a1" d="M430 692 C560 680 640 740 760 570 S960 320 1080 240 V860 H430Z" fill="url(#s7b-f1)" />
+        <path id="s7b-b1" d="M430 692 C560 680 640 740 760 570 S960 320 1080 240" fill="none" stroke="#ffc94a" stroke-width="26" filter="url(#s7b-glow)" opacity=".8" />
+        <path id="s7b-l1" d="M430 692 C560 680 640 740 760 570 S960 320 1080 240" fill="none" stroke="#ffc94a" stroke-width="14" stroke-linecap="round" />
+      </g>
+      <g id="s7b-g2" clip-path="url(#s7b-c2)">
+        <path id="s7b-a2" d="M430 692 C560 680 640 570 760 400 S960 150 1080 70 V860 H430Z" fill="url(#s7b-f2)" />
+        <path id="s7b-b2" d="M430 692 C560 680 640 570 760 400 S960 150 1080 70" fill="none" stroke="#7dffb0" stroke-width="26" filter="url(#s7b-glow)" opacity=".8" />
+        <path id="s7b-l2" d="M430 692 C560 680 640 570 760 400 S960 150 1080 70" fill="none" stroke="#7dffb0" stroke-width="14" stroke-linecap="round" />
+      </g>
+      <circle id="s7b-dot" cx="430" cy="692" r="22" fill="#fff" />
+    </svg>
+    <div class="s7b-m" id="s7b-m0"><span>ลูกค้าเล่นซ้ำ</span><b id="s7b-n0" style="color: #5fe1ff; text-shadow: 0 0 80px rgba(95, 225, 255, 0.6)">+82%</b></div>
+    <div class="s7b-m" id="s7b-m1" data-layout-allow-overlap><span>ฝากบ่อยขึ้น</span><b id="s7b-n1" style="color: #ffc94a; text-shadow: 0 0 80px rgba(255, 201, 74, 0.6)">+65%</b></div>
+    <div class="s7b-m" id="s7b-m2" data-layout-allow-overlap><span>ยอดฝาก</span><b id="s7b-n2" style="color: #7dffb0; text-shadow: 0 0 80px rgba(125, 255, 176, 0.6)">+87%</b></div>
+    <div id="s7b-startw"><div id="s7b-start">เริ่มใช้</div></div>
+    <p class="center" id="s7b-note">* เทียบกับช่วงก่อนใช้งาน</p>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), BEAT = [1.65, 3.6, 4.8], VAL = [82, 65, 87];
+      // set-up: heading, tabs, the flat "before" line
+      tl.fromTo(["#s7b-kicker", "#s7b-h", "#s7b-tabs"], { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out", stagger: 0.08 }, 0.05);
+      tl.fromTo("#s7b-rf", { attr: { width: 0 } }, { attr: { width: 480 }, duration: 0.6, ease: "power2.out" }, 0.25);
+      tl.fromTo(["#s7b-dot", "#s7b-start"], { opacity: 0, scale: 0.3, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)" }, 0.75);
+      gsap.set(["#s7b-w1", "#s7b-w2", "#s7b-hc1", "#s7b-hc2", "#s7b-m0", "#s7b-m1", "#s7b-m2", "#s7b-t0on", "#s7b-t1on", "#s7b-t2on", "#s7b-t0dn", "#s7b-t1dn", "#s7b-a0", "#s7b-a1", "#s7b-a2"], { opacity: 0 }); tl.set(["#s7b-w1", "#s7b-w2", "#s7b-hc1", "#s7b-hc2", "#s7b-m0", "#s7b-m1", "#s7b-m2", "#s7b-t0on", "#s7b-t1on", "#s7b-t2on", "#s7b-t0dn", "#s7b-t1dn", "#s7b-a0", "#s7b-a1", "#s7b-a2"], { opacity: 0 }, 0);
+      BEAT.forEach((t, i) => {
+        // this topic takes over: its tab, heading colour, wash and number
+        tl.fromTo("#s7b-t" + i + "on", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+        tl.to("#s7b-t" + i + "off", { opacity: 0, duration: 0.15 }, t);
+        tl.to("#s7b-w" + i, { opacity: 1, duration: 0.5, ease: "power2.out" }, t);
+        tl.to("#s7b-hc" + i, { opacity: 1, duration: 0.3 }, t);
+        if (i > 0) {
+          tl.to(["#s7b-w" + (i - 1), "#s7b-hc" + (i - 1), "#s7b-m" + (i - 1), "#s7b-a" + (i - 1), "#s7b-b" + (i - 1), "#s7b-t" + (i - 1) + "on"], { opacity: 0, duration: 0.3, ease: "power2.in" }, t - 0.1);
+          tl.to("#s7b-t" + (i - 1) + "dn", { opacity: 1, duration: 0.3 }, t);
+          // the earlier line stays behind, thin and faded
+          tl.to("#s7b-l" + (i - 1), { opacity: 0.45, attr: { "stroke-width": 6 }, duration: 0.3 }, t - 0.1);
+        }
+        // the line runs up from the "start" point while the number counts up; the glow under it grows with it
+        tl.set("#s7b-a" + i, { opacity: 1 }, t + 0.05);
+        tl.fromTo("#s7b-r" + i, { attr: { width: 0 } }, { attr: { width: 720 }, duration: 1.0, ease: "power2.inOut" }, t + 0.05);
+        tl.fromTo("#s7b-m" + i, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, t);
+        const n = { v: 0 }, el = document.getElementById("s7b-n" + i);
+        tl.fromTo(n, { v: 0 }, { v: VAL[i], duration: 0.9, ease: "power2.out", onUpdate: () => { el.textContent = "+" + Math.round(n.v) + "%"; } }, t + 0.05);
+        tl.fromTo("#s7b-n" + i, { scale: 1 }, { scale: 1.08, duration: 0.14, ease: "power2.out" }, t + 0.95);
+        tl.to("#s7b-n" + i, { scale: 1, duration: 0.25, ease: "power3.out" }, t + 1.09);
+      });
+      tl.fromTo("#s7b-note", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 2.2);
+      tl.to("#root", { opacity: 0, duration: 0.25, ease: "power2.in" }, 7.73);
+      window.__timelines["s7b"] = tl;
+    })();
+  </script>
+</template>

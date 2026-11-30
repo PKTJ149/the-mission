@@ -1,0 +1,105 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .s7-panel { position: absolute; inset: 0; }
+    .s7-no { position: absolute; left: 80px; top: 190px; font-size: 54px; font-weight: 600; color: #b9a2ff; letter-spacing: 4px; }
+    .s7-h { position: absolute; left: 80px; top: 270px; font-size: 150px; font-weight: 700; line-height: 1.08; letter-spacing: -2px; }
+    .s7-sub { position: absolute; left: 80px; top: 630px; font-size: 62px; font-weight: 500; color: #e1d6ff; }
+    .s7-card { position: absolute; left: 80px; width: 920px; }
+    .s7-lab { font-size: 56px; font-weight: 600; color: #e1d6ff; }
+    .s7-coin { position: absolute; width: 96px; height: 96px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff3b0, #ffc93c 45%, #c98700 100%); border: 5px solid #ffe38a; box-shadow: 0 0 40px rgba(255, 201, 60, 0.8); }
+    .s7-badge { position: absolute; padding: 10px 40px; border-radius: 999px; background: #22c55e; font-size: 84px; font-weight: 700; box-shadow: 0 0 60px rgba(34, 197, 94, 0.8); white-space: nowrap; }
+    #s7-bar { position: absolute; left: 60px; right: 60px; top: 190px; height: 70px; border-radius: 999px; background: rgba(255, 255, 255, 0.16); overflow: hidden; }
+    #s7-fill { width: 100%; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #7df3ff, #b9a2ff); transform-origin: 0 50%; }
+    #s7-cap { position: absolute; left: 748px; top: 150px; width: 8px; height: 150px; border-radius: 4px; background: #fff; box-shadow: 0 0 30px #fff; }
+    #s7-caplab { position: absolute; left: 610px; top: 320px; width: 280px; text-align: center; font-size: 48px; font-weight: 700; }
+    /* ring and tick are two concentric circles with fixed sizes (draft 4 let the grid size the tick, which drew it off-centre and oval) */
+    .s7-check { position: absolute; left: 60px; top: 70px; width: 130px; height: 130px; border-radius: 50%; box-shadow: inset 0 0 0 8px rgba(255, 255, 255, 0.5); }
+    #s7-tick { position: absolute; left: 8px; top: 8px; width: 114px; height: 114px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 60px rgba(34, 197, 94, 0.8); }
+    #s7-tick svg { position: absolute; left: 25px; top: 25px; width: 64px; height: 64px; display: block; }
+  </style>
+  <!-- Shot 7 (36.6-43.2 s): one feature per screen, each with its own small animation.
+       Voice (scene time): "แจกสิทธิ์ให้ลูกค้าอัตโนมัติ" 0.2, "คุมงบได้อยู่มือ" 2.4, "แถมผูกกับภารกิจได้อีก" 4.1.
+       The ฿500 and the 10 -> 11 count are illustrations (flagged to PK, 22-11-2026). -->
+  <div id="root" class="purple" data-composition-id="s7" data-width="1080" data-height="1920">
+    <div class="s7-panel" id="s7-p1">
+      <p class="s7-no">01 / 03</p>
+      <h2 class="s7-h">แจกสิทธิ์<br /><span class="grad">อัตโนมัติ</span></h2>
+      <p class="s7-sub">ฝากปุ๊บ ได้สิทธิ์เล่นปั๊บ</p>
+      <div class="s7-card glass" id="s7-dep" style="top: 820px; height: 250px; display: flex; align-items: center; justify-content: space-between; padding: 0 60px">
+        <span class="s7-lab">ลูกค้าฝากเงิน</span><b style="font-size: 110px">฿500</b>
+      </div>
+      <div class="s7-coin" id="s7-c1" style="left: 380px; top: 1040px" data-layout-ignore></div>
+      <div class="s7-coin" id="s7-c2" style="left: 492px; top: 1040px" data-layout-ignore></div>
+      <div class="s7-coin" id="s7-c3" style="left: 604px; top: 1040px" data-layout-ignore></div>
+      <div class="s7-card glass" id="s7-tix" style="top: 1320px; height: 360px; padding: 44px 60px">
+        <span class="s7-lab">สิทธิ์เล่นเกม</span>
+        <b id="s7-n10" style="position: absolute; left: 60px; bottom: 30px; font-size: 200px; line-height: 1">10</b>
+        <b id="s7-n11" style="position: absolute; left: 60px; bottom: 30px; font-size: 200px; line-height: 1">11</b>
+        <div class="s7-badge" id="s7-plus" style="right: 60px; bottom: 60px">+1</div>
+      </div>
+    </div>
+    <div class="s7-panel" id="s7-p2">
+      <p class="s7-no">02 / 03</p>
+      <h2 class="s7-h">คุมงบได้<br /><span class="grad">อยู่มือ</span></h2>
+      <p class="s7-sub">ตั้งเพดานงบแจกรางวัลเองได้</p>
+      <div class="s7-card glass" id="s7-bud" style="top: 860px; height: 470px; padding: 50px 60px">
+        <span class="s7-lab">งบรางวัลที่ใช้ไป</span>
+        <div id="s7-bar"><div id="s7-fill"></div></div>
+        <div id="s7-cap"></div>
+        <div id="s7-caplab">เพดานงบ</div>
+      </div>
+      <div class="s7-badge" id="s7-ok" style="left: 80px; top: 1410px; font-size: 64px">✓ ไม่เกินงบที่ตั้งไว้</div>
+    </div>
+    <div class="s7-panel" id="s7-p3">
+      <p class="s7-no">03 / 03</p>
+      <h2 class="s7-h">ผูกกับ<br /><span class="grad">ภารกิจ</span></h2>
+      <p class="s7-sub">ทำภารกิจสำเร็จ ได้สิทธิ์เล่น</p>
+      <div class="s7-card glass" id="s7-mis" style="top: 860px; height: 270px; padding: 50px 60px 50px 240px">
+        <div class="s7-check"><div id="s7-tick"><svg viewBox="0 0 64 64"><path d="M14 34 L27 47 L51 19" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /></svg></div></div>
+        <span class="s7-lab" style="display: block">ภารกิจวันนี้</span>
+        <b style="font-size: 76px">ทำสำเร็จแล้ว</b>
+      </div>
+      <div class="s7-coin" id="s7-c4" style="left: 492px; top: 1150px" data-layout-ignore></div>
+      <div class="s7-card glass" id="s7-rew" style="top: 1320px; height: 300px; padding: 44px 60px">
+        <span class="s7-lab">ได้รับ</span>
+        <b style="position: absolute; left: 60px; bottom: 40px; font-size: 110px; line-height: 1">สิทธิ์เล่นเกม</b>
+        <div class="s7-badge" id="s7-plus3" style="right: 50px; top: 40px">+1</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true }), T2 = 2.3, T3 = 4.0;
+      const rise = (sel, t) => tl.fromTo(sel, { opacity: 0, y: 70 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out", stagger: 0.07 }, t);
+      // panels push each other upwards
+      gsap.set(["#s7-p2", "#s7-p3"], { y: 1920 }); tl.set(["#s7-p2", "#s7-p3"], { y: 1920 }, 0);
+      tl.to("#s7-p1", { y: -1920, duration: 0.5, ease: "power3.inOut" }, T2 - 0.25);
+      tl.to("#s7-p2", { y: 0, duration: 0.5, ease: "power3.inOut" }, T2 - 0.25);
+      tl.to("#s7-p2", { y: -1920, duration: 0.5, ease: "power3.inOut" }, T3 - 0.25);
+      tl.to("#s7-p3", { y: 0, duration: 0.5, ease: "power3.inOut" }, T3 - 0.25);
+      // 1: deposit -> coins drop -> rights count goes 10 -> 11
+      rise("#s7-p1 > .s7-no, #s7-p1 > .s7-h, #s7-p1 > .s7-sub, #s7-dep, #s7-tix", 0.05);
+      gsap.set(["#s7-n11", "#s7-plus"], { opacity: 0 }); tl.set(["#s7-n11", "#s7-plus"], { opacity: 0 }, 0);
+      tl.fromTo(["#s7-c1", "#s7-c2", "#s7-c3"], { y: -120, opacity: 0, scale: 0.4 }, { y: 250, opacity: 1, scale: 1, duration: 0.5, ease: "power2.in", stagger: 0.1 }, 0.6);
+      tl.to(["#s7-c1", "#s7-c2", "#s7-c3"], { opacity: 0, scale: 0.3, duration: 0.12, stagger: 0.1 }, 1.1);
+      tl.set("#s7-n10", { opacity: 0 }, 1.15).set("#s7-n11", { opacity: 1 }, 1.15);
+      tl.fromTo("#s7-n11", { scale: 1.5 }, { scale: 1, duration: 0.4, ease: "back.out(2)" }, 1.15);
+      tl.fromTo("#s7-plus", { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)" }, 1.2);
+      // 2: the bar fills and stops at the cap
+      gsap.set("#s7-ok", { opacity: 0 }); tl.set("#s7-ok", { opacity: 0 }, 0);
+      tl.fromTo("#s7-fill", { scaleX: 0 }, { scaleX: 0.86, duration: 0.9, ease: "power2.out" }, T2 + 0.25);
+      tl.fromTo("#s7-cap", { scaleY: 0 }, { scaleY: 1, duration: 0.3, ease: "back.out(2)" }, T2 + 0.3);
+      tl.fromTo("#s7-caplab", { opacity: 0 }, { opacity: 1, duration: 0.3 }, T2 + 0.4);
+      tl.fromTo("#s7-ok", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.2)" }, T2 + 0.7);
+      // 3: mission ticked -> one more play
+      gsap.set(["#s7-tick", "#s7-plus3", "#s7-c4"], { opacity: 0 }); tl.set(["#s7-tick", "#s7-plus3", "#s7-c4"], { opacity: 0 }, 0);
+      tl.fromTo("#s7-tick", { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.6)" }, T3 + 0.45);
+      tl.fromTo("#s7-c4", { y: -60, opacity: 0, scale: 0.4 }, { y: 150, opacity: 1, scale: 1, duration: 0.45, ease: "power2.in" }, T3 + 0.75);
+      tl.to("#s7-c4", { opacity: 0, scale: 0.3, duration: 0.12 }, T3 + 1.2);
+      tl.fromTo("#s7-plus3", { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)" }, T3 + 1.25);
+      tl.to("#s7-p3", { opacity: 0, y: -200, duration: 0.3, ease: "power2.in" }, 6.28);
+      window.__timelines["s7"] = tl;
+    })();
+  </script>
+</template>

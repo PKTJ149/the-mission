@@ -1,0 +1,93 @@
+/* Pick-one-of-nine festival games (pick-game.tsx). Boxes are set inline in % of the 430 x 932 Figma screen. */
+
+.screen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #000;
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.item {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.item img,
+.flyer img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.item:focus-visible {
+  outline: 2px solid #ffc56d;
+  outline-offset: 2px;
+  border-radius: 12px;
+}
+
+.item:disabled {
+  cursor: default;
+}
+
+/* The dim layer behind frames 2 and 3 (black 70 % with a light blur, from the Figma overlay frame) */
+.dim {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+
+.flyer {
+  position: absolute;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.part {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.confirm {
+  position: absolute;
+  z-index: 6;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  animation: breathe 1.6s ease-in-out infinite;
+}
+
+.confirm:focus-visible {
+  outline: 2px solid #ffc56d;
+  outline-offset: 2px;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 214, 120, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(255, 214, 120, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .confirm {
+    animation: none;
+  }
+}

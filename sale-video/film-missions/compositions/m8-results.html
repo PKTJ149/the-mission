@@ -1,0 +1,55 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #m8-k { text-align: left; left: 80px; }
+    #m8-h { top: 300px; text-align: left; left: 80px; }
+    #m8-svg { position: absolute; left: 0; top: 760px; width: 1080px; height: 520px; }
+    #m8-big { position: absolute; left: 80px; top: 720px; }
+    #m8-big span { display: block; font-size: 64px; font-weight: 600; color: #ffd8a8; }
+    #m8-bigw { display: inline-block; }
+    #m8-big b { display: block; font-size: 320px; font-weight: 700; line-height: 1; letter-spacing: -6px; color: #ff8a3d; text-shadow: 0 0 80px rgba(255, 122, 47, 0.6); font-variant-numeric: tabular-nums; }
+    #m8-second { position: absolute; left: 80px; right: 80px; top: 1290px; display: flex; align-items: baseline; gap: 24px; padding: 34px 44px; border-radius: 44px; border: 3px solid rgba(255, 255, 255, 0.4); background: rgba(255, 255, 255, 0.12); }
+    #m8-second b { font-size: 150px; font-weight: 700; line-height: 1; color: #fff; font-variant-numeric: tabular-nums; }
+    #m8-second span { font-size: 56px; font-weight: 600; }
+    #m8-note { position: absolute; left: 0; right: 0; top: 1560px; text-align: center; font-size: 32px; font-weight: 600; color: rgba(255, 255, 255, 0.6); }
+  </style>
+  <!-- Scene 8 (46.6-54 s): the measured results. Still: shot-06. -->
+  <div id="root" data-composition-id="m8" data-width="1080" data-height="1920">
+    <div class="scene-bg" data-layout-ignore></div>
+    <p class="kicker" id="m8-k">หลังเริ่มใช้ภารกิจ</p>
+    <h2 class="h2" id="m8-h"><span id="m8-h1">ผลลัพธ์</span><br /><span id="m8-h2"><em>ที่วัดได้จริง</em></span></h2>
+    <svg id="m8-svg" viewBox="0 0 1080 520" data-layout-ignore><path id="m8-line" d="M0 470 C200 462 330 474 430 462 C600 440 700 300 830 190 S1010 60 1080 30" fill="none" stroke="#ff8a3d" stroke-width="12" stroke-linecap="round" opacity=".5" /></svg>
+    <div id="m8-big" data-layout-allow-overlap><span id="m8-lab">เข้าเว็บทุกวัน</span><div id="m8-bigw"><b id="m8-n1">+94%</b></div></div>
+    <div id="m8-second"><b id="m8-n2">+52%</b><span>ลูกค้าเก่ากลับมา</span></div>
+    <p id="m8-note">* เทียบกับช่วงก่อนใช้งาน</p>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // seven day chips; "lit" = already done when the scene starts
+      function week(id, lit) { let h = ""; for (let d = 1; d <= 7; d++) h += `<div class="dayw" id="${id}-w${d}" data-layout-allow-overlap><div class="day">วัน<b>${d}</b></div><div class="day on${d <= lit ? " lit" : ""}" id="${id}-on${d}">วัน<b>${d}</b></div><div class="daynow" id="${id}-now${d}"></div></div>`; document.getElementById(id).innerHTML = h; }
+      const light = (id, d, t) => { tl.fromTo(`#${id}-on${d}`, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(3)" }, t); tl.to(`#${id}-now${d}`, { opacity: 0, duration: 0.2 }, t); };
+      const hide = (sel) => { gsap.set(sel, { opacity: 0 }); tl.set(sel, { opacity: 0 }, 0); };
+      // voice (starts 0.4): "แล้วผลที่ได้" 0.5, "คนเข้าเว็บทุกวันเพิ่มขึ้นเกือบเท่าตัว" 1.6 to 4.2, "ลูกค้าที่หายไปก็กลับมา" 4.4
+      // +94% and +52% are PK's measured figures for sites using missions (confirmed 22-11-2026).
+      hide(["#m8-k", "#m8-h1", "#m8-h2", "#m8-lab", "#m8-bigw", "#m8-second", "#m8-note"]);
+      tl.fromTo("#m8-k", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 0.1);
+      tl.fromTo("#m8-h1", { opacity: 0, x: -80 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 0.4);
+      tl.fromTo("#m8-h2", { opacity: 0, x: -80 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 0.6);
+      // the line climbs while the number counts up; both land on "เท่าตัว"
+      const line = document.getElementById("m8-line"), len = 1400;
+      gsap.set(line, { strokeDasharray: len, strokeDashoffset: len }); tl.set(line, { strokeDasharray: len, strokeDashoffset: len }, 0);
+      tl.to(line, { strokeDashoffset: 0, duration: 2.2, ease: "power2.inOut" }, 1.6);
+      tl.fromTo("#m8-lab", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 1.6);
+      tl.fromTo("#m8-bigw", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 1.8);
+      const n1 = document.getElementById("m8-n1"), n2 = document.getElementById("m8-n2"), c1 = { v: 0 }, c2 = { v: 0 };
+      tl.fromTo(c1, { v: 0 }, { v: 94, duration: 1.9, ease: "power2.out", onUpdate: () => { n1.textContent = "+" + Math.round(c1.v) + "%"; } }, 1.9);
+      tl.fromTo("#m8-bigw", { scale: 1 }, { scale: 1.12, transformOrigin: "0% 60%", duration: 0.14, ease: "power2.out", yoyo: true, repeat: 1 }, 3.8);
+      // the second figure: old customers coming back
+      tl.fromTo("#m8-second", { opacity: 0, y: 120 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.6)" }, 4.4);
+      tl.fromTo(c2, { v: 0 }, { v: 52, duration: 1.0, ease: "power2.out", onUpdate: () => { n2.textContent = "+" + Math.round(c2.v) + "%"; } }, 4.5);
+      tl.fromTo("#m8-note", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 5.0);
+      window.__timelines["m8"] = tl;
+    })();
+  </script>
+</template>

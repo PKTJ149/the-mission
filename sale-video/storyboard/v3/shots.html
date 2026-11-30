@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>SmartGame film v3: stills for shots 1-3</title>
+<!-- Storyboard stills for the v3 rebuild (PK, 22-11-2026). Open with ?shot=1, 2 or 3 at 1080x1920.
+     No ?shot shows all three side by side. Rendered to stills/ with headless Chrome (see README.md). -->
+<style>
+  @font-face { font-family: "Plex Thai"; font-weight: 500; src: url("../../film/assets/fonts/IBMPlexSansThai-Medium.ttf"); }
+  @font-face { font-family: "Plex Thai"; font-weight: 600; src: url("../../film/assets/fonts/IBMPlexSansThai-SemiBold.ttf"); }
+  @font-face { font-family: "Plex Thai"; font-weight: 700; src: url("../../film/assets/fonts/IBMPlexSansThai-Bold.ttf"); }
+  * { box-sizing: border-box; margin: 0; }
+  body { display: flex; gap: 40px; background: #111; font-family: "Plex Thai", sans-serif; color: #fff; }
+  .shot { position: relative; flex: none; width: 1080px; height: 1920px; overflow: hidden; }
+  body[data-shot] .shot { display: none; }
+  body[data-shot="1"] #s1, body[data-shot="2"] #s2, body[data-shot="3"] #s3 { display: block; }
+
+  /* ---------- Shot 1: full-bleed game art, three themes mid speed-cut ---------- */
+  #s1 { background: #000; }
+  #s1 .band { position: absolute; inset: 0; background-repeat: no-repeat; background-size: 1620px auto; }
+  /* each band shows a different theme, zoomed 1.5x onto the game grid */
+  #s1 .b1 { background-image: url("../../assets/games/11-cny-pouch/screen-2-grid.png"); background-position: -270px -1100px;
+            clip-path: polygon(0 0, 100% 0, 100% 470px, 0 650px); }
+  #s1 .b2 { background-image: url("../../assets/games/04-krathong/screen-2-grid.png"); background-position: -270px -560px;
+            clip-path: polygon(0 662px, 100% 482px, 100% 1330px, 0 1510px); }
+  #s1 .b3 { background-image: url("../../assets/games/09-halloween-chest/screen-2-grid.png"); background-position: -270px 190px;
+            clip-path: polygon(0 1522px, 100% 1342px, 100% 100%, 0 100%); }
+  #s1 .shade { position: absolute; inset: 0;
+    background: radial-gradient(90% 60% at 50% 50%, transparent 40%, rgba(0,0,0,.55) 100%),
+                linear-gradient(180deg, rgba(0,0,0,.45) 0%, transparent 22%, transparent 78%, rgba(0,0,0,.6) 100%); }
+  /* light leaking through the two seams */
+  #s1 .seam { position: absolute; left: -10%; width: 120%; height: 12px; background: #fff; transform: rotate(-9.46deg);
+    box-shadow: 0 0 30px 6px rgba(255,255,255,.9), 0 0 120px 30px rgba(190,140,255,.7); }
+  #s1 .seam.a { top: 560px; } #s1 .seam.b { top: 1420px; }
+  #s1 .hook { position: absolute; left: 0; right: 0; top: 742px; text-align: center; transform: rotate(-9.46deg); }
+  #s1 .hook::before { content: ""; position: absolute; inset: -40px -200px -50px; z-index: -1;
+    background: radial-gradient(60% 70% at 50% 55%, rgba(8,4,24,.86) 0%, rgba(8,4,24,.6) 55%, transparent 100%); filter: blur(20px); }
+  #s1 .hook small { display: inline-block; padding: 10px 30px; border-radius: 999px; background: #fff; color: #17092e;
+    font-size: 44px; font-weight: 700; }
+  #s1 .hook b { display: block; margin-top: 18px; font-size: 168px; font-weight: 700; line-height: 1.05; letter-spacing: -2px;
+    text-shadow: 0 6px 0 rgba(0,0,0,.35), 0 0 60px rgba(0,0,0,.9), 0 0 140px rgba(0,0,0,.8); }
+  #s1 .hook b i { font-style: normal; color: #ffe066; }
+
+  /* ---------- Shot 2: the problem. Every site has the same three games ---------- */
+  #s2 { background: radial-gradient(80% 50% at 50% 30%, #2a2c36 0%, #101116 60%, #07070a 100%); }
+  #s2 .floor { position: absolute; left: 50%; top: 640px; width: 2000px; height: 2400px; margin-left: -1000px;
+    transform: perspective(1700px) rotateX(50deg) rotateZ(-22deg); transform-origin: 50% 20%;
+    display: grid; grid-template-columns: repeat(6, 1fr); gap: 46px; align-content: start;
+    filter: grayscale(1) contrast(1.1) brightness(1.25); }
+  #s2 .tile { aspect-ratio: 1; border-radius: 36px; border: 3px solid rgba(255,255,255,.14);
+    background: linear-gradient(160deg, #565966, #2a2c36); position: relative; box-shadow: 0 30px 60px rgba(0,0,0,.6); }
+  #s2 .tile::before { content: ""; position: absolute; inset: 0; background: center/72% no-repeat; }
+  #s2 .w::before { background-image: url("../../assets/games/stack/wheel-gold.png"); }
+  #s2 .g::before { background-image: url("../../assets/games/layers/20-gold-boxes/raw-1.png"); background-size: 88%; }
+  #s2 .c::before { background-image: url("../../assets/games/stack/card-open.png"); }
+  #s2 .tile span { position: absolute; left: 18px; top: 18px; padding: 4px 16px; border-radius: 10px; background: rgba(0,0,0,.6);
+    font-size: 30px; font-weight: 600; color: #d9dbe3; }
+  #s2 .fade { position: absolute; inset: 0;
+    background: linear-gradient(180deg, #101116 0%, rgba(16,17,22,.97) 30%, rgba(16,17,22,0) 44%, rgba(7,7,10,0) 86%, rgba(7,7,10,.85) 100%); }
+  #s2 .copy { position: absolute; left: 0; right: 0; top: 250px; text-align: center; }
+  #s2 .copy p { font-size: 52px; font-weight: 500; color: #a9adba; letter-spacing: 1px; }
+  #s2 .copy p s { color: #6d7180; text-decoration-thickness: 4px; }
+  #s2 .copy h2 { margin-top: 26px; font-size: 190px; font-weight: 700; line-height: 1.05; color: #f1f2f6; letter-spacing: -3px; }
+  #s2 .copy .tag { display: inline-block; margin-top: 44px; padding: 12px 34px; border: 3px solid #7b8091; border-radius: 14px;
+    font-size: 46px; font-weight: 600; color: #c5c8d2; transform: rotate(-4deg); }
+
+  /* ---------- Shot 3: SmartGame arrives. Colour comes back on the beat ---------- */
+  #s3 { background: radial-gradient(70% 45% at 50% 44%, #7a3df0 0%, #3a1596 34%, #150a3c 66%, #06031a 100%); }
+  #s3 .rays { position: absolute; left: 50%; top: 44%; width: 3200px; height: 3200px; margin: -1600px 0 0 -1600px;
+    background: repeating-conic-gradient(from 8deg, rgba(255,255,255,.16) 0deg 2.2deg, transparent 2.2deg 11deg, rgba(255,255,255,.07) 11deg 12deg, transparent 12deg 20deg);
+    -webkit-mask: radial-gradient(circle, #000 0%, rgba(0,0,0,.5) 28%, transparent 56%); }
+  #s3 .core { position: absolute; left: 50%; top: 44%; width: 1100px; height: 1100px; margin: -550px 0 0 -550px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,.95) 0%, rgba(214,170,255,.65) 18%, rgba(140,80,255,.25) 42%, transparent 68%); }
+  #s3 .streak { position: absolute; left: -10%; top: calc(44% - 5px); width: 120%; height: 10px; border-radius: 50%; background: #fff;
+    box-shadow: 0 0 40px 12px #fff, 0 0 160px 50px rgba(120,220,255,.75); }
+  #s3 .logo { position: absolute; left: 50%; top: 44%; width: 860px; transform: translate(-50%, -50%);
+    filter: drop-shadow(0 14px 30px rgba(20,0,70,.7)) drop-shadow(0 0 60px rgba(255,255,255,.5)); }
+  #s3 .claim { position: absolute; left: 0; right: 0; top: 1060px; text-align: center; font-size: 104px; font-weight: 700;
+    text-shadow: 0 6px 30px rgba(10,0,50,.8); }
+  #s3 .claim em { font-style: normal; background: linear-gradient(90deg, #7df3ff, #b9a2ff); -webkit-background-clip: text; color: transparent; }
+  #s3 .claim span { display: block; margin-top: 14px; font-size: 54px; font-weight: 500; color: #e1d6ff; }
+  /* the grey games from shot 2, knocked away by the flash */
+  #s3 .old { position: absolute; width: 300px; height: 300px; background: center/contain no-repeat; filter: grayscale(1) brightness(.6) blur(5px); opacity: .8; }
+  #s3 .o1 { left: -60px; top: 1500px; background-image: url("../../assets/games/stack/wheel-gold.png"); transform: rotate(-28deg); }
+  #s3 .o2 { right: -40px; top: 1420px; background-image: url("../../assets/games/layers/20-gold-boxes/raw-1.png"); transform: rotate(24deg) scale(1.15); }
+  #s3 .o3 { left: 380px; top: 1660px; background-image: url("../../assets/games/stack/card-open.png"); transform: rotate(14deg); filter: grayscale(1) brightness(.5) blur(9px); }
+  /* colour sparks in the festival palette, flying outwards */
+  #s3 .spark { position: absolute; width: 26px; height: 90px; border-radius: 20px; }
+  #s3 .floorfade { position: absolute; inset: auto 0 0; height: 520px; background: linear-gradient(180deg, transparent, #06031a 90%); }
+</style>
+</head>
+<body>
+  <!-- Shot 1 (0-2 s): opens straight on game art, three themes caught mid speed-cut -->
+  <section class="shot" id="s1">
+    <div class="band b1"></div><div class="band b2"></div><div class="band b3"></div>
+    <div class="shade"></div>
+    <div class="seam a"></div><div class="seam b"></div>
+    <div class="hook"><small>มินิเกมบนเว็บคุณ</small><b>เปลี่ยนได้<br><i>ขนาดนี้ไหม?</i></b></div>
+  </section>
+
+  <!-- Shot 2 (2-8 s): the problem, in grey. The camera tracks along rows of identical games -->
+  <section class="shot" id="s2">
+    <div class="floor" id="floor"></div>
+    <div class="fade"></div>
+    <div class="copy">
+      <p>วงล้อ · กล่องสุ่ม · เปิดไพ่</p>
+      <h2>ใครๆ ก็มี</h2>
+      <span class="tag">หน้าตาเดิม ทุกเว็บ</span>
+    </div>
+  </section>
+
+  <!-- Shot 3 (8-11 s): logo hits on the beat, the grey games are knocked away -->
+  <section class="shot" id="s3">
+    <div class="rays"></div>
+    <div class="old o1"></div><div class="old o2"></div><div class="old o3"></div>
+    <div class="floorfade"></div>
+    <div id="sparks"></div>
+    <div class="core"></div><div class="streak"></div>
+    <img class="logo" src="../../film/assets/logo/SmartGame-Logo.svg" alt="SmartGame">
+    <p class="claim">ของเรา · <em>ระบบเดียว</em><span>เปลี่ยนหน้าตาเกมได้ทุกเทศกาล</span></p>
+  </section>
+
+<script>
+  const shot = new URLSearchParams(location.search).get("shot");
+  if (shot) { document.body.dataset.shot = shot; document.body.style.gap = 0; }
+
+  // Shot 2: six columns, each "site" (เว็บ A, B, C…) has the same three games
+  const kinds = ["w", "g", "c"], floor = document.getElementById("floor");
+  for (let row = 0; row < 7; row++) for (let col = 0; col < 6; col++) {
+    const t = document.createElement("div");
+    t.className = "tile " + kinds[row % 3];
+    if (row % 3 === 0) t.innerHTML = "<span>เว็บ " + "ABCDEFGHIJKL"[(row / 3) * 6 + col] + "</span>";
+    floor.appendChild(t);
+  }
+
+  // Shot 3: sparks on fixed angles (no randomness, so every render is identical)
+  const colors = ["#ff5a5f", "#ffd24a", "#42e6c8", "#ff7ad1", "#ff9736", "#7df3ff"], sparks = document.getElementById("sparks");
+  [12, 38, 71, 104, 139, 163, 197, 228, 256, 291, 318, 347].forEach((deg, i) => {
+    const s = document.createElement("div"), r = 560 + (i % 3) * 120, rad = deg * Math.PI / 180;
+    s.className = "spark";
+    s.style.cssText = `left:${540 + Math.cos(rad) * r - 13}px;top:${845 + Math.sin(rad) * r - 45}px;` +
+      `background:${colors[i % 6]};box-shadow:0 0 30px ${colors[i % 6]};transform:rotate(${deg + 90}deg) scaleY(${1 + (i % 3) * .5})`;
+    sparks.appendChild(s);
+  });
+</script>
+</body>
+</html>
