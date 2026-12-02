@@ -3,20 +3,16 @@
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
+import { SQUARE_BANNERS } from "@/components/promo-banners/banners";
 import { useMounted } from "@/lib/use-mounted";
 import styles from "./banner-popup.module.css";
 
 // The promo banner pop-up on the Minigames sale page (PK, 24-11-2026): it opens every time the page is entered
-// from the menu, showing PK's four "Play Engage Repeat" banners, which change on their own every few seconds
+// from the menu, showing the shared square banner set (SQUARE_BANNERS), which change on their own every few seconds
 // (paused while the pointer is over them). Close with the X, a click outside, or Esc. A "don't show again today"
 // tick box keeps it shut until midnight, in this browser only (localStorage, a viewer's own convenience).
 // The Missions sale page shows the same banners (PK, 24-11-2026) in its own orange, with its own "hidden today".
-const BANNERS = [
-  { src: "/minigames-preview/banners/banner-1.webp", alt: "Play Engage Repeat: คุณจะทำอะไร เพื่อให้ลูกค้ากลับมาในวันพรุ่งนี้" },
-  { src: "/minigames-preview/banners/banner-2.webp", alt: "Play Engage Repeat: ยอดเล่นเยอะ ยอดฝากน้อย ต่อยอดการตลาดด้วย Minigame" },
-  { src: "/minigames-preview/banners/banner-3.webp", alt: "Play Engage Repeat: สร้างเหตุผลให้ลูกค้ากลับมาด้วย Minigame ที่ปรับแต่งได้" },
-  { src: "/minigames-preview/banners/banner-4.webp", alt: "Play Engage Repeat: ลูกค้าใหม่หายาก ดึงลูกค้าเก่าให้กลับมาง่ายกว่า" },
-];
+const BANNERS = SQUARE_BANNERS;
 const EVERY = 4500; // ms per banner
 const MINIGAMES_HIDE_KEY = "minigames-banner-hidden-on";
 

@@ -156,7 +156,7 @@ export function SalePreview({ fontClassName }: { fontClassName: string }) {
           ระบบเดียวที่สร้างมินิเกมได้อย่างไม่จำกัด
         </span>
         <h1 className={styles.title}>ปฏิวัติทุกอย่างที่คุณเคยรู้เกี่ยวกับมินิเกม</h1>
-        <p className={styles.subtitle}>ระบบเดียว จ่ายครั้งเดียว ได้มินิเกมไม่อั้น</p>
+        <p className={styles.subtitle}>ระบบเดียว สร้างสรรค์มินิเกมได้ไม่อั้น</p>
         <p className={styles.lead}>พุ่งชนทุกเป้าหมายทางการตลาด สร้างโอกาส เพิ่มรายได้ รักษาสมาชิก และเติบโตอย่างยั่งยืน</p>
       </div>
     </header>

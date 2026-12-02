@@ -1,4 +1,4 @@
-/* 3:1 banner slider on the login page */
+/* 1:1 banner slider on the login page */
 .root {
   width: 100%;
 }
@@ -6,8 +6,8 @@
 .viewport {
   position: relative;
   overflow: hidden;
-  aspect-ratio: 3 / 1;
-  border-radius: 20px;
+  aspect-ratio: 1 / 1;
+  border-radius: 24px;
   background: #e8ecf5;
   box-shadow:
     0 24px 48px -20px rgba(30, 41, 89, 0.35),

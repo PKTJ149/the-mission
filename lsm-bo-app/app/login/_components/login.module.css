@@ -11,8 +11,8 @@
   initial-value: #ff6a1a;
 }
 
-/* Login mockup (PK, 22-11-2026): light page with a glass wave, 3:1 banner slider on top,
-   sign-in card underneath. */
+/* Login mockup (PK, 02-12-2026): light page with a glass wave, two panels: the 1:1 banner slider on
+   the left, the sign-in card on the right. */
 .page {
   position: relative;
   display: flex;
@@ -30,10 +30,11 @@
     --tone-b 1100ms cubic-bezier(0.65, 0, 0.35, 1);
   color: #0f1a3d;
   font-family: var(--mg-font), Kanit, sans-serif;
-  /* As wide as the art allows (1040px source), but shrunk on short screens so card + banner fit.
-     688px of the height (measured) goes to the page padding, header, card, dots and footnote; the
-     rest is the banner height, x3 for its width. Below ~850px tall the page scrolls instead. */
-  --banner-w: clamp(min(560px, 100%), calc((100svh - 688px) * 3), min(1040px, 100%));
+  /* Square banner: as big as the screen height allows (about 200px goes to the padding, header, dots
+     and footnote) and as the width left over next to the 440px card; between 320px and 600px. */
+  --gap: 56px;
+  --form-w: 440px;
+  --banner-w: clamp(320px, min(100svh - 200px, 100vw - 64px - var(--gap) - var(--form-w)), 600px);
 }
 
 .header,
@@ -47,7 +48,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  width: var(--banner-w);
+  width: min(calc(var(--banner-w) + var(--gap) + var(--form-w)), 100%);
   margin: 0 auto 16px;
 }
 
@@ -78,18 +79,21 @@
   box-shadow: 0 0 0 4px rgba(110, 76, 255, 0.18);
 }
 
-/* centred vertically, so tall screens get equal room above and below */
+/* Two panels side by side, centred both ways. The footnote wraps onto its own row underneath. */
 .main {
   display: flex;
   flex: 1;
-  flex-direction: column;
+  flex-wrap: wrap;
   align-items: center;
+  align-content: center;
   justify-content: center;
-  gap: 20px;
+  gap: 24px var(--gap);
 }
 
+/* left panel (comes second in the DOM, see login-page.tsx) */
 .banner {
   position: relative;
+  order: -1;
   width: var(--banner-w);
 }
 
@@ -102,8 +106,7 @@
   flex-direction: column;
   align-items: center;
   gap: 22px;
-  width: min(440px, 100%);
-  margin-bottom: 12px;
+  width: min(var(--form-w), 100%);
   font-family: var(--login-font), "IBM Plex Sans Thai", sans-serif;
 }
 
@@ -507,6 +510,7 @@
 }
 
 .footnote {
+  flex-basis: 100%;
   margin: 0;
   color: #6b7489;
   font-size: 12px;
@@ -519,7 +523,28 @@
   }
 }
 
-/* Phones: tighter padding, the banner keeps 3:1 at full width (PK's choice) */
+/* Not enough room for both panels: stack them, card first, banner underneath */
+@media (max-width: 900px) {
+  .page {
+    --banner-w: min(480px, 100%);
+  }
+
+  .header {
+    width: min(480px, 100%);
+  }
+
+  .main {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 24px;
+  }
+
+  .banner {
+    order: 0;
+  }
+}
+
+/* Phones: tighter padding */
 @media (max-width: 640px) {
   .page {
     padding: 16px 16px 24px;
@@ -536,10 +561,6 @@
   .kicker {
     padding: 5px 10px;
     font-size: 12px;
-  }
-
-  .page {
-    --banner-w: 100%;
   }
 
   .main {

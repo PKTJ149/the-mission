@@ -1,9 +1,9 @@
-/* Glass wave behind the banner. Colours come from --tone-a / --tone-b on the page.
-   It hangs from the banner (not the bottom of the screen) so it stays next to the content on tall
-   screens; it spans the full window width and the page clips whatever falls below the fold. */
+/* Glass wave behind both panels. Colours come from --tone-a / --tone-b on the page.
+   It hangs from the middle of the content (not the bottom of the screen) so it stays next to it on
+   tall screens; it spans the full window width and the page clips whatever falls below the fold. */
 .root {
   position: absolute;
-  top: 50%;
+  top: 52%;
   left: 50%;
   z-index: -1;
   width: 100vw;

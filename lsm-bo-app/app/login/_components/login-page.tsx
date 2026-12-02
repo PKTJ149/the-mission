@@ -9,8 +9,9 @@ import { GlassWave } from "./glass-wave";
 import { LangSelect } from "./lang-select";
 import styles from "./login.module.css";
 
-// Mockup login. Our own layout (PK, 22-11-2026): light page, sign-in card on top, 3:1 banner slider
-// underneath; the background and glass wave take the colour of the banner on show.
+// Mockup login. Our own layout (PK, 02-12-2026): two panels, the 1:1 banner slider on the left and the
+// sign-in card on the right (stacked on phones, card first); the background and glass wave take the
+// colour of the banner on show.
 // The card asks for the same things as the original LSM login (lsm-bo-reference/source/_nuxt/a3012f3.js):
 // username, password, language, a "not a robot" check, then a 2FA code. Nothing is checked or saved.
 export function LoginPage({ fontClassName }: { fontClassName: string }) {
@@ -62,6 +63,9 @@ export function LoginPage({ fontClassName }: { fontClassName: string }) {
         </header>
 
         <main className={styles.main}>
+          <GlassWave />
+
+          {/* first in the DOM so keyboard and phone users reach the form first; CSS puts it on the right */}
           <div className={styles.signIn}>
             {/* heading sits above the glass card, centred (PK, 22-11-2026) */}
             <div className={styles.heading}>
@@ -174,7 +178,6 @@ export function LoginPage({ fontClassName }: { fontClassName: string }) {
           </div>
 
           <div className={styles.banner}>
-            <GlassWave />
             <BannerStrip onOpen={() => router.push("/minigames-preview")} onIndexChange={setBannerIndex} />
           </div>
 
